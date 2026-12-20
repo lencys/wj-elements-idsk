@@ -69,7 +69,7 @@ Some components declare their own defaults on the host. Set the button padding o
 | `wje-button` | 48 px submit button with Source Sans 3 at 16 px, weight 700 and line height 24 px | Inline padding of 15 px gives the submit button a width of 164 px. |
 | `wje-card` and `wje-card-content` | 2 px border, 10 px corners, 20 px content padding, no shadow | The internal panel has no fill-height option. Cards with longer copy can differ in height. |
 | `wje-accordion-item` | Border, background and content color follow the theme | The headline color and spacing have internal rules that limit theming. |
-| `wje-menu-item` | Opens below the trigger and rotates the chevron from down to up | No gap between the trigger and submenu. The reference leaves 5 px. |
+| `wje-menu` and `wje-menu-item` | The panel opens 5 px below the trigger. The 25 px chevron rotates upwards. | Set `--wje-menu-margin-top: 5px` on the nested menu. The gap stays inside the popup so the pointer can reach the links. The orange outline is applied to the open trigger itself. |
 | `wje-radio-group` and `wje-radio` | 40 px radio buttons, 2 px unselected border and a 24 px bold heading | The selected indicator uses the WJ ring. The reference uses a center dot. |
 | `wje-select` and `wje-checkbox` | 48 px status selector and 40 px checkbox | Check keyboard behavior and focus before reuse. |
 

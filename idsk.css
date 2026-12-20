@@ -1,5 +1,5 @@
 /* Selected IDSK 3.2.0 values from the portal, header and signpost examples.
-   All WJ component rules below set public custom properties only. */
+   The open navigation item also uses an outline on the host. */
 :root[data-theme="idsk"] {
     --page-top: #072c66;
     --page-link: #0b4199;
@@ -131,6 +131,9 @@
     --wje-menu-item-background-focus: #fff0cf;
     --wje-menu-item-color-focus: var(--page-text);
 }
+[data-theme="idsk"] #nav > wje-menu {
+    overflow: visible;
+}
 [data-theme="idsk"] #nav .wrap > wje-menu-item {
     --page-underline: var(--page-link) 3px;
     --wje-menu-item-background-active: linear-gradient(to top, var(--page-underline), #f0f5ff 3px);
@@ -140,16 +143,26 @@
     --wje-menu-item-background: linear-gradient(to top, var(--page-underline), white 3px);
 }
 [data-theme="idsk"] #nav .wrap > [manual] {
+    --wje-icon-width: 25px;
+    --wje-icon-height: 25px;
+    --wje-menu-item-padding-top: 11px;
+    --wje-menu-item-padding-bottom: 12px;
     --wje-menu-item-submenu-icon-width: 35px;
     --wje-menu-item-submenu-rotation: 90deg;
     --wje-menu-item-submenu-rotation-expanded: -90deg;
+}
+[data-theme="idsk"] #nav .wrap > [manual][aria-expanded="true"] {
+    --wje-menu-item-background-active: linear-gradient(to top, var(--page-underline), white 3px);
+    outline: 3px solid var(--page-focus);
+    outline-offset: 2px;
+    border-radius: 5px;
 }
 [data-theme="idsk"] nav wje-menu-item:focus-visible {
     --wje-menu-item-background: #fff0cf;
     --wje-menu-item-color: var(--page-text);
 }
 [data-theme="idsk"] nav wje-menu[slot] {
-    --wje-menu-item-color: var(--page-text);
+    --wje-menu-margin-top: 5px;
     --wje-menu-item-check-icon-width: 20px;
     --wje-menu-item-background: white;
     --wje-menu-item-background-active: #f0f5ff;
@@ -158,7 +171,7 @@
     --wje-menu-border-radius: 5px;
     --wje-menu-border-color: var(--page-border);
     --wje-menu-padding-top: 0;
-    --wje-menu-shadow: 0 10px 20px #0002;
+    --wje-menu-shadow: 0 12px 16px #1a1a1a3d;
 }
 [data-theme="idsk"] wje-card-content > div { --wje-icon-size: 36px; }
 [data-theme="idsk"] :where(#report, .report-filters) {
