@@ -25,6 +25,7 @@
     --wje-line-height-normal: 1.75rem;
     --wje-color-contrast-11: var(--page-text);
     --wje-color-primary-9: var(--page-primary);
+    --wje-color-primary-2: #eff5fe;
 
     --wje-card-background: white;
     --wje-card-color: var(--page-text);
@@ -211,7 +212,7 @@ main h1[tabindex="-1"]:focus { outline: none; }
     --wje-menu-item-color: var(--page-link);
     --wje-menu-item-color-hover: var(--page-link);
     --wje-menu-item-color-active: var(--page-link);
-    --wje-menu-item-background-active: #eff5fe;
+    --wje-menu-item-background-active: var(--wje-color-primary-2);
     --wje-menu-item-background-hover: var(--page-subtle);
     --wje-menu-item-font-size: 1rem;
     --wje-menu-item-padding-top: 13px;
@@ -244,7 +245,7 @@ main h1[tabindex="-1"]:focus { outline: none; }
 }
 [data-theme="idsk"] #nav .wrap > [manual]::part(submenu-icon) { margin-inline-end: 10px; }
 [data-theme="idsk"] #nav .wrap > [aria-expanded="true"] {
-    --wje-menu-item-background-active: linear-gradient(to top, var(--page-underline), #eff5fe 3px);
+    --wje-menu-item-background-active: linear-gradient(to top, var(--page-underline), var(--wje-color-primary-2) 3px);
     --wje-menu-item-background-hover: var(--wje-menu-item-background-active);
 }
 [data-theme="idsk"] #nav .wrap > wje-menu-item:not([aria-expanded="true"]):hover::after {
