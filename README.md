@@ -6,7 +6,7 @@ Explore eight services in Lipový Brod, a fictional Slovak town. Report a broken
 
 ## Run the preview
 
-Serve the extracted directory over HTTP. For example, run `python3 -m http.server 4183 --bind 127.0.0.1` there and open [the form](http://127.0.0.1:4183/#podnet). The preview ZIP already includes the compiled WJ modules in `wj-elements/`. No package install, build or internet connection is needed. If you have only the source files, copy the contents of the candidate package's `dist/` directory into `wj-elements/` first.
+Serve the extracted directory over HTTP. For example, run `python3 -m http.server 4184 --bind 127.0.0.1` there and open [the form](http://127.0.0.1:4184/#podnet). The preview ZIP already includes the compiled WJ modules in `wj-elements/`. No package install, build or internet connection is needed. If you have only the source files, copy the contents of the candidate package's `dist/` directory into `wj-elements/` first.
 
 This is an independent theming experiment based on selected patterns from [IDSK](https://idsk.gov.sk/) and the [3.2.0 Figma library](https://www.figma.com/community/file/1715011944034601606/idsk-3-2-0). It has no government affiliation and makes no claim of IDSK or accessibility compliance.
 
@@ -66,7 +66,7 @@ Some components declare their own defaults on the host. Set the button padding o
 | Element | Result at a 1420 px viewport | Notes for reuse |
 | --- | --- | --- |
 | `wje-input` | 48 px height, 19 px value, 15 px horizontal padding, 3 px orange focus outline | Height follows line height and border width. Use the paired required symbol properties to move the asterisk to the label. |
-| `wje-button` | 48 px submit button with Source Sans 3 at 16 px, weight 700 and line height 24 px | Inline padding still affects the overall width. |
+| `wje-button` | 48 px submit button with Source Sans 3 at 16 px, weight 700 and line height 24 px | Inline padding of 15 px gives the submit button a width of 164 px. |
 | `wje-card` and `wje-card-content` | 2 px border, 10 px corners, 20 px content padding, no shadow | The internal panel has no fill-height option. Cards with longer copy can differ in height. |
 | `wje-accordion-item` | Border, background and content color follow the theme | The headline color and spacing have internal rules that limit theming. |
 | `wje-menu-item` | Opens below the trigger and rotates the chevron from down to up | No gap between the trigger and submenu. The reference leaves 5 px. |

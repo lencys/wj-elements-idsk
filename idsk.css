@@ -215,6 +215,8 @@
     :root[data-theme="idsk"] { --wje-input-line-height: 44px; }
     [data-theme="idsk"] .report-filters { --wje-select-height: 48px; --wje-checkbox-size: 40px; }
     [data-theme="idsk"] main wje-button:not([fill]) {
+        --wje-padding-start: 15px;
+        --wje-padding-end: 15px;
         --wje-padding-top: 11px;
         --wje-padding-bottom: 11px;
     }
