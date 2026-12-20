@@ -1,8 +1,12 @@
 # WJ Elements with an IDSK 3.2.0 theme
 
-[**Live demo**](https://lencys.github.io/wj-elements-idsk/) · [**Download ZIP**](https://github.com/lencys/wj-elements-idsk/archive/refs/heads/main.zip) · [Theme CSS](idsk.css) · [Mobile screenshot](docs/phone.png)
+[**Published demo · 0.12.0**](https://lencys.github.io/wj-elements-idsk/) · [Theme CSS](idsk.css) · [Mobile screenshot](docs/phone.png)
 
-Explore eight services in Lipový Brod, a fictional Slovak town. Report a broken streetlight with a photo, then find your report in the list. **Unzip and open `index.html`.** The page loads [WJ Elements](https://github.com/lencys/wj-elements) 0.12.0 from jsDelivr. You need internet access. There is no package installation, build step or local server.
+Explore eight services in Lipový Brod, a fictional Slovak town. Report a broken streetlight with a photo, then find your report in the list. This preview uses the **local WJ Elements 0.13.0 package**. The public demo still uses 0.12.0.
+
+## Run the preview
+
+Serve the extracted directory over HTTP. For example, run `python3 -m http.server 4183 --bind 127.0.0.1` there and open [the form](http://127.0.0.1:4183/#podnet). The preview ZIP already includes the compiled WJ modules in `wj-elements/`. No package install, build or internet connection is needed. If you have only the source files, copy the contents of the candidate package's `dist/` directory into `wj-elements/` first.
 
 This is an independent theming experiment based on selected patterns from [IDSK](https://idsk.gov.sk/) and the [3.2.0 Figma library](https://www.figma.com/community/file/1715011944034601606/idsk-3-2-0). It has no government affiliation and makes no claim of IDSK or accessibility compliance.
 
@@ -16,9 +20,9 @@ This is an independent theming experiment based on selected patterns from [IDSK]
 
 ## Try the report form
 
-1. Open **Podnety → [Pridať podnet](https://lencys.github.io/wj-elements-idsk/#podnet)**. Give the issue a title, choose a category and add the location and a description. Leave a field empty to try the Slovak validation messages.
+1. Open **Podnety → Pridať podnet**. Give the issue a title, choose a category and add the location and a description. Leave a field empty to try the Slovak validation messages.
 2. Select or drop one optional JPEG or PNG up to 5 MB. Switch themes while editing. You can remove the file and choose another one.
-3. Choose **Pridať do zoznamu**. Your report appears at the top of [Podnety pre mesto](https://lencys.github.io/wj-elements-idsk/#podnety). Try **Len moje podnety**, filter by status or search for `lavicka` in the sample records.
+3. Choose **Pridať do zoznamu**. Your report appears at the top of **Podnety pre mesto**. Try **Len moje podnety**, filter by status or search for `lavicka` in the sample records.
 4. Reload to return to the five examples. Reports and attachments live only in the open page. The file picker uses `auto-process-files="false"` and the page never calls the upload method. There is no backend or browser storage for reports. Use sample data.
 
 [Desktop form](docs/report.png) · [Mobile form](docs/mobile-report.png) · [Filtered list interface](docs/reports.png)
@@ -27,7 +31,7 @@ This is an independent theming experiment based on selected patterns from [IDSK]
 
 The [IDSK 3.2.0 reference](https://www.npmjs.com/package/@id-sk/react/v/3.2.0) combines direct links and dropdowns in `WebsiteNavigation` and uses `HeaderDrawer` on small screens. This demo uses WJ Elements throughout the page. It does not load React or IDSK scripts.
 
-The [desktop menu](docs/menu.png) uses `wje-menu variant="megamenu"`. Each dropdown is a `wje-menu-item` with a nested menu in the `submenu` slot. Direct destinations are HTML links so visitors can copy a URL or open a page in another tab. The page handles arrow keys, Home, End, Enter, Space and Escape. At 520 px and below, the [mobile panel](docs/mobile-menu.png) opens a vertical `wje-menu` in a `wje-sliding-container`. It lists the destinations directly.
+The [desktop menu](docs/menu.png) uses `wje-menu variant="megamenu"`. Each dropdown is a `wje-menu-item` with a nested menu in the `submenu` slot. Each `wje-menu-item href` renders a native link. The menu handles arrow keys, Home, End, Enter, Space and Escape. The theme sets the chevron angles with `--wje-menu-item-submenu-rotation` and `--wje-menu-item-submenu-rotation-expanded`. At 520 px and below, the [mobile panel](docs/mobile-menu.png) opens a vertical `wje-menu` in a `wje-sliding-container`. It lists the destinations directly.
 
 ## How to reuse it
 
@@ -48,6 +52,8 @@ Load the linked WJ styles first, then [the font declarations](assets/fonts.css) 
 [data-theme="idsk"] wje-button {
     --wje-font-size: 1rem;
     --wje-button-border-radius: 5px;
+    --wje-button-font-weight: 700;
+    --wje-button-line-height: 24px;
     --wje-padding-start: 12px;
     --wje-padding-end: 12px;
 }
@@ -57,17 +63,17 @@ Some components declare their own defaults on the host. Set the button padding o
 
 ## What the token API covers
 
-| Element | Result at a 1420 px viewport | Remaining limit in 0.12.0 |
+| Element | Result at a 1420 px viewport | Notes for reuse |
 | --- | --- | --- |
-| `wje-input` | 48 px field, 2 px border, 5 px corners and 19 px label | Typed text stays at 14 px with 8 px horizontal padding. The height follows line height. Font and padding controls for the typed value are limited. |
-| `wje-button` | 48 px search button with Source Sans 3 at 16 px and a blue background | The label renders at weight 400. The design calls for 700 and a 24 px line height. |
+| `wje-input` | 48 px height, 19 px value, 15 px horizontal padding, 3 px orange focus outline | Height follows line height and border width. Use the paired required symbol properties to move the asterisk to the label. |
+| `wje-button` | 48 px submit button with Source Sans 3 at 16 px, weight 700 and line height 24 px | Inline padding still affects the overall width. |
 | `wje-card` and `wje-card-content` | 2 px border, 10 px corners, 20 px content padding, no shadow | The internal panel has no fill-height option. Cards with longer copy can differ in height. |
 | `wje-accordion-item` | Border, background and content color follow the theme | The headline color and spacing have internal rules that limit theming. |
-| `wje-menu-item` | Opens the nested menu below its trigger | The chevron points right. The reference rotates it. A 5 px gap closed the menu on slow pointer movement, so the demo uses the default zero offset. |
-| `wje-radio-group` and `wje-radio` | Required category with a visible group label | Radio circles stay at 16 px. The IDSK reference uses 40 px. |
+| `wje-menu-item` | Opens below the trigger and rotates the chevron from down to up | No gap between the trigger and submenu. The reference leaves 5 px. |
+| `wje-radio-group` and `wje-radio` | 40 px radio buttons, 2 px unselected border and a 24 px bold heading | The selected indicator uses the WJ ring. The reference uses a center dot. |
 | `wje-select` and `wje-checkbox` | 48 px status selector and 40 px checkbox | Check keyboard behavior and focus before reuse. |
 
-A draft uses a fresh form from an HTML template. In 0.12.0 a native form reset left `undefined` in the textarea and caused an error in the radio group. A new attachment starts with its own picker because the upload queue has no public clear method. The demo uses public component APIs and never reads or changes private state.
+The page keeps one form and one picker. After a successful submission, `form.reset()` restores the fields without replacing their DOM nodes. The reset listener also calls `removeFile(file)` for the pending attachment. The report retains the original File in memory for the download link.
 
 The header identifies this as a demo. The compact breadcrumbs and toggle still need keyboard and accessibility review. For example, axe reports nested interactive controls on the switch.
 

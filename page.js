@@ -4,7 +4,6 @@ theme.addEventListener('wje-toggle:change', () => {
 });
 
 const menu = document.querySelector('#menu');
-const nav = document.querySelector('#nav');
 const mobile = document.querySelector('#mobile');
 const dismiss = document.querySelector('#close');
 const background = document.querySelectorAll('body > :is(header, main, footer, .skip)');
@@ -26,7 +25,7 @@ mobile.addEventListener('wje-sliding-container:afterClose', () => {
 });
 dismiss.addEventListener('click', () => mobile.close());
 mobile.addEventListener('click', event => {
-    if (event.target.closest('a')) {
+    if (event.target.closest('wje-menu-item[href]')) {
         restoreFocus = false;
         mobile.close();
     }
@@ -35,41 +34,8 @@ matchMedia('(max-width: 520px)').addEventListener('change', event => {
     if (!event.matches) mobile.close();
 });
 
-// wje-menu-item opens its own submenu. The page maps keyboard actions to menu items and links.
-function menuKeys(event) {
-    const item = event.target.closest('a, wje-menu-item');
-    const group = item?.parentElement;
-    if (!group?.matches('wje-menu')) return;
-    const items = [...group.children];
-    const parent = group.closest('wje-menu-item');
-    const key = event.key;
-    const horizontal = group.getAttribute('aria-orientation') === 'horizontal';
-    if (parent && (key === 'Escape' || key === 'ArrowLeft')) {
-        parent.click();
-        parent.focus();
-    } else if (item.matches('wje-menu-item') && ['Enter', ' ', 'ArrowDown', 'ArrowUp'].includes(key)) {
-        if (item.getAttribute('aria-expanded') !== 'true') item.click();
-        const links = item.querySelectorAll('a');
-        links[key === 'ArrowUp' ? links.length - 1 : 0].focus();
-    } else if (key === 'Home' || key === 'End') {
-        items[key === 'Home' ? 0 : items.length - 1].focus();
-    } else if ((horizontal ? ['ArrowLeft', 'ArrowRight'] : ['ArrowUp', 'ArrowDown']).includes(key)) {
-        const direction = key === 'ArrowRight' || key === 'ArrowDown' ? 1 : -1;
-        items[(items.indexOf(item) + direction + items.length) % items.length].focus();
-    } else if (key === ' ' && item.matches('a')) item.click();
-    else return;
-    event.preventDefault();
-}
-nav.addEventListener('keydown', menuKeys);
-mobile.addEventListener('keydown', menuKeys);
 document.addEventListener('keydown', event => {
-    if (event.key !== 'Escape') return;
-    if (menu.getAttribute('aria-expanded') === 'true') mobile.close();
-    const open = nav.querySelector('wje-menu-item[aria-expanded="true"]');
-    if (open) {
-        open.click();
-        open.focus();
-    }
+    if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') mobile.close();
 });
 
 const form = document.querySelector('#hladat');
@@ -126,8 +92,8 @@ function showPage() {
     for (const page of [directory, detail, reports, report]) page.hidden = page !== view;
     for (const part of document.querySelectorAll('.office, #otazky')) part.hidden = view === report || view === reports;
     for (const article of detail.querySelectorAll('article')) article.hidden = article !== service;
-    for (const link of document.querySelectorAll('nav a')) {
-        if (link.hash === (service ? '#sluzby' : hash)) link.setAttribute('aria-current', 'page');
+    for (const link of document.querySelectorAll('nav wje-menu-item[href]')) {
+        if (link.getAttribute('href') === (service ? '#sluzby' : hash)) link.setAttribute('aria-current', 'page');
         else link.removeAttribute('aria-current');
     }
     const content = service || view;

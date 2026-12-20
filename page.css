@@ -97,21 +97,9 @@ nav > wje-menu {
     --wje-menu-padding-bottom: 0;
     --wje-menu-border-radius: 0;
 }
-nav a { display: flex; align-items: center; gap: 10px; text-decoration: none; }
 #nav .wrap > * { margin-right: 20px; font-weight: 700; }
-#nav .wrap > a { min-height: 48px; padding-inline: 10px; }
-#nav .wrap > :is(:hover, [aria-current], [aria-expanded="true"], :has([aria-current])) {
-    box-shadow: inset 0 -3px var(--page-link, var(--wje-color-primary-9));
-}
-#nav wje-menu[slot] { width: min(250px, 85vw); }
-#nav wje-menu[slot] a { min-height: 48px; padding-inline: 20px; font-weight: 400; }
-#nav wje-menu[slot] a:is(:hover, :focus-visible, [aria-current]), #mobile a:is(:hover, [aria-current]) {
-    background: var(--page-subtle, var(--wje-color-contrast-1));
-    text-decoration: underline;
-}
-nav a:focus-visible::after { inset: 0; }
-#nav .wrap > a:focus-visible::after { inset: -4px 0 0; }
-#nav wje-menu-item:focus-visible { --wje-menu-item-background: var(--wje-color-primary-2); }
+#nav wje-menu[slot] { width: min(250px, 85vw); font-weight: 400; }
+:is(#nav wje-menu[slot], #mobile) wje-menu-item[aria-current] { --wje-menu-item-background: var(--wje-color-primary-2); }
 #mobile {
     width: 0;
     --wje-sliding-container-background: white;
@@ -119,7 +107,7 @@ nav a:focus-visible::after { inset: 0; }
 }
 #mobile nav { box-sizing: border-box; padding: 20px; height: 100dvh; overflow-y: auto; overscroll-behavior: contain; background: var(--wje-sliding-container-background); }
 #mobile .results { margin-bottom: 20px; }
-#mobile a { min-height: 52px; padding-inline: 10px; border-top: 1px solid var(--page-border, var(--wje-border-color)); }
+#mobile wje-menu-item { border-top: 1px solid var(--page-border, var(--wje-border-color)); }
 @media (max-width: 620px) {
     #nav .wrap > * { margin-right: 6px; }
 }
@@ -146,9 +134,9 @@ nav a:focus-visible::after { inset: 0; }
     background: var(--page-subtle, var(--wje-color-contrast-1));
 }
 .report-layout aside p { margin-block: 15px; }
+#report wje-radio-group { --wje-input-required-label-symbol: " *"; }
 #report { display: grid; grid-template-columns: minmax(0, 1fr); gap: 25px; }
 #file-help { margin: 6px 0 15px; }
-#attachment p { margin-bottom: 12px; }
 .attachment-info { overflow-wrap: anywhere; justify-content: space-between; }
 .errors { border-left: 5px solid var(--wje-color-danger-9); padding: 15px 20px; background: var(--wje-color-danger-1); }
 @media (max-width: 760px) {
