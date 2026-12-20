@@ -5,20 +5,74 @@ theme.addEventListener('wje-toggle:change', () => {
 
 const menu = document.querySelector('#menu');
 const nav = document.querySelector('#nav');
-function setMenu(open) {
-    menu.setAttribute('aria-expanded', String(open));
-    nav.classList.toggle('open', open);
+const mobile = document.querySelector('#mobile');
+const dismiss = document.querySelector('#close');
+const background = document.querySelectorAll('body > :is(header, main, footer, .skip)');
+let restoreFocus = false;
+
+menu.addEventListener('click', () => mobile.open());
+mobile.addEventListener('wje-sliding-container:beforeOpen', () => {
+    restoreFocus = true;
+    menu.setAttribute('aria-expanded', 'true');
+    for (const part of background) part.inert = true;
+});
+mobile.addEventListener('wje-sliding-container:open', () => dismiss.focus());
+mobile.addEventListener('wje-sliding-container:beforeClose', () => {
+    menu.setAttribute('aria-expanded', 'false');
+    for (const part of background) part.inert = false;
+});
+mobile.addEventListener('wje-sliding-container:afterClose', () => {
+    if (restoreFocus) menu.focus();
+});
+dismiss.addEventListener('click', () => mobile.close());
+mobile.addEventListener('click', event => {
+    if (event.target.closest('a')) {
+        restoreFocus = false;
+        mobile.close();
+    }
+});
+matchMedia('(max-width: 520px)').addEventListener('change', event => {
+    if (!event.matches) mobile.close();
+});
+
+// wje-menu-item opens its own submenu. The page maps keyboard actions to menu items and links.
+function menuKeys(event) {
+    const item = event.target.closest('a, wje-menu-item');
+    const group = item?.parentElement;
+    if (!group?.matches('wje-menu')) return;
+    const items = [...group.children];
+    const parent = group.closest('wje-menu-item');
+    const key = event.key;
+    const horizontal = group.getAttribute('aria-orientation') === 'horizontal';
+    if (parent && (key === 'Escape' || key === 'ArrowLeft')) {
+        parent.click();
+        parent.focus();
+    } else if (item.matches('wje-menu-item') && ['Enter', ' ', 'ArrowDown', 'ArrowUp'].includes(key)) {
+        if (item.getAttribute('aria-expanded') !== 'true') item.click();
+        const links = item.querySelectorAll('a');
+        links[key === 'ArrowUp' ? links.length - 1 : 0].focus();
+    } else if (key === 'Home' || key === 'End') {
+        items[key === 'Home' ? 0 : items.length - 1].focus();
+    } else if ((horizontal ? ['ArrowLeft', 'ArrowRight'] : ['ArrowUp', 'ArrowDown']).includes(key)) {
+        const direction = key === 'ArrowRight' || key === 'ArrowDown' ? 1 : -1;
+        items[(items.indexOf(item) + direction + items.length) % items.length].focus();
+    } else if (key === ' ' && item.matches('a')) item.click();
+    else return;
+    event.preventDefault();
 }
-menu.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
-nav.addEventListener('click', () => setMenu(false));
+nav.addEventListener('keydown', menuKeys);
+mobile.addEventListener('keydown', menuKeys);
 document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && nav.classList.contains('open')) {
-        setMenu(false);
-        menu.focus();
+    if (event.key !== 'Escape') return;
+    if (menu.getAttribute('aria-expanded') === 'true') mobile.close();
+    const open = nav.querySelector('wje-menu-item[aria-expanded="true"]');
+    if (open) {
+        open.click();
+        open.focus();
     }
 });
 
-const form = document.querySelector('form');
+const form = document.querySelector('#hladat');
 const input = form.querySelector('wje-input');
 const reset = document.querySelector('#reset');
 const results = document.querySelector('#sluzby h2');
@@ -62,33 +116,37 @@ reset.addEventListener('click', () => {
 const detail = document.querySelector('#detail');
 const directory = document.querySelector('#directory');
 const title = document.title;
+const reports = document.querySelector('#podnety');
+const report = document.querySelector('#podnet');
 function showPage() {
     const hash = location.hash || '#domov';
     const target = document.getElementById(hash.slice(1));
-    const service = target?.matches('article') ? target : null;
-    document.querySelector('.skip').href = service ? hash : '#obsah';
-    directory.hidden = !!service;
-    detail.hidden = !service;
+    const service = target?.matches('#detail article') ? target : null;
+    const view = service ? detail : target === report || target === reports ? target : directory;
+    for (const page of [directory, detail, reports, report]) page.hidden = page !== view;
+    for (const part of document.querySelectorAll('.office, #otazky')) part.hidden = view === report || view === reports;
     for (const article of detail.querySelectorAll('article')) article.hidden = article !== service;
-    for (const link of nav.querySelectorAll('a')) {
+    for (const link of document.querySelectorAll('nav a')) {
         if (link.hash === (service ? '#sluzby' : hash)) link.setAttribute('aria-current', 'page');
         else link.removeAttribute('aria-current');
     }
-    if (service) {
-        const heading = service.querySelector('h1');
-        document.querySelector('wje-breadcrumbs').items = [
-            { id: 'domov', label: 'Domov', href: '#domov' },
-            { id: 'sluzby', label: 'Služby', href: '#sluzby' },
-            { id: service.id, label: heading.textContent }
-        ];
-        document.title = heading.textContent + ' | Lipový Brod | Ukážka WJ Elements';
-        heading.focus({ preventScroll: true });
-        window.scrollTo(0, 0);
-    } else {
+    const content = service || view;
+    document.querySelector('.skip').href = view === directory ? '#obsah' : '#' + content.id;
+    if (view === directory) {
         document.title = title;
         if (target && location.hash) target.scrollIntoView();
         if (target === form) input.focus();
+        return;
     }
+    const heading = content.querySelector('h1');
+    const trail = [{ id: 'domov', label: 'Domov', href: '#domov' }];
+    if (service) trail.push({ id: 'sluzby', label: 'Služby', href: '#sluzby' });
+    if (view === report) trail.push({ id: 'podnety', label: 'Podnety pre mesto', href: '#podnety' });
+    trail.push({ id: content.id, label: heading.textContent });
+    view.querySelector('wje-breadcrumbs').items = trail;
+    document.title = heading.textContent + ' | Lipový Brod | Ukážka WJ Elements';
+    heading.focus({ preventScroll: true });
+    window.scrollTo(0, 0);
 }
 window.addEventListener('hashchange', showPage);
 customElements.whenDefined('wje-breadcrumbs').then(showPage);

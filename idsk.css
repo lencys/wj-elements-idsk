@@ -107,3 +107,82 @@
     [data-theme="idsk"] h2 { font-size: 1.5rem; line-height: 2.1875rem; }
     [data-theme="idsk"] :is(.lead, h3) { font-size: 1.1875rem; line-height: 1.75rem; }
 }
+
+/* Website navigation and form controls use the same palette. */
+[data-theme="idsk"] nav {
+    --wje-menu-background: white;
+    --wje-menu-item-color: var(--page-link);
+    --wje-menu-item-color-hover: var(--page-link);
+    --wje-menu-item-color-active: var(--page-link);
+    --wje-menu-item-background-active: #f0f5ff;
+    --wje-menu-item-background-hover: #f0f5ff;
+    --wje-menu-item-font-size: 1rem;
+    --wje-menu-item-padding-top: 13px;
+    --wje-menu-item-padding-bottom: 13px;
+    --wje-menu-item-check-icon-width: 10px;
+}
+[data-theme="idsk"] nav wje-menu-item:focus-visible {
+    --wje-menu-item-background: #fff0cf;
+    --wje-menu-item-color: var(--page-text);
+}
+[data-theme="idsk"] nav wje-menu[slot] {
+    --wje-menu-border-width: 2px;
+    --wje-menu-border-radius: 5px;
+    --wje-menu-border-color: var(--page-border);
+    --wje-menu-padding-top: 0;
+    --wje-menu-shadow: 0 10px 20px #0002;
+}
+[data-theme="idsk"] nav wje-menu[slot] a { color: var(--page-text); }
+[data-theme="idsk"] wje-card-content > div { --wje-icon-size: 36px; }
+[data-theme="idsk"] :where(#report, .report-filters) {
+    --wje-input-margin-bottom: 0;
+    --wje-input-color-invalid: #b10e1e;
+    --wje-select-background: white;
+    --wje-select-height: 40px;
+    --wje-select-border-width: 2px;
+    --wje-select-border-color: #424242;
+    --wje-select-border-radius: 5px;
+    --wje-select-margin-bottom: 0;
+    --wje-select-label-margin: 0 0 5px;
+    --wje-select-label-font-size: var(--wje-font-size);
+    --wje-textarea-border-width: 2px;
+    --wje-textarea-border-radius: 5px;
+    --wje-textarea-border-color: #424242;
+    --wje-textarea-border-color-focus: var(--page-focus);
+    --wje-textarea-padding: 15px;
+    --wje-textarea-label-font-size: var(--wje-font-size);
+    --wje-textarea-label-margin: 0 0 5px;
+    --wje-textarea-font-family: var(--wje-font-family);
+    --wje-radio-margin-top: 16px;
+    --wje-radio-margin-bottom: 0;
+    --wje-checkbox-size: 32px;
+    --wje-checkbox-border-radius: 5px;
+    --wje-checkbox-margin-bottom: 0;
+    --wje-file-upload-border-color: #424242;
+}
+[data-theme="idsk"] wje-radio, [data-theme="idsk"] wje-checkbox {
+    --wje-color-contrast-1: white;
+    --wje-color-contrast-3: #424242;
+    --wje-color-contrast-4: #424242;
+    --wje-color-contrast-6: #424242;
+    --wje-color-primary-9: #212121;
+}
+[data-theme="idsk"] wje-badge {
+    --wje-font-size-x-small: 1rem;
+    --wje-badge-border-radius: 5px;
+    --wje-badge-padding-inline: 10px;
+    --wje-badge-height: 30px;
+    --wje-color-primary-9: var(--page-link);
+    --wje-color-primary-2: #e5eeff;
+    --wje-color-success-9: #165c34;
+    --wje-color-warning-11: #774100;
+}
+@media (min-width: 640px) {
+    :root[data-theme="idsk"] { --wje-input-line-height: 44px; }
+    [data-theme="idsk"] .report-filters { --wje-select-height: 48px; --wje-checkbox-size: 40px; }
+    [data-theme="idsk"] main wje-button:not([fill]) {
+        --wje-padding-top: 12px;
+        --wje-padding-bottom: 12px;
+    }
+}
+[data-theme="idsk"] .report-layout h2 { font-size: 1.5rem; line-height: 1.4; }

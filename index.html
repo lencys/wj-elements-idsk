@@ -1,18 +1,28 @@
 <!doctype html>
-<html lang="sk-SK" data-theme="idsk">
+<html lang="sk-sk" data-theme="idsk">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Služby pre občanov | Lipový Brod | Ukážka WJ Elements</title>
-    <meta name="description" content="Neoficiálna ukážka témy podľa IDSK 3.2.0 na komponentoch WJ Elements. Vyskúšajte vyhľadávanie v službách fiktívneho mesta Lipový Brod.">
+    <meta name="description" content="Neoficiálna ukážka témy podľa IDSK 3.2.0 na komponentoch WJ Elements. Vyhľadajte službu, pridajte podnet s fotografiou alebo si prezrite podnety vo fiktívnom meste Lipový Brod.">
     <link rel="icon" href="data:,">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wj-elements@0.12.0/dist/light.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wj-elements@0.12.0/dist/styles.css">
     <link rel="stylesheet" href="./assets/fonts.css">
     <link rel="stylesheet" href="./page.css">
     <link rel="stylesheet" href="./idsk.css">
-    <script>window.translations = new Map();</script>
-    <script type="module" src="https://cdn.jsdelivr.net/npm/wj-elements@0.12.0/dist/wje-master.js"></script>
+    <script>window.translations = new Map([["sk-sk", {}]]);</script>
+    <script type="module">
+        import { Localizer } from 'https://cdn.jsdelivr.net/npm/wj-elements@0.12.0/dist/wje-master.js';
+
+        Localizer.registerTranslation({
+            code: 'sk-sk',
+            'wj.file.upload.error.max.files': 'Vyberte iba jednu fotografiu.',
+            'wj.file.upload.error.invalid.type': 'Vyberte fotografiu vo formáte JPG alebo PNG.'
+        });
+    </script>
+    <script defer src="./reports.js"></script>
+    <script defer src="./report.js"></script>
     <script defer src="./page.js"></script>
 </head>
 <body id="domov">
@@ -29,20 +39,51 @@
                 <span>Lipový Brod<small>Mestský úrad</small></span>
             </a>
             <a href="#hladat"><wje-icon name="search"></wje-icon>Vyhľadať službu</a>
-            <wje-button id="menu" fill="outline" color="primary" aria-expanded="false" aria-controls="nav">
+            <wje-button id="menu" fill="outline" color="primary" aria-expanded="false" aria-controls="mobile">
                 <wje-icon name="menu-2" slot="start"></wje-icon>Menu
             </wje-button>
         </div>
         <nav id="nav" aria-label="Hlavná navigácia">
-            <div class="wrap">
-                <a href="#domov" aria-current="page">Domov</a>
-                <a href="#sluzby">Služby</a>
-                <a href="#hodiny">Úradné hodiny</a>
-                <a href="#otazky">Časté otázky</a>
-                <a href="#kontakt">Kontakt</a>
-            </div>
+            <wje-menu class="wrap" variant="megamenu" active aria-label="Hlavná navigácia" aria-orientation="horizontal">
+                <a role="menuitem" href="#domov" aria-current="page">Domov</a>
+                <a role="menuitem" href="#sluzby">Služby</a>
+                <wje-menu-item manual aria-label="Podnety">
+                    Podnety
+                    <wje-menu slot="submenu" placement="bottom-start" aria-label="Podnety">
+                        <a role="menuitem" href="#podnety">Zoznam podnetov</a>
+                        <a role="menuitem" href="#podnet">Pridať podnet</a>
+                    </wje-menu>
+                </wje-menu-item>
+                <wje-menu-item manual aria-label="Mestský úrad">
+                    Mestský úrad
+                    <wje-menu slot="submenu" placement="bottom-start" aria-label="Mestský úrad">
+                        <a role="menuitem" href="#hodiny">Úradné hodiny</a>
+                        <a role="menuitem" href="#otazky">Časté otázky</a>
+                        <a role="menuitem" href="#kontakt">Kontakt</a>
+                    </wje-menu>
+                </wje-menu-item>
+            </wje-menu>
         </nav>
     </header>
+    <wje-sliding-container id="mobile" variant="over" direction="right" max-width="min(390px, 100vw)"
+        animation-duration="180" animation-easing="ease-out" backdrop backdrop-dismiss hide-button aria-label="Menu">
+        <nav aria-label="Mobilná navigácia">
+            <div class="results">
+                <h2>Menu</h2>
+                <wje-button id="close" fill="outline" color="primary"><wje-icon name="x" slot="start"></wje-icon>Zavrieť</wje-button>
+            </div>
+            <wje-menu active aria-label="Hlavná navigácia">
+                <a role="menuitem" href="#domov">Domov</a>
+                <a role="menuitem" href="#hladat"><wje-icon name="search"></wje-icon>Vyhľadať službu</a>
+                <a role="menuitem" href="#sluzby">Všetky služby</a>
+                <a role="menuitem" href="#podnety">Zoznam podnetov</a>
+                <a role="menuitem" href="#podnet">Pridať podnet</a>
+                <a role="menuitem" href="#hodiny">Úradné hodiny</a>
+                <a role="menuitem" href="#otazky">Časté otázky</a>
+                <a role="menuitem" href="#kontakt">Kontakt</a>
+            </wje-menu>
+        </nav>
+    </wje-sliding-container>
 
     <main id="obsah" tabindex="-1">
         <div id="directory">
@@ -136,6 +177,16 @@
                             </wje-card-content>
                         </wje-card>
                     </a>
+                </div>
+            </section>
+            <section class="wrap reports-link">
+                <div>
+                    <h2>Podnety pre mesto</h2>
+                    <p>Pomôžte upozorniť na výtlk, plný kôš alebo poruchu osvetlenia.</p>
+                </div>
+                <div class="actions">
+                    <a href="#podnety">Zoznam podnetov</a>
+                    <wje-button href="#podnet" color="primary"><wje-icon slot="start" name="plus"></wje-icon>Pridať podnet</wje-button>
                 </div>
             </section>
         </div>
@@ -233,6 +284,88 @@
             <wje-button href="#sluzby" color="primary"><wje-icon name="arrow-left" slot="start"></wje-icon>Späť na služby</wje-button>
         </div>
 
+        <section id="podnety" class="wrap" hidden>
+            <wje-breadcrumbs aria-label="Poloha na stránke" breakpoint="520" breakpoint-collapse="menu" collapsed-variant="back"></wje-breadcrumbs>
+            <div class="report-heading">
+                <h1 tabindex="-1">Podnety pre mesto</h1>
+                <wje-button href="#podnet" color="primary">Pridať podnet</wje-button>
+            </div>
+            <p class="lead">Pozrite si, čo už obyvatelia nahlásili a čo mesto vyriešilo. Ide o ukážku s vymyslenými údajmi.</p>
+            <p id="report-added" role="status" hidden><strong>Podnet ste pridali do ukážky.</strong> Vidíte ho iba vy do obnovenia stránky. Mestu sa nič neodoslalo.</p>
+
+            <div class="report-filters" role="search" aria-label="Filtrovať podnety">
+                <wje-input variant="standard" label="Hľadať v podnetoch" placeholder="Napríklad osvetlenie alebo Lipová"></wje-input>
+                <wje-select variant="standard" label="Stav podnetu" placeholder="Všetky stavy">
+                    <wje-option value="all">Všetky stavy</wje-option>
+                    <wje-option value="new">Prijatý</wje-option>
+                    <wje-option value="open">V riešení</wje-option>
+                    <wje-option value="done">Vyriešený</wje-option>
+                </wje-select>
+                <wje-checkbox color="primary">Len moje podnety</wje-checkbox>
+                <wje-button type="button" color="primary" fill="link">Zrušiť filtre</wje-button>
+            </div>
+            <h2 id="report-count" aria-live="polite" aria-atomic="true"></h2>
+            <p id="report-empty" hidden></p>
+            <wje-list aria-labelledby="report-count"></wje-list>
+        </section>
+
+        <section id="podnet" class="wrap" hidden>
+            <wje-breadcrumbs aria-label="Poloha na stránke" breakpoint="520" breakpoint-collapse="menu" collapsed-variant="back"></wje-breadcrumbs>
+            <h1 tabindex="-1">Pridať podnet</h1>
+            <p class="lead">Všimli ste si poškodenú lavičku alebo nefunkčnú lampu? Opíšte, čo sa stalo a kde.</p>
+            <div class="report-layout">
+                <div id="report-container"></div>
+                <template id="new-report">
+                    <form id="report" novalidate autocomplete="off">
+                        <p>Polia označené hviezdičkou sú povinné.</p>
+                        <div class="errors" role="alert" hidden tabindex="-1"></div>
+                        <wje-input name="title" variant="standard" label="Názov podnetu" required
+                            placeholder="Nefunguje lampa pri moste" maxlength="100"
+                            message-valuemissing="Napíšte krátky názov podnetu."></wje-input>
+                        <wje-radio-group label="Oblasť podnetu *" name="category" required
+                            message-valuemissing="Vyberte oblasť podnetu.">
+                            <wje-radio value="cesty">Cesty a chodníky</wje-radio>
+                            <wje-radio value="svetlo">Verejné osvetlenie</wje-radio>
+                            <wje-radio value="zelen">Čistota a zeleň</wje-radio>
+                            <wje-radio value="ine">Iné</wje-radio>
+                        </wje-radio-group>
+                        <wje-input name="location" variant="standard" label="Miesto" required
+                            placeholder="Ulica, číslo domu alebo orientačný bod" maxlength="120"
+                            message-valuemissing="Uveďte, kde ste si problém všimli."></wje-input>
+                        <wje-textarea name="description" variant="standard" label="Opis podnetu" required rows="5" counter
+                            placeholder="Čo by bolo potrebné opraviť alebo zmeniť?"
+                            message-valuemissing="Stručne opíšte problém."></wje-textarea>
+                        <div>
+                            <h2 id="file-label">Príloha (nepovinná)</h2>
+                            <p id="file-help">Jedna fotografia vo formáte JPG alebo PNG, najviac 5 MB.</p>
+                            <p id="file-error" role="alert" hidden></p>
+                            <div id="attachment" aria-live="polite"></div>
+                            <template id="picker">
+                                <wje-file-upload auto-process-files="false" max-files="1" max-file-size="5"
+                                    accepted-types="image/jpeg,image/png" label="Vybrať fotografiu" aria-labelledby="file-label" aria-describedby="file-help">
+                                    <p>Presuňte fotografiu sem alebo ju vyberte zo zariadenia.</p>
+                                </wje-file-upload>
+                            </template>
+                            <div class="attachment-info" hidden>
+                                <span></span>
+                                <wje-button type="button" fill="outline" color="primary">Odstrániť prílohu</wje-button>
+                            </div>
+                        </div>
+                        <div class="actions">
+                            <wje-button color="primary" type="submit">Pridať do zoznamu</wje-button>
+                            <a href="#podnety">Späť na zoznam</a>
+                        </div>
+                    </form>
+                </template>
+                <aside>
+                    <h2>Ako funguje ukážka</h2>
+                    <p>Podnet a fotografiu uvidíte len vy v tejto karte. Po obnovení stránky zmiznú. Mesto ich nedostane.</p>
+                    <p>Na vyskúšanie použite vymyslené údaje a fotografiu bez ľudí a osobných údajov.</p>
+                    <a href="#podnety">Pozrieť podnety</a>
+                </aside>
+            </div>
+        </section>
+
         <section class="office">
             <div class="wrap">
                 <div id="hodiny">
@@ -255,7 +388,7 @@
         </section>
         <section class="wrap" id="otazky">
             <h2>Časté otázky</h2>
-            <wje-accordion>
+            <wje-accordion multiple>
                 <wje-accordion-item>
                     <strong slot="headline">Musím si vopred dohodnúť termín?</strong>
                     <p slot="content">Na bežné vybavenie stačí prísť počas úradných hodín. Ak plánujete sobáš, termín obradu si dohodnite na matrike.</p>
@@ -266,7 +399,7 @@
                 </wje-accordion-item>
                 <wje-accordion-item>
                     <strong slot="headline">Môžem cez túto stránku podať žiadosť?</strong>
-                    <p slot="content">Toto je ukážka webových komponentov. Vyhľadávanie prebieha v prehliadači a stránka neprijíma žiadosti ani osobné údaje.</p>
+                    <p slot="content">Ide o ukážku webových komponentov. Môžete si vyskúšať, ako <a href="#podnet">pridať podnet</a>. Zostane iba v prehliadači a mestu sa nič neodošle.</p>
                 </wje-accordion-item>
             </wje-accordion>
         </section>
