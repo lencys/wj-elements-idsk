@@ -1,0 +1,109 @@
+/* Selected IDSK 3.2.0 values from the portal, header and signpost examples.
+   All WJ component rules below set public custom properties only. */
+:root[data-theme="idsk"] {
+    --page-top: #072c66;
+    --page-link: #0b4199;
+    --page-primary: #126dff;
+    --page-focus: #d96e00;
+    --page-text: #212121;
+    --page-secondary: #757575;
+    --page-subtle: #f5f5f5;
+    --page-border: #bdbdbd;
+    --page-shadow: 0 10px 20px -10px #1a1a1a33;
+    --section-space: 40px;
+    --hero-space: 60px;
+
+    --wje-font-family: "Source Sans 3", sans-serif;
+    --wje-font-size: 1.1875rem;
+    --wje-line-height-normal: 1.75rem;
+    --wje-color-contrast-11: var(--page-text);
+    --wje-color-primary-9: var(--page-primary);
+
+    --wje-card-background: white;
+    --wje-card-color: var(--page-text);
+    --wje-card-border-width: 2px;
+    --wje-card-border-style: solid;
+    --wje-card-border-color: var(--page-border);
+    --wje-card-border-radius: 10px;
+    --wje-card-content-padding: 20px;
+    --wje-card-shadow: none;
+
+    --wje-input-background-color: white;
+    --wje-input-border-color: #424242;
+    --wje-input-border-color-focus: var(--page-focus);
+    --wje-input-border-radius: 5px;
+    --wje-input-border-width: 2px;
+    --wje-input-border-style: solid;
+    --wje-input-color: var(--page-text);
+    --wje-input-font-family: var(--wje-font-family);
+    --wje-input-label-font-size: var(--wje-font-size);
+    --wje-input-label-line-height: var(--wje-line-height-normal);
+    --wje-input-label-margin: 0 0 5px;
+    --wje-input-label-padding: 0;
+    --wje-input-label-display: block;
+    --wje-input-line-height: 36px;
+
+    --wje-breadcrumb-a: var(--page-link);
+    --wje-breadcrumb-a-hover: var(--page-top);
+    --wje-breadcrumb-font-size: 1rem;
+    --wje-breadcrumb-active-font-size: 1rem;
+    --wje-breadcrumb-padding: 5px;
+}
+
+[data-theme="idsk"] wje-accordion-item {
+    --wje-accordion-border: var(--page-border);
+    --wje-accordion-background: white;
+    --wje-accordion-background-hover: var(--page-subtle);
+    --wje-accordion-background-expanded: white;
+    --wje-accordion-border-hover: var(--page-secondary);
+    --wje-accordion-border-expanded: var(--page-link);
+    --wje-accordion-content-color: var(--page-text);
+    --wje-accordion-border-radius: 5px;
+}
+[data-theme="idsk"] wje-button {
+    --wje-font-size: 1rem;
+    --wje-button-border-radius: 5px;
+    --wje-button-border-width: 1px;
+    --wje-button-margin-inline: 0;
+    --wje-button-outline-width: 3px;
+    --wje-color-primary-2: var(--page-secondary);
+    --wje-padding-start: 12px;
+    --wje-padding-end: 12px;
+    --wje-padding-top: 8px;
+    --wje-padding-bottom: 8px;
+}
+[data-theme="idsk"] wje-button[fill] {
+    --wje-color-primary-1: white;
+    --wje-color-primary-9: var(--page-link);
+    --wje-button-border-width: 2px;
+}
+[data-theme="idsk"] .services a:hover {
+    --wje-card-border-color: var(--page-link);
+}
+
+/* Typography and link colors of the surrounding HTML. */
+[data-theme="idsk"] body { letter-spacing: .5px; }
+[data-theme="idsk"] p { line-height: var(--wje-line-height-normal); }
+[data-theme="idsk"] a { color: var(--page-link); }
+[data-theme="idsk"] a:hover { color: var(--page-top); }
+[data-theme="idsk"] :is(header, footer) { font: 1rem/1.5rem var(--wje-font-family); }
+[data-theme="idsk"] :is(.demo, footer) a { color: inherit; }
+[data-theme="idsk"] .identity a:first-child { line-height: 2.1875rem; letter-spacing: 0; }
+[data-theme="idsk"] .identity small { line-height: 1.5rem; letter-spacing: .5px; }
+[data-theme="idsk"] h1 { font: 900 3rem/3.4375rem var(--wje-font-family); letter-spacing: 0; }
+[data-theme="idsk"] h2 { font: 900 2.25rem/2.8125rem var(--wje-font-family); letter-spacing: 0; }
+[data-theme="idsk"] :is(.lead, h3) { font-size: 1.5rem; line-height: 2.25rem; }
+
+@media (max-width: 760px) {
+    :root[data-theme="idsk"] {
+        --wje-font-size: 1rem;
+        --wje-line-height-normal: 1.5rem;
+        --section-space: 30px;
+        --hero-space: 40px;
+    }
+    [data-theme="idsk"] .identity a:first-child { line-height: 1.625rem; }
+    [data-theme="idsk"] .identity small { line-height: 1.25rem; }
+    [data-theme="idsk"] h1 { font-size: 2.25rem; line-height: 2.8125rem; }
+    [data-theme="idsk"] h2 { font-size: 1.5rem; line-height: 2.1875rem; }
+    [data-theme="idsk"] :is(.lead, h3) { font-size: 1.1875rem; line-height: 1.75rem; }
+}
