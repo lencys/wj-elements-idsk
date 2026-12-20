@@ -1,0 +1,40 @@
+#example { overflow-wrap: anywhere; padding-bottom: var(--section-space, 2rem); }
+.example-heading { padding-block: 36px 30px; }
+.example-heading wje-breadcrumbs { margin-bottom: 30px; }
+.example-notes {
+    display: grid;
+    gap: 12px;
+    margin-top: 60px;
+    border-top: 1px solid var(--page-border, var(--wje-border-color));
+    padding-top: 20px;
+    font-size: 1rem;
+}
+.example-notes .demo-row { justify-content: space-between; }
+.example-feedback { margin-top: 35px; display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); }
+.example-feedback [data-top] { justify-self: end; }
+[data-theme="idsk"] .example-feedback [data-top] { --wje-color-primary-9: var(--page-link); }
+.demo-stack, .demo-form, .demo-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+.demo-form { max-width: 610px; }
+.demo-row { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+.demo-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); align-items: start; }
+.demo-grid > *, .demo-row > * { min-width: 0; }
+.catalog-start { align-items: stretch; }
+.catalog-start a { display: block; text-decoration: none; }
+.catalog-start h3 { margin: 12px 0 6px; color: var(--page-link, inherit); text-decoration: underline; }
+.catalog-start wje-icon, .city-icons { color: var(--page-link, inherit); --wje-icon-size: 32px; }
+.catalog-tools { align-items: end; gap: 20px 36px; margin-block: 12px; }
+.catalog-tools wje-input { flex: 1 1 340px; max-width: 550px; }
+.catalog-list h2 { margin-bottom: 20px; }
+.catalog-list ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); list-style: none; gap: 0 40px; padding: 0; }
+.catalog-list li { padding: 16px 0; border-top: 1px solid var(--page-border, var(--wje-border-color)); }
+.catalog-list li a { display: inline-flex; gap: 18px; font-weight: 700; }
+.catalog-list li a span { font-weight: 400; font-variant-numeric: tabular-nums; }
+.catalog-list li p { margin-top: 10px; }
+#example[data-page="rozdiely"] ul { grid-template-columns: minmax(0, 1fr); max-width: 820px; }
+.swatch { width: 44px; height: 44px; border-radius: 5px; border: 1px solid var(--wje-border-color); }
+@media (max-width: 760px) {
+    .catalog-list ul { grid-template-columns: minmax(0, 1fr); }
+    .example-heading { padding-block: 20px; }
+    .example-heading wje-breadcrumbs { margin-bottom: 15px; }
+    .example-notes { margin-top: 36px; }
+}

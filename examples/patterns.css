@@ -1,0 +1,45 @@
+#example .pattern-columns {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
+    gap: var(--section-space, 2rem);
+    align-items: start;
+}
+#example .pattern-text { max-width: 740px; }
+#example .pattern-pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+#example .pattern-options {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+#example .pattern-options legend {
+    font-size: var(--wje-radio-group-label-font-size, 1.25rem);
+    font-weight: 700;
+    padding: 0;
+}
+#example .pattern-options > * + * { margin-top: 16px; }
+#example .pattern-result {
+    border-left: 5px solid var(--page-link, var(--wje-color-primary-9));
+    background: var(--page-subtle, var(--wje-color-contrast-1));
+    padding: 16px 20px;
+    overflow-wrap: anywhere;
+}
+#example .pattern-text dl { grid-template-columns: auto minmax(0, 1fr); }
+#example .pattern-text dd { overflow-wrap: anywhere; }
+#example .pattern-text li + li { margin-top: 10px; }
+#example .pattern-columns aside h3:first-child { margin-top: 0; }
+#example .pattern-columns aside a,
+#example .demo-grid wje-card-content > a { display: inline-block; margin-top: 20px; }
+#example .pattern-text wje-stepper::part(header) { flex-wrap: wrap; }
+#example .pattern-text wje-stepper::part(content) { margin-block: 20px 30px; }
+@media (max-width: 760px) {
+    #example .pattern-columns,
+    #example .pattern-pair,
+    #example .pattern-text dl { grid-template-columns: minmax(0, 1fr); }
+    #example .pattern-text dt { font-weight: 700; }
+    #example .pattern-text wje-stepper { --wje-spacing-medium: 5px; }
+}

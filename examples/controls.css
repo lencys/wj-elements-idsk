@@ -1,0 +1,48 @@
+#example .city-message {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 15px;
+    flex: 1 1 30rem;
+}
+#example .city-message wje-icon {
+    --wje-icon-size: 1.75rem;
+    --wje-icon-color: var(--wje-card-border-color);
+}
+#example .city-message h2, #example .errors h2 {
+    margin-bottom: 5px;
+    font-size: 1.5rem;
+    line-height: 1.875rem;
+}
+#example .city-message p + a { display: inline-block; margin-top: 10px; }
+#example .city-cookies {
+    --wje-sliding-container-background: white;
+    --wje-sliding-container-backdrop-background: #081b3d66;
+}
+#example .city-cookies > div { padding: 25px; max-height: 85dvh; overflow-y: auto; box-sizing: border-box; }
+#example .demo-form [role="status"] { overflow-wrap: anywhere; white-space: pre-line; }
+#example .errors ul { margin-top: 10px; }
+#example .errors li + li { margin-top: 10px; }
+#example .errors:focus { outline: var(--page-focus-ring, 3px solid currentColor); outline-offset: 3px; }
+
+[data-theme="idsk"] #example .city-notice { --wje-card-border-width: 1px 1px 1px 8px; --wje-card-border-radius: 5px; }
+[data-theme="idsk"] #example .city-notice[data-kind="info"] { --wje-card-border-color: var(--page-link); }
+[data-theme="idsk"] #example .city-notice[data-kind="success"] { --wje-card-border-color: #165c34; }
+[data-theme="idsk"] #example .city-notice[data-kind="warning"] { --wje-card-border-color: #b15800; }
+[data-theme="idsk"] #example .city-notice[data-kind="error"] { --wje-card-border-color: var(--wje-input-color-invalid); }
+[data-theme="idsk"] #example .city-feedback {
+    --wje-card-background: var(--page-subtle);
+    --wje-card-border-width: 1px 0;
+    --wje-card-border-radius: 0;
+}
+.city-feedback [data-question] { justify-content: center; }
+.city-feedback [data-question] wje-button { min-width: 130px; }
+@media (max-width: 640px) {
+    .city-feedback [data-question] strong { flex-basis: 100%; }
+    .city-feedback [data-question] wje-button { flex: 1; min-width: 0; }
+}
+[data-theme="idsk"] #example .city-announcement {
+    --wje-card-background: #e5eeff;
+    --wje-card-border-color: var(--page-link);
+    --wje-card-border-width: 0;
+    --wje-card-border-radius: 0;
+}

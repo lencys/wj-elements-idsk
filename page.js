@@ -8,8 +8,19 @@ const mobile = document.querySelector('#mobile');
 const dismiss = document.querySelector('#close');
 const background = document.querySelectorAll('body > :is(header, main, footer, .skip)');
 let restoreFocus = false;
+let opener = menu;
+const profile = document.querySelector('#mobile-profile');
+profile.querySelector('wje-button').onclick = () => {
+    profile.hidden = true;
+    dismiss.focus();
+};
 
-menu.addEventListener('click', () => mobile.open());
+function openMenu(button, signedIn = false) {
+    opener = button;
+    profile.hidden = !signedIn;
+    mobile.open();
+}
+menu.addEventListener('click', () => openMenu(menu));
 mobile.addEventListener('wje-sliding-container:beforeOpen', () => {
     restoreFocus = true;
     menu.setAttribute('aria-expanded', 'true');
@@ -21,7 +32,8 @@ mobile.addEventListener('wje-sliding-container:beforeClose', () => {
     for (const part of background) part.inert = false;
 });
 mobile.addEventListener('wje-sliding-container:afterClose', () => {
-    if (restoreFocus) menu.focus();
+    profile.hidden = true;
+    if (restoreFocus) opener.focus();
 });
 dismiss.addEventListener('click', () => mobile.close());
 mobile.addEventListener('click', event => {
@@ -30,7 +42,7 @@ mobile.addEventListener('click', event => {
         mobile.close();
     }
 });
-matchMedia('(max-width: 520px)').addEventListener('change', event => {
+matchMedia('(max-width: 760px)').addEventListener('change', event => {
     if (!event.matches) mobile.close();
 });
 
@@ -84,20 +96,43 @@ const directory = document.querySelector('#directory');
 const title = document.title;
 const reports = document.querySelector('#podnety');
 const report = document.querySelector('#podnet');
+// Both layouts use the same parent destination and a Slovak accessible name.
+function setTrail(crumbs, items) {
+    crumbs.items = items;
+    const parent = items.at(-2);
+    const back = document.createElement('wje-button');
+    back.classList.add('trail-back');
+    back.setAttribute('href', parent.href);
+    back.setAttribute('fill', 'link');
+    back.setAttribute('color', 'primary');
+    back.innerHTML = '<wje-icon name="arrow-left" slot="start"></wje-icon>';
+    back.append(parent.label);
+    if (crumbs.nextElementSibling?.matches('.trail-back')) crumbs.nextElementSibling.remove();
+    crumbs.after(back);
+}
+
 function showPage() {
     const hash = location.hash || '#domov';
     const target = document.getElementById(hash.slice(1));
     const service = target?.matches('#detail article') ? target : null;
-    const view = service ? detail : target === report || target === reports ? target : directory;
-    for (const page of [directory, detail, reports, report]) page.hidden = page !== view;
-    for (const part of document.querySelectorAll('.office, #otazky')) part.hidden = view === report || view === reports;
+    const key = hash.slice(1);
+    const isExample = Object.hasOwn(indexNames, key) || Object.hasOwn(exampleGroups, key) || exampleCodes.some(code => exampleLink(code) === hash);
+    const view = service ? detail : target === report || target === reports ? target : isExample || !target ? exampleView : directory;
+    const active = view === exampleView && key.startsWith('idsk-') ? '#' + groupFor(key.slice(5)) : service ? '#sluzby' : hash;
+    for (const page of [directory, detail, reports, report, exampleView]) page.hidden = page !== view;
+    for (const part of document.querySelectorAll('.office, #otazky')) part.hidden = view !== directory && view !== detail;
     for (const article of detail.querySelectorAll('article')) article.hidden = article !== service;
     for (const link of document.querySelectorAll('nav wje-menu-item[href]')) {
-        if (link.getAttribute('href') === (service ? '#sluzby' : hash)) link.setAttribute('aria-current', 'page');
+        if (link.getAttribute('href') === active) link.setAttribute('aria-current', 'page');
         else link.removeAttribute('aria-current');
     }
     const content = service || view;
     document.querySelector('.skip').href = view === directory ? '#obsah' : '#' + content.id;
+    if (view === exampleView) {
+        showExample(isExample ? key : 'idsk-3-04');
+        return;
+    }
+    exampleView.replaceChildren();
     if (view === directory) {
         document.title = title;
         if (target && location.hash) target.scrollIntoView();
@@ -109,10 +144,21 @@ function showPage() {
     if (service) trail.push({ id: 'sluzby', label: 'Služby', href: '#sluzby' });
     if (view === report) trail.push({ id: 'podnety', label: 'Podnety pre mesto', href: '#podnety' });
     trail.push({ id: content.id, label: heading.textContent });
-    view.querySelector('wje-breadcrumbs').items = trail;
+    setTrail(view.querySelector('wje-breadcrumbs'), trail);
     document.title = heading.textContent + ' | Lipový Brod | Ukážka WJ Elements';
     heading.focus({ preventScroll: true });
     window.scrollTo(0, 0);
 }
+// The skip link and back-to-top button keep the current route and any form draft.
+document.querySelector('.skip').addEventListener('click', event => {
+    event.preventDefault();
+    document.querySelector('main').focus();
+    document.querySelector('main').scrollIntoView();
+});
+document.querySelector('#back-top').addEventListener('click', event => {
+    event.preventDefault();
+    document.querySelector('.skip').focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+});
 window.addEventListener('hashchange', showPage);
 customElements.whenDefined('wje-breadcrumbs').then(showPage);

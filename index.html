@@ -11,18 +11,34 @@
     <link rel="stylesheet" href="./assets/fonts.css">
     <link rel="stylesheet" href="./page.css">
     <link rel="stylesheet" href="./idsk.css">
+    <link rel="stylesheet" href="./examples/catalog.css">
+    <link rel="stylesheet" href="./examples/controls.css">
+    <link rel="stylesheet" href="./examples/components.css">
+    <link rel="stylesheet" href="./examples/patterns.css">
+    <link rel="stylesheet" href="./examples/templates.css">
     <script>window.translations = new Map([["sk-sk", {}]]);</script>
     <script type="module">
         import { Localizer } from 'https://cdn.jsdelivr.net/npm/wj-elements@0.13.1/dist/wje-master.js';
 
         Localizer.registerTranslation({
             code: 'sk-sk',
+            'wj.stepper.button.previous': 'Späť',
+            'wj.stepper.button.next': 'Ďalej',
+            'wj.stepper.button.finish': 'Potvrdiť',
+            'wj.pagination.prev': 'Predchádzajúca strana',
+            'wj.pagination.next': 'Nasledujúca strana',
+            'wj.file.upload.error.file.too.large': 'Vyberte fotografiu s veľkosťou najviac 5 MB.',
             'wj.file.upload.error.max.files': 'Vyberte iba jednu fotografiu.',
             'wj.file.upload.error.invalid.type': 'Vyberte fotografiu vo formáte JPG alebo PNG.'
         });
     </script>
     <script defer src="./reports.js"></script>
     <script defer src="./report.js"></script>
+    <script defer src="./examples/catalog.js"></script>
+    <script defer src="./examples/controls.js"></script>
+    <script defer src="./examples/components.js"></script>
+    <script defer src="./examples/patterns.js"></script>
+    <script defer src="./examples/templates.js"></script>
     <script defer src="./page.js"></script>
 </head>
 <body id="domov">
@@ -57,9 +73,22 @@
                 <wje-menu-item manual aria-label="Mestský úrad">
                     Mestský úrad
                     <wje-menu slot="submenu" placement="bottom-start" aria-label="Mestský úrad">
+                        <wje-menu-item href="#idsk-3-09">Mestský portál</wje-menu-item>
+                        <wje-menu-item href="#idsk-3-06">Rezervácia návštevy</wje-menu-item>
                         <wje-menu-item href="#hodiny">Úradné hodiny</wje-menu-item>
                         <wje-menu-item href="#otazky">Časté otázky</wje-menu-item>
                         <wje-menu-item href="#kontakt">Kontakt</wje-menu-item>
+                    </wje-menu>
+                </wje-menu-item>
+                <wje-menu-item manual aria-label="Ukážky IDSK">
+                    Ukážky IDSK
+                    <wje-menu slot="submenu" placement="bottom-start" aria-label="Ukážky IDSK">
+                        <wje-menu-item href="#katalog">Všetky ukážky</wje-menu-item>
+                        <wje-menu-item href="#sablony">Šablóny stránok</wje-menu-item>
+                        <wje-menu-item href="#vzory">Vzory</wje-menu-item>
+                        <wje-menu-item href="#komponenty">Komponenty</wje-menu-item>
+                        <wje-menu-item href="#styly">Štýly a ikony</wje-menu-item>
+                        <wje-menu-item href="#rozdiely">Rozdiely oproti IDSK</wje-menu-item>
                     </wje-menu>
                 </wje-menu-item>
             </wje-menu>
@@ -72,15 +101,28 @@
                 <h2>Menu</h2>
                 <wje-button id="close" fill="outline" color="primary"><wje-icon name="x" slot="start"></wje-icon>Zavrieť</wje-button>
             </div>
+            <div id="mobile-profile" hidden>
+                <h3>Jana Lipová</h3>
+                <p>Ukážkový profil</p>
+                <wje-button color="primary" fill="link">Odhlásiť sa</wje-button>
+            </div>
             <wje-menu active aria-label="Hlavná navigácia">
                 <wje-menu-item href="#domov">Domov</wje-menu-item>
                 <wje-menu-item href="#hladat"><wje-icon slot="start" name="search"></wje-icon>Vyhľadať službu</wje-menu-item>
                 <wje-menu-item href="#sluzby">Všetky služby</wje-menu-item>
                 <wje-menu-item href="#podnety">Zoznam podnetov</wje-menu-item>
                 <wje-menu-item href="#podnet">Pridať podnet</wje-menu-item>
+                <wje-menu-item href="#idsk-3-09">Mestský portál</wje-menu-item>
+                <wje-menu-item href="#idsk-3-06">Rezervácia návštevy</wje-menu-item>
                 <wje-menu-item href="#hodiny">Úradné hodiny</wje-menu-item>
                 <wje-menu-item href="#otazky">Časté otázky</wje-menu-item>
                 <wje-menu-item href="#kontakt">Kontakt</wje-menu-item>
+                <wje-menu-item href="#katalog">Všetky ukážky</wje-menu-item>
+                <wje-menu-item href="#sablony">Šablóny stránok</wje-menu-item>
+                <wje-menu-item href="#vzory">Vzory</wje-menu-item>
+                <wje-menu-item href="#komponenty">Komponenty</wje-menu-item>
+                <wje-menu-item href="#styly">Štýly a ikony</wje-menu-item>
+                <wje-menu-item href="#rozdiely">Rozdiely oproti IDSK</wje-menu-item>
             </wje-menu>
         </nav>
     </wje-sliding-container>
@@ -192,7 +234,7 @@
         </div>
 
         <div id="detail" class="wrap" hidden>
-            <wje-breadcrumbs aria-label="Poloha na stránke" breakpoint="520" breakpoint-collapse="menu" collapsed-variant="back"></wje-breadcrumbs>
+            <wje-breadcrumbs aria-label="Poloha na stránke"></wje-breadcrumbs>
             <article id="pobyt" hidden>
                 <h1 tabindex="-1">Trvalý pobyt</h1>
                 <p class="lead">Sťahujete sa v rámci mesta alebo potrebujete potvrdenie o adrese? Na ohlasovni vám pomôžu s oboma požiadavkami.</p>
@@ -285,7 +327,7 @@
         </div>
 
         <section id="podnety" class="wrap" hidden>
-            <wje-breadcrumbs aria-label="Poloha na stránke" breakpoint="520" breakpoint-collapse="menu" collapsed-variant="back"></wje-breadcrumbs>
+            <wje-breadcrumbs aria-label="Poloha na stránke"></wje-breadcrumbs>
             <div class="report-heading">
                 <h1 tabindex="-1">Podnety pre mesto</h1>
                 <wje-button href="#podnet" color="primary">Pridať podnet</wje-button>
@@ -301,7 +343,7 @@
                     <wje-option value="open">V riešení</wje-option>
                     <wje-option value="done">Vyriešený</wje-option>
                 </wje-select>
-                <wje-checkbox color="primary">Len moje podnety</wje-checkbox>
+                <wje-checkbox>Len moje podnety</wje-checkbox>
                 <wje-button type="button" color="primary" fill="link">Zrušiť filtre</wje-button>
             </div>
             <h2 id="report-count" aria-live="polite" aria-atomic="true"></h2>
@@ -310,7 +352,7 @@
         </section>
 
         <section id="podnet" class="wrap" hidden>
-            <wje-breadcrumbs aria-label="Poloha na stránke" breakpoint="520" breakpoint-collapse="menu" collapsed-variant="back"></wje-breadcrumbs>
+            <wje-breadcrumbs aria-label="Poloha na stránke"></wje-breadcrumbs>
             <h1 tabindex="-1">Pridať podnet</h1>
             <p class="lead">Všimli ste si poškodenú lavičku alebo nefunkčnú lampu? Opíšte, čo sa stalo a kde.</p>
             <div class="report-layout">
@@ -360,6 +402,8 @@
             </div>
         </section>
 
+        <div id="example" hidden></div>
+
         <section class="office">
             <div class="wrap">
                 <div id="hodiny">
@@ -400,7 +444,10 @@
     </main>
     <footer>
         <div class="wrap">
-            <a href="#domov">Späť hore</a>
+            <a href="#obsah" id="back-top">Späť hore</a>
+            <a href="#katalog">Ukážky IDSK</a>
+            <a href="#idsk-3-10">Vyhlásenie o prístupnosti</a>
+            <a href="#idsk-3-03">Nastavenia cookies</a>
             <a href="https://github.com/lencys/wj-elements-idsk/blob/main/idsk.css">CSS tokeny</a>
             <a href="https://github.com/lencys/wj-elements-idsk/archive/refs/heads/main.zip">Stiahnuť ukážku (ZIP)</a>
             <a href="https://elements.webjet.sk/">WJ Elements</a>

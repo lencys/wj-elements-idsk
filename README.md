@@ -4,6 +4,18 @@
 
 Explore eight services in Lipový Brod, a fictional Slovak town. [Report a broken streetlight](https://lencys.github.io/wj-elements-idsk/#podnet) with a sample photo, then find your report in the list. Switch **Téma IDSK 3.2.0** off and on to compare the same WJ components while keeping your draft.
 
+## Explore IDSK in the town navigation
+
+Open **Ukážky IDSK → Všetky ukážky**. [Search the catalogue](https://lencys.github.io/wj-elements-idsk/#katalog) by a Slovak name or a number from the Figma library, such as `1.12`. The 58 numbered entries cover [32 components](https://lencys.github.io/wj-elements-idsk/#komponenty), [16 patterns](https://lencys.github.io/wj-elements-idsk/#vzory) and [10 templates](https://lencys.github.io/wj-elements-idsk/#sablony). The examples adapt the designs to a fictional town and use WJ icons. They illustrate the named designs and selected variants. They do not reproduce the entire Figma asset library.
+
+- Start with the [portal home page](https://lencys.github.io/wj-elements-idsk/#idsk-3-09), a [service detail](https://lencys.github.io/wj-elements-idsk/#matrika) or the [two 404 variants](https://lencys.github.io/wj-elements-idsk/#idsk-3-04).
+- [Book a sample visit](https://lencys.github.io/wj-elements-idsk/#idsk-3-06). Try the empty second step, then go back and select **Prídem so sprievodom**. Edit the summary, download your sample attachment or start again. Data stays in memory. Refresh to clear it.
+- Try [linked errors](https://lencys.github.io/wj-elements-idsk/#idsk-1-10), [four notifications](https://lencys.github.io/wj-elements-idsk/#idsk-1-14), [accordion controls](https://lencys.github.io/wj-elements-idsk/#idsk-2-09) and [an editable data panel](https://lencys.github.io/wj-elements-idsk/#idsk-1-19). The [cookie settings](https://lencys.github.io/wj-elements-idsk/#idsk-3-03) simulate consent without setting cookies or running analytics.
+
+Each example names its building blocks. The [comparison notes](docs/idsk.md) document remaining differences and the public APIs used. For the visual foundations, open [Štýly a ikony](https://lencys.github.io/wj-elements-idsk/#styly).
+
+[![IDSK catalogue inside Lipový Brod](docs/catalog.png)](https://lencys.github.io/wj-elements-idsk/#katalog)
+
 ## Run it without a build step
 
 Download and extract the ZIP, then open `index.html` in your browser. The page loads **WJ Elements 0.13.1** from jsDelivr, so you need an internet connection. You can edit the HTML and CSS and refresh the page directly.
@@ -31,7 +43,7 @@ This is an independent theming experiment based on selected patterns from [IDSK]
 
 The [IDSK 3.2.0 reference](https://www.npmjs.com/package/@id-sk/react/v/3.2.0) combines direct links and dropdowns in `WebsiteNavigation` and uses `HeaderDrawer` on small screens. This demo uses WJ Elements throughout the page. It does not load React or IDSK scripts.
 
-The [desktop menu](docs/menu.png) uses `wje-menu variant="megamenu"`. Each dropdown is a `wje-menu-item` with a nested menu in the `submenu` slot. Each `wje-menu-item href` renders a native link. The menu handles arrow keys, Home, End, Enter, Space and Escape. The theme sets the chevron angles with `--wje-menu-item-submenu-rotation` and `--wje-menu-item-submenu-rotation-expanded`. At 520 px and below, the [mobile panel](docs/mobile-menu.png) opens a vertical `wje-menu` in a `wje-sliding-container`. It lists the destinations directly.
+The [desktop menu](docs/menu.png) uses `wje-menu variant="megamenu"`. Each dropdown is a `wje-menu-item` with a nested menu in the `submenu` slot. Each `wje-menu-item href` renders a native link. The menu handles arrow keys, Home, End, Enter, Space and Escape. The theme sets the chevron angles with `--wje-menu-item-submenu-rotation` and `--wje-menu-item-submenu-rotation-expanded`. At 760 px and below, the [mobile panel](docs/mobile-menu.png) opens a vertical `wje-menu` in a `wje-sliding-container`. It lists the destinations directly.
 
 ## How to reuse it
 
@@ -59,7 +71,9 @@ Load the linked WJ styles first, then [the font declarations](assets/fonts.css) 
 }
 ```
 
-Some components declare their own defaults on the host. Set the button padding on `wje-button` and the accordion variables on `wje-accordion-item`. The WJ bundle stays unchanged. The demo uses neither Shadow DOM injection nor `::part()` overrides.
+[The catalogue](examples/catalog.js) mounts one example at a time. Its plain scripts register examples for [controls](examples/controls.js), [other components](examples/components.js), [patterns](examples/patterns.js) and [templates](examples/templates.js). The corresponding CSS files sit next to the scripts. A fragment such as `#idsk-3-09` works from a ZIP and on GitHub Pages. Unknown fragments display a sample 404 view. A static host still determines the HTTP status.
+
+Some components declare their own defaults on the host. Set the button padding on `wje-button` and the accordion variables on `wje-accordion-item`. The WJ bundle stays unchanged. The theme uses public `::part()` selectors for details such as the focus target and card sizing. It never writes into Shadow DOM.
 
 ## What the token API covers
 
@@ -67,16 +81,16 @@ Some components declare their own defaults on the host. Set the button padding o
 | --- | --- | --- |
 | `wje-input` | 48 px height, 19 px value, 15 px horizontal padding, 3 px orange focus outline | Height follows line height and border width. Use the paired required symbol properties to move the asterisk to the label. |
 | `wje-button` | 48 px submit button with Source Sans 3 at 16 px, weight 700 and line height 24 px | Inline padding of 15 px gives the submit button a width of 164 px. |
-| `wje-card` and `wje-card-content` | 2 px border, 10 px corners, 20 px content padding, no shadow | The internal panel has no fill-height option. Cards with longer copy can differ in height. |
-| `wje-accordion-item` | Border, background and content color follow the theme | The headline color and spacing have internal rules that limit theming. |
-| `wje-menu` and `wje-menu-item` | The panel opens 5 px below the trigger. The 25 px chevron rotates upwards. | Set `--wje-menu-margin-top: 5px` on the nested menu. The gap stays inside the popup so the pointer can reach the links. The orange outline is applied to the open trigger itself. |
+| `wje-card` and `wje-card-content` | 2 px border, 10 px corners, 20 px content padding, no shadow | Set the host and its `::part(native)` to 100% height to align the signposts. |
+| `wje-accordion-item` | Border, background and content color follow the theme | The headline part sets padding and the slotted heading supplies typography. |
+| `wje-menu` and `wje-menu-item` | The panel opens 5 px below the trigger. The 25 px chevron rotates upwards. | Set `--wje-menu-margin-top: 5px` on the nested menu. The gap stays inside the popup so the pointer can reach the links. Hover uses a grey inset border. Keyboard focus uses an orange outline. Opening the menu by pointer gives the trigger a blue background and underline. |
 | `wje-radio-group` and `wje-radio` | 40 px radio buttons, 2 px unselected border and a 24 px bold heading | The selected indicator uses the WJ ring. The reference uses a center dot. |
-| `wje-select` and `wje-checkbox` | 48 px status selector and 40 px checkbox | Check keyboard behavior and focus before reuse. |
+| `wje-select` and `wje-checkbox` | 48 px status selector and 44 px checkbox | The checkbox shrinks to 24 px below 768 px. The selected text in the dropdown stays at 14 px. |
 
-The page keeps one form and one picker. After a successful submission, `form.reset()` restores the fields without replacing their DOM nodes. The reset listener also calls `removeFile(file)` for the pending attachment. The report retains the original File in memory for the download link.
+The report page keeps one form and one picker. After a successful submission, `form.reset()` restores the fields without replacing their DOM nodes. The reset listener also calls `removeFile(file)` for the pending attachment. The report retains the original File in memory for the download link.
 
-The header identifies this as a demo. The compact breadcrumbs and toggle still need keyboard and accessibility review. For example, axe reports nested interactive controls on the switch.
+The header identifies this as a demo. Small screens use a WJ link button for the parent destination. The theme toggle needs further accessibility review because axe reported nested interactive controls.
 
 ## Credits
 
-The [WJ Elements](https://github.com/lencys/wj-elements) runtime is [MIT licensed](assets/WJ-Elements-LICENSE.txt). [Source Sans 3](https://fontsource.org/fonts/source-sans-3) comes from Fontsource Variable 5.3.2, with [SIL Open Font License 1.1](assets/Source-Sans-3-OFL.txt). The illustration was generated for this example with AI. The demo code is available under the [MIT license](LICENSE).
+The [WJ Elements](https://github.com/lencys/wj-elements) runtime is [MIT licensed](assets/WJ-Elements-LICENSE.txt). [Source Sans 3](https://fontsource.org/fonts/source-sans-3) comes from Fontsource Variable 5.3.2, with [SIL Open Font License 1.1](assets/Source-Sans-3-OFL.txt). The main illustration was generated for this example with AI. The two SVG landscapes were drawn for the portal template. The demo code is available under the [MIT license](LICENSE).

@@ -1,0 +1,121 @@
+#example .office-card wje-card-content > div,
+#example .city-contents {
+    display: grid;
+    grid-template-columns: minmax(210px, 1fr) minmax(0, 2fr);
+    gap: 32px;
+    align-items: start;
+}
+#example .office-card wje-img { display: block; aspect-ratio: 451 / 392; }
+#example .office-card wje-card-content > div { align-items: center; }
+#example .data-row { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: 20px; }
+#example .data-row dl { margin: 0; min-width: 0; }
+#example .data-row dd { min-width: 0; overflow-wrap: anywhere; }
+#example .data-row wje-icon { --wje-icon-size: 20px; }
+#example .city-contents nav { display: grid; justify-items: start; gap: 16px; }
+#example .city-contents section { gap: 12px; }
+#example .city-contents h2 { scroll-margin-block: 20px; }
+#example .demo-stack > a, #example-body > a { justify-self: start; }
+#example[data-page="1.24"] h2,
+#example .office-hours { margin-bottom: 24px; }
+#example[data-page="1.23"] wje-tab-group { display: block; margin-top: 24px; }
+#example[data-page="1.25"] article { border-bottom: 1px solid var(--page-border, var(--wje-border-color)); padding-bottom: 20px; }
+#example[data-page="1.25"] h3 { flex: 1 1 240px; }
+#example wje-tooltip, #example wje-tooltip a { display: inline-flex; gap: 6px; align-items: center; justify-self: start; }
+#example .city-links > a, #example .office-hours + a { display: inline-flex; align-items: center; gap: 8px; }
+#example :is(.city-links, .office-hours + a) wje-icon { flex-shrink: 0; }
+#example wje-tooltip::part(native) { max-width: min(240px, 85vw); white-space: normal; }
+#example[data-page="1.20"] #example-body { padding-bottom: 60px; }
+#example .office-hours { width: 100%; max-width: 740px; border-collapse: collapse; }
+#example .office-hours caption { margin-bottom: 16px; text-align: left; font-weight: 700; font-size: 1.25rem; }
+#example .office-hours :is(th, td) { padding: 12px; text-align: left; border-bottom: 1px solid var(--page-border, var(--wje-border-color)); }
+#example .office-hours tbody th { font-weight: 400; }
+
+[data-theme="idsk"] #example .data-panel { --wje-card-border-width: 1px; --wje-card-border-radius: 5px; }
+[data-theme="idsk"] #example .data-panel::part(native) { border-inline-start: 5px solid var(--page-link); }
+[data-theme="idsk"] #example .data-row dt { font-weight: 700; }
+[data-theme="idsk"] #example wje-tooltip {
+    --wje-tooltip-background: var(--page-text);
+    --wje-tooltip-arrow-color: var(--page-text);
+    --wje-tooltip-color: white;
+    --wje-tooltip-font-size: 1rem;
+    --wje-tooltip-line-height: 1.5;
+    --wje-tooltip-spacing: 10px 15px;
+}
+[data-theme="idsk"] #example wje-divider { --wje-divider-spacing: 0; --wje-divider-border-color: var(--page-border); }
+[data-theme="idsk"] #example wje-divider.strong-rule { --wje-divider-border-width: 3px; }
+[data-theme="idsk"] #example wje-tab {
+    --wje-tab-color-active: var(--page-link);
+    --wje-tab-color-hover: var(--page-subtle);
+    --wje-tab-font-weight: 700;
+    --wje-tab-letter-spacing: normal;
+    --wje-tab-font-size: 1rem;
+    --wje-tab-padding-inline: 12px;
+}
+[data-theme="idsk"] #example wje-tab::part(native) { text-transform: none; color: var(--page-link); }
+[data-theme="idsk"] #example wje-tab::part(native):hover { outline: var(--page-hover-ring); outline-offset: -5px; }
+[data-theme="idsk"] #example wje-tab::part(native):focus-visible { outline: var(--page-focus-ring); outline-offset: -3px; }
+[data-theme="idsk"] #example wje-tab:focus-visible { outline: var(--page-focus-ring); outline-offset: -3px; }
+[data-theme="idsk"] #example wje-dialog {
+    --wje-dialog-width: min(560px, 90vw);
+    --wje-dialog-border-radius: 10px;
+    --wje-dialog-headline-font-size: 1.5rem;
+    --wje-dialog-headline-font-weight: 700;
+    --wje-dialog-headline-text-transform: none;
+    --wje-dialog-headline-letter-spacing: normal;
+    --wje-font-family-secondary: var(--wje-font-family);
+}
+[data-theme="idsk"] #example wje-dialog::part(headline) { white-space: normal; }
+[data-theme="idsk"] #example wje-chip {
+    --wje-chip-background: #e7f0ff;
+    --wje-chip-color: var(--page-link);
+    --wje-chip-background-hover: var(--wje-chip-background);
+    --wje-chip-color-hover: var(--wje-chip-color);
+    --wje-font-size: 1rem;
+}
+[data-theme="idsk"] #example wje-chip::part(native) { cursor: default; border-radius: 5px; }
+[data-theme="idsk"] #example .city-steps { max-width: 740px; gap: 16px; }
+[data-theme="idsk"] #example .city-steps wje-progress-bar {
+    --wje-progress-bar-background-color: #e7f0ff;
+    --wje-progress-bar-color: var(--page-link);
+}
+[data-theme="idsk"] #example .city-steps wje-accordion-item {
+    --wje-accordion-background: #e7f0ff;
+    --wje-accordion-border: #e7f0ff;
+    --wje-accordion-background-hover: #e7f0ff;
+    --wje-accordion-content-margin: 12px;
+}
+[data-theme="idsk"] #example .city-steps wje-accordion-item.expanded { --wje-accordion-marker-rotate: 180deg; }
+[data-theme="idsk"] #example .city-steps wje-accordion-item.expanded::part(headline) {
+    background: var(--page-link);
+    color: white;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+}
+[data-theme="idsk"] #example .office-hours thead { background: var(--page-subtle); }
+[data-theme="idsk"] #example wje-pagination {
+    --wje-pagination-page-button-width: 40px;
+    --wje-pagination-page-button-gap: 10px;
+}
+[data-theme="idsk"] #example wje-pagination::part(page-button) {
+    --wje-button-border-radius: 5px;
+    --wje-font-size: 1rem;
+    --wje-color-contrast-11: var(--page-link);
+    border-radius: 5px;
+}
+[data-theme="idsk"] #example wje-pagination::part(current-page) {
+    --wje-color-contrast-0: var(--page-link);
+    --wje-color-contrast-3: var(--page-link);
+    --wje-color-contrast-11: white;
+}
+[data-theme="idsk"] #example wje-pagination::part(page-button):hover { outline: var(--page-hover-ring); }
+[data-theme="idsk"] #example wje-pagination::part(page-button):focus-within { outline: var(--page-focus-ring); outline-offset: 2px; }
+[data-theme="idsk"] #example .city-contents nav { padding-left: 20px; border-left: 4px solid var(--page-link); }
+
+@media (max-width: 680px) {
+    #example .office-card wje-card-content > div, #example .city-contents { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+    #example .data-row dl { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+    #example .data-row dt:not(:first-child) { margin-top: 10px; }
+    #example .data-row .demo-row { gap: 8px; }
+    #example .office-hours :is(th, td) { padding: 8px; }
+    [data-theme="idsk"] #example wje-pagination { --wje-pagination-page-button-width: 34px; }
+}
