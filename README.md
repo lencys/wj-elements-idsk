@@ -1,12 +1,12 @@
 # WJ Elements with an IDSK 3.2.0 theme
 
-[**Published demo · 0.12.0**](https://lencys.github.io/wj-elements-idsk/) · [Theme CSS](idsk.css) · [Mobile screenshot](docs/phone.png)
+[**Live demo**](https://lencys.github.io/wj-elements-idsk/) · [Download ZIP](https://github.com/lencys/wj-elements-idsk/archive/refs/heads/main.zip) · [Theme CSS](idsk.css) · [Mobile screenshot](docs/phone.png)
 
-Explore eight services in Lipový Brod, a fictional Slovak town. Report a broken streetlight with a photo, then find your report in the list. This preview uses the **local WJ Elements 0.13.0 package**. The public demo still uses 0.12.0.
+Explore eight services in Lipový Brod, a fictional Slovak town. [Report a broken streetlight](https://lencys.github.io/wj-elements-idsk/#podnet) with a sample photo, then find your report in the list. Switch **Téma IDSK 3.2.0** off and on to compare the same WJ components while keeping your draft.
 
-## Run the preview
+## Run it without a build step
 
-Serve the extracted directory over HTTP. For example, run `python3 -m http.server 4184 --bind 127.0.0.1` there and open [the form](http://127.0.0.1:4184/#podnet). The preview ZIP already includes the compiled WJ modules in `wj-elements/`. No package install, build or internet connection is needed. If you have only the source files, copy the contents of the candidate package's `dist/` directory into `wj-elements/` first.
+Download and extract the ZIP, then open `index.html` in your browser. The page loads **WJ Elements 0.13.1** from jsDelivr, so you need an internet connection. You can edit the HTML and CSS and refresh the page directly.
 
 This is an independent theming experiment based on selected patterns from [IDSK](https://idsk.gov.sk/) and the [3.2.0 Figma library](https://www.figma.com/community/file/1715011944034601606/idsk-3-2-0). It has no government affiliation and makes no claim of IDSK or accessibility compliance.
 
