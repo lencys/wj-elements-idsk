@@ -10,14 +10,31 @@ const background = document.querySelectorAll('body > :is(header, main, footer, .
 let restoreFocus = false;
 let opener = menu;
 const profile = document.querySelector('#mobile-profile');
-profile.querySelector('wje-button').onclick = () => {
-    profile.hidden = true;
-    dismiss.focus();
+const login = document.querySelector('#demo-login');
+const representation = profile.querySelector('dd:last-child');
+
+function showProfile(signedIn) {
+    login.hidden = signedIn;
+    profile.hidden = !signedIn;
+    document.querySelector('#drawer-actions').hidden = !signedIn;
+    representation.textContent = 'Vo vlastnom mene';
+}
+
+login.onclick = () => {
+    showProfile(true);
+    profile.querySelector('wje-button').focus();
+};
+profile.querySelector('[data-switch-user]').onclick = () => {
+    representation.textContent = representation.textContent === 'Vo vlastnom mene' ? 'Združenie Lipka' : 'Vo vlastnom mene';
+};
+profile.querySelector('[data-sign-out]').onclick = () => {
+    showProfile(false);
+    login.focus();
 };
 
 function openMenu(button, signedIn = false) {
     opener = button;
-    profile.hidden = !signedIn;
+    showProfile(signedIn);
     mobile.open();
 }
 menu.addEventListener('click', () => openMenu(menu));
@@ -26,7 +43,9 @@ mobile.addEventListener('wje-sliding-container:beforeOpen', () => {
     menu.setAttribute('aria-expanded', 'true');
     for (const part of background) part.inert = true;
 });
-mobile.addEventListener('wje-sliding-container:open', () => dismiss.focus());
+mobile.addEventListener('wje-sliding-container:open', () => {
+    if (!mobile.contains(document.activeElement) || document.activeElement === mobile) dismiss.focus();
+});
 mobile.addEventListener('wje-sliding-container:beforeClose', () => {
     menu.setAttribute('aria-expanded', 'false');
     for (const part of background) part.inert = false;
@@ -37,7 +56,7 @@ mobile.addEventListener('wje-sliding-container:afterClose', () => {
 });
 dismiss.addEventListener('click', () => mobile.close());
 mobile.addEventListener('click', event => {
-    if (event.target.closest('wje-menu-item[href]')) {
+    if (event.target.closest('[href]')) {
         restoreFocus = false;
         mobile.close();
     }
@@ -71,6 +90,22 @@ function filterServices() {
     results.textContent = !query ? 'Všetky služby' : count ? 'Nájdené služby (' + count + ')' : 'Nenašli sme žiadnu službu';
 }
 
+const drawerSearch = document.querySelector('#drawer-search');
+drawerSearch.onsubmit = event => {
+    event.preventDefault();
+    input.value = drawerSearch.querySelector('wje-input').value;
+    filterServices();
+    restoreFocus = false;
+    mobile.close();
+    location.hash = 'sluzby';
+    if (!directory.hidden) results.focus();
+};
+drawerSearch.addEventListener('keydown', event => {
+    if (event.key === 'Enter' && !event.isComposing && event.target.matches('wje-input')) {
+        event.preventDefault();
+        drawerSearch.requestSubmit();
+    }
+});
 input.addEventListener('wje-input:input', filterServices);
 input.addEventListener('keydown', event => {
     if (event.key === 'Enter' && !event.isComposing) {
@@ -111,7 +146,9 @@ function setTrail(crumbs, items) {
     crumbs.after(back);
 }
 
-function showPage() {
+let previousRoute;
+function showPage(event) {
+    if (event?.oldURL) previousRoute = new URL(event.oldURL).hash || '#domov';
     const hash = location.hash || '#domov';
     const target = document.getElementById(hash.slice(1));
     const service = target?.matches('#detail article') ? target : null;
@@ -137,6 +174,7 @@ function showPage() {
         document.title = title;
         if (target && location.hash) target.scrollIntoView();
         if (target === form) input.focus();
+        if (target?.id === 'sluzby') results.focus({ preventScroll: true });
         return;
     }
     const heading = content.querySelector('h1');

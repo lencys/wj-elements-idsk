@@ -11,7 +11,12 @@
 }
 .example-notes .demo-row { justify-content: space-between; }
 .example-feedback { margin-top: 35px; display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); }
-.example-feedback [data-top] { justify-self: end; }
+.example-feedback > .wrap { display: flex; justify-content: flex-end; }
+[data-theme="idsk"] #example:has(.example-feedback) { padding-bottom: 0; }
+[data-theme="idsk"] .example-feedback { gap: 0; }
+[data-theme="idsk"] .example-feedback [data-top]::part(native) { border-radius: 10px 10px 0 0; }
+[data-theme="idsk"] .feedback-strip { background: var(--page-subtle); border-top: 1px solid var(--page-border); }
+[data-theme="idsk"] body:has(.example-feedback) > footer { margin-top: 0; }
 [data-theme="idsk"] .example-feedback [data-top] { --wje-color-primary-9: var(--page-link); }
 .demo-stack, .demo-form, .demo-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
 .demo-form { max-width: 610px; }

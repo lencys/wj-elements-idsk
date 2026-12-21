@@ -56,11 +56,14 @@
     --wje-input-label-display: block;
     --wje-input-line-height: 36px;
 
-    --wje-breadcrumb-a: var(--page-link);
+    --wje-breadcrumb-a: #000;
     --wje-breadcrumb-a-hover: var(--page-top);
     --wje-breadcrumb-font-size: 1rem;
-    --wje-breadcrumb-active-font-size: 1rem;
-    --wje-breadcrumb-padding: 5px;
+    --wje-breadcrumb-active-font-size: var(--wje-breadcrumb-font-size);
+    --wje-breadcrumb-active-font-weight: 400;
+    --wje-breadcrumb-padding: 0;
+    --wje-color-danger-9: #c3112b;
+    --wje-color-success-9: #078814;
 }
 
 [data-theme="idsk"] wje-card::part(native) { box-sizing: border-box; }
@@ -125,7 +128,9 @@ main h1[tabindex="-1"]:focus { outline: none; }
     outline-offset: 2px;
 }
 [data-theme="idsk"] :is(.services, .catalog-start) a:focus-visible::after { content: none; }
-[data-theme="idsk"] wje-breadcrumbs { overflow: visible; }
+[data-theme="idsk"] wje-breadcrumbs { overflow: visible; flex-wrap: wrap; gap: 10px 15px; padding-block: 10px; }
+[data-theme="idsk"] wje-breadcrumb { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+[data-theme="idsk"] wje-breadcrumb[href] { gap: 10px; }
 [data-theme="idsk"] wje-breadcrumb[href]::part(native) {
     border-radius: 2px;
     text-decoration: underline 1px;
@@ -192,6 +197,8 @@ main h1[tabindex="-1"]:focus { outline: none; }
 
 @media (max-width: 729px) {
     :root[data-theme="idsk"] {
+        --wje-breadcrumb-font-size: .875rem;
+        --wje-breadcrumb-line-height: 1.25rem;
         --page-heading-size: 1.25rem;
         --page-heading-height: 1.625rem;
         --wje-font-size: 1rem;
@@ -248,16 +255,14 @@ main h1[tabindex="-1"]:focus { outline: none; }
     --wje-menu-item-background-active: linear-gradient(to top, var(--page-underline), var(--wje-color-primary-2) 3px);
     --wje-menu-item-background-hover: var(--wje-menu-item-background-active);
 }
-[data-theme="idsk"] #nav .wrap > wje-menu-item:not([aria-expanded="true"]):hover::after {
-    content: "";
-    position: absolute;
-    inset: 1px 0 0;
-    border: var(--page-hover-ring);
-    border-radius: 5px;
-    pointer-events: none;
-    z-index: 1;
+@media (hover: hover) {
+    [data-theme="idsk"] #nav .wrap > wje-menu-item::part(native):hover {
+        box-shadow: 0 0 0 5px var(--page-hover);
+        border-radius: 5px;
+    }
 }
-[data-theme="idsk"] #nav .wrap > [manual]:focus-visible,
+[data-theme="idsk"] #nav .wrap > [aria-expanded="true"]::part(native),
+[data-theme="idsk"] #nav .wrap > [manual]:focus-visible::part(native),
 [data-theme="idsk"] #nav .wrap > [href]::part(native):focus-visible {
     outline: var(--page-focus-ring);
     outline-offset: 2px;
@@ -266,10 +271,6 @@ main h1[tabindex="-1"]:focus { outline: none; }
 [data-theme="idsk"] nav wje-menu[slot] {
     --wje-menu-margin-top: 5px;
     --wje-menu-item-check-icon-width: 20px;
-    --wje-menu-item-color: var(--page-text);
-    --wje-menu-item-color-hover: var(--page-text);
-    --wje-menu-item-color-focus: var(--page-text);
-    --wje-menu-item-color-active: var(--page-text);
     --wje-menu-item-background: white;
     --wje-menu-item-background-hover: var(--page-subtle);
     --wje-menu-item-background-focus: var(--page-subtle);
@@ -280,14 +281,16 @@ main h1[tabindex="-1"]:focus { outline: none; }
     --wje-menu-padding-top: 0;
     --wje-menu-shadow: 0 12px 16px #1a1a1a3d;
 }
-[data-theme="idsk"] #nav wje-menu[slot] wje-menu-item::part(native):is(:hover, :focus) {
-    outline: none;
+[data-theme="idsk"] #nav wje-menu[slot] wje-menu-item::part(native):is(:hover, :focus-visible) {
     text-decoration: underline 2px;
     text-decoration-skip-ink: none;
 }
-[data-theme="idsk"] #mobile wje-menu-item::part(native):hover {
-    box-shadow: inset 0 0 0 5px var(--page-hover);
+[data-theme="idsk"] #nav wje-menu[slot] wje-menu-item::part(native):focus-visible {
+    outline: 3px solid var(--page-link);
+    outline-offset: -3px;
 }
+[data-theme="idsk"] #mobile wje-menu-item::part(native):hover { text-decoration: underline 2px; }
+[data-theme="idsk"] #mobile wje-menu-item[aria-current]::part(native) { box-shadow: inset 3px 0 var(--page-link); }
 [data-theme="idsk"] #mobile wje-menu-item::part(native):focus-visible {
     outline: var(--page-focus-ring);
     outline-offset: -3px;
@@ -296,7 +299,7 @@ main h1[tabindex="-1"]:focus { outline: none; }
 [data-theme="idsk"] wje-card-content > div { --wje-icon-size: 36px; }
 [data-theme="idsk"] :where(#report, .report-filters, #example) {
     --wje-input-margin-bottom: 0;
-    --wje-input-color-invalid: #b10e1e;
+    --wje-input-color-invalid: #c3112b;
     --wje-input-required-symbol: none;
     --wje-input-required-label-symbol: " *";
     --wje-select-background: white;
@@ -375,15 +378,14 @@ main h1[tabindex="-1"]:focus { outline: none; }
     line-height: var(--wje-line-height-normal);
 }
 @media (hover: hover) {
-    [data-theme="idsk"] wje-input:not([disabled], :focus-within)::part(input):hover,
-    [data-theme="idsk"] wje-textarea:not([disabled], :focus-within)::part(wrapper):hover,
-    [data-theme="idsk"] :is(wje-radio, wje-checkbox):not([disabled], :focus-within):hover::after {
-        outline: var(--page-hover-ring);
-        outline-offset: 0;
+    [data-theme="idsk"] wje-input:not([disabled])::part(input):hover,
+    [data-theme="idsk"] wje-textarea:not([disabled])::part(wrapper):hover,
+    [data-theme="idsk"] :is(wje-radio, wje-checkbox):not([disabled]):hover::after {
+        box-shadow: 0 0 0 5px var(--page-hover);
     }
-    [data-theme="idsk"] wje-select:not([disabled], :focus-within, [aria-expanded="true"])::part(input-wrapper):hover {
-        outline: var(--page-hover-ring);
-        outline-offset: var(--wje-select-border-width);
+    [data-theme="idsk"] wje-select:not([disabled])::part(input-wrapper):hover {
+        box-shadow: 0 0 0 var(--wje-select-border-width) var(--wje-select-border-color),
+            0 0 0 calc(5px + var(--wje-select-border-width)) var(--page-hover);
     }
     [data-theme="idsk"] wje-option:hover {
         --wje-option-highlighted: var(--page-subtle);
@@ -415,7 +417,7 @@ main h1[tabindex="-1"]:focus { outline: none; }
     [data-theme="idsk"] :where(#report, .report-filters, #example) {
         --wje-radio-margin-top: 14px;
         --wje-radio-size: 40px;
-        --wje-checkbox-size: 44px;
+        --wje-checkbox-size: 40px;
     }
 }
 @media (min-width: 640px) {
@@ -429,3 +431,45 @@ main h1[tabindex="-1"]:focus { outline: none; }
     }
 }
 [data-theme="idsk"] .report-layout h2 { font-size: 1.5rem; line-height: 1.4; }
+
+[data-theme="idsk"] #back-top {
+    background: var(--page-link);
+    color: white;
+    padding: 12px 24px;
+    text-decoration: none;
+    border-radius: 10px 10px 0 0;
+    font: 700 1rem/1.5rem var(--wje-font-family);
+}
+[data-theme="idsk"] #back-top:hover { box-shadow: 0 0 0 5px var(--page-hover); }
+[data-theme="idsk"] body > footer { margin-top: 0; }
+[data-theme="idsk"] body > footer p { margin: 0; flex-basis: auto; }
+[data-theme="idsk"] body > footer .footer-identity { margin-top: 20px; }
+[data-theme="idsk"] main wje-button:not([fill]):not([disabled])::part(native):active {
+    background-color: var(--page-top);
+    border-color: var(--page-top);
+}
+[data-theme="idsk"] wje-button[color="danger"][fill] { --wje-color-danger-1: white; }
+[data-theme="idsk"] wje-button[color="success"][fill] { --wje-color-success-1: white; }
+[data-theme="idsk"] wje-button[fill="link"]::part(native) { text-decoration: underline; text-underline-offset: .15em; }
+[data-theme="idsk"] wje-button[fill]:not([disabled])::part(native):active { background: var(--wje-color-primary-2); }
+[data-theme="idsk"] wje-button[color="danger"][fill]::part(native):active { background: #fbeef0; }
+[data-theme="idsk"] wje-button[color="success"][fill]::part(native):active { background: #ebf5ec; }
+[data-theme="idsk"] .errors { border: 2px solid #c3112b; border-left-width: 5px; background: white; border-radius: 5px; padding: 18px 25px; }
+[data-theme="idsk"] idsk-error-summary:focus { outline: var(--page-focus-ring); outline-offset: 2px; }
+[data-theme="idsk"] idsk-error-summary wje-icon { --wje-icon-size: 25px; --wje-icon-color: #c3112b; }
+[data-theme="idsk"] :is(#report, #example) idsk-error-summary h2 { font-size: var(--page-heading-size); font-weight: 700; line-height: var(--page-heading-height); }
+[data-theme="idsk"] :is(wje-textarea, wje-select)[disabled] {
+    --wje-textarea-border-color: var(--page-border);
+    --wje-select-border-color: var(--page-border);
+}
+[data-theme="idsk"] :is(wje-input, wje-textarea, wje-select)[invalid] {
+    --wje-input-border-color: var(--wje-input-color-invalid);
+    --wje-input-border-color-focus: var(--wje-input-color-invalid);
+    --wje-textarea-border-color-focus: var(--wje-input-color-invalid);
+    --wje-select-border-color: var(--wje-input-color-invalid);
+    --wje-textarea-border-color: var(--wje-input-color-invalid);
+}
+@media (max-width: 729px) {
+    [data-theme="idsk"] body > footer { font-size: .875rem; line-height: 1.25rem; }
+    [data-theme="idsk"] .errors { padding: 18px 13px 18px 10px; }
+}

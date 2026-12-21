@@ -23,8 +23,8 @@ a:focus-visible::after {
 .skip:focus { top: 1rem; }
 .trail-back { display: none; }
 @media (max-width: 760px) {
-    main wje-breadcrumbs { display: none; }
-    main .trail-back { display: flex; width: fit-content; margin-bottom: 15px; justify-self: start; }
+    :root:not([data-theme="idsk"]) main wje-breadcrumbs { display: none; }
+    :root:not([data-theme="idsk"]) main .trail-back { display: flex; width: fit-content; margin-bottom: 15px; justify-self: start; }
 }
 .wrap { width: min(1120px, 100% - 60px); margin-inline: auto; }
 body > header { box-shadow: var(--page-shadow, var(--wje-shadow-medium)); }
@@ -192,3 +192,15 @@ nav > wje-menu {
     #podnety wje-badge { justify-self: start; }
 }
 #file-error { color: var(--wje-input-color-invalid); margin-bottom: 12px; }
+
+.back-row { display: flex; justify-content: end; }
+body:has(.example-feedback) > .back-row { display: none; }
+.footer-identity { flex: 1 0 100%; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+.footer-identity a { display: flex; gap: 12px; align-items: center; font-weight: 700; font-size: 1.5rem; text-decoration: none; --wje-icon-size: 40px; }
+idsk-error-summary { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px 20px; align-items: center; }
+idsk-error-summary ul { grid-column: 1 / -1; display: grid; gap: 10px; list-style: none; padding: 0; }
+@media (max-width: 760px) {
+    idsk-error-summary { grid-template-columns: minmax(0, 1fr); }
+    body > footer .wrap { flex-direction: column; align-items: start; gap: 20px; }
+    .footer-identity { flex-basis: auto; }
+}

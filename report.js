@@ -46,13 +46,8 @@ reportForm.addEventListener('reset', () => {
 reportForm.addEventListener('submit', event => {
     event.preventDefault();
     const invalid = fields.filter(field => !field.checkValidity() || !field.value?.trim());
-    errors.hidden = invalid.length === 0;
-    if (invalid.length) {
-        errors.textContent = 'Skontrolujte povinné polia. ' + invalid.map(field =>
-            field.validationMessage || field.getAttribute('message-valuemissing')).join(' ');
-        errors.focus();
-        return;
-    }
+    errors.show(invalid.map(field => [field, field.getAttribute('message-valuemissing') || field.validationMessage]));
+    if (invalid.length) return;
     const field = name => reportForm.querySelector('[name="' + name + '"]');
     window.addReport({
         title: field('title').value.trim(),

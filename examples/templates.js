@@ -4,27 +4,23 @@
     const desks = { registry: 'Matrika', taxes: 'Miestne dane', parking: 'Parkovanie' };
 
     function steps(number) {
-        return `<div class="visit-progress">
-            <wje-accordion>
-                <wje-accordion-item>
-                    <strong slot="headline">Krok ${number} z 3</strong>
-                    <ol slot="content">
-                        <li><a href="#idsk-3-06">Údaje o návšteve</a></li>
-                        <li><a href="#idsk-3-07">Doplňujúce údaje</a></li>
-                        <li><a href="#idsk-3-08">Zhrnutie</a></li>
-                    </ol>
-                </wje-accordion-item>
-            </wje-accordion>
-            <wje-progress-bar color="primary" aria-label="Priebeh rezervácie" progress="${Math.round(100 * number / 3)}"></wje-progress-bar>
-        </div>`;
+        return window.idskSteps(number, [
+            ['#idsk-3-06', 'Údaje o návšteve'],
+            ['#idsk-3-07', 'Sprievod na úrade'],
+            ['#idsk-3-08', 'Zhrnutie']
+        ]);
     }
 
     function notice(title, message, icon = 'info-circle') {
-        return `<wje-card class="visit-notice"><wje-card-content>
-            <h3><wje-icon name="${icon}"></wje-icon>${title}</h3>
-            ${message}
+        return `<wje-card class="city-notice" data-kind="${icon === 'info-circle' ? 'info' : 'warning'}"><wje-card-content>
+            <div class="city-message">
+                <wje-icon name="${icon}" aria-hidden="true"></wje-icon>
+                <div><h2>${title}</h2>${message}</div>
+            </div>
         </wje-card-content></wje-card>`;
     }
+
+    const mandatory = '<p class="mandatory">Povinné polia sú označené hviezdičkou (<strong>*</strong>)</p>';
 
     function startAgain() {
         for (const key of Object.keys(visit)) delete visit[key];
@@ -33,7 +29,7 @@
 
     Object.assign(window.idskPages, {
         '3.01': {
-            uses: 'wje-sliding-container, wje-menu, wje-button',
+            uses: 'wje-sliding-container, wje-menu, wje-input, wje-button',
             html: `<div class="demo-stack">
                 <p class="lead">Na malej obrazovke otvoríte rovnaké menu aj z hlavičky mesta. Vyskúšajte si obe verzie a zavretie klávesom Escape.</p>
                 <div class="demo-row">
@@ -49,58 +45,50 @@
         },
         '3.02': {
             title: 'Meno a priezvisko',
-            uses: 'wje-input, wje-button',
+            uses: 'idsk-title-fields, wje-select, wje-option, wje-input, wje-button',
             html: `<form class="demo-form" autocomplete="off">
-                <p>Ak používate viac titulov, pridajte pre každý samostatné pole. Použite vymyslené meno.</p>
-                <div class="demo-stack" data-position="pred"></div>
+                <p class="lead">Ak používate viac titulov, vyberte každý z nich v samostatnom poli. Použite vymyslené meno.</p>
+                <idsk-title-fields class="demo-stack" position="pred"></idsk-title-fields>
                 <wje-input variant="standard" label="Meno" name="first" value="Jana"></wje-input>
                 <wje-input variant="standard" label="Priezvisko" name="last" value="Lipová"></wje-input>
-                <div class="demo-stack" data-position="za"></div>
-                <div><wje-button color="primary" type="submit">Zobraziť celé meno</wje-button></div>
+                <idsk-title-fields class="demo-stack" position="za"></idsk-title-fields>
+                <div class="pattern-navigation">
+                    <wje-button color="primary" fill="outline" href="#sablony"><wje-icon name="arrow-left" slot="start"></wje-icon>Späť</wje-button>
+                    <wje-button color="primary" type="submit">Zobraziť celé meno</wje-button>
+                </div>
                 <p role="status"></p>
             </form>`,
             setup(root) {
-                for (const group of root.querySelectorAll('[data-position]')) {
-                    const position = group.dataset.position;
-                    group.innerHTML = `<div><wje-button type="button" fill="outline" color="primary"><wje-icon name="plus" slot="start"></wje-icon>Pridať titul ${position} menom</wje-button></div>`;
-                    const add = group.querySelector('wje-button');
-                    add.onclick = () => {
-                        const row = document.createElement('div');
-                        row.className = 'demo-row title-input';
-                        row.innerHTML = `<wje-input variant="standard" label="Titul ${position} menom" placeholder="${position === 'pred' ? 'Mgr.' : 'PhD.'}"></wje-input>
-                            <wje-button type="button" fill="link" color="danger">Odstrániť</wje-button>`;
-                        row.querySelector('wje-button').onclick = () => {
-                            row.remove();
-                            root.querySelector('[role="status"]').textContent = '';
-                            add.focus();
-                        };
-                        group.insertBefore(row, add.parentElement);
-                        row.querySelector('wje-input').focus();
-                    };
+                const form = root.querySelector('form');
+                const status = root.querySelector('[role="status"]');
+                const [before, after] = root.querySelectorAll('idsk-title-fields');
+                for (const event of ['change', 'wje-select:change', 'wje-input:input']) {
+                    form.addEventListener(event, () => status.textContent = '');
                 }
-                root.querySelector('form').onsubmit = event => {
+                form.onsubmit = event => {
                     event.preventDefault();
-                    const words = selector => [...root.querySelectorAll(selector)].map(i => i.value.trim()).filter(Boolean);
-                    const name = words('[data-position="pred"] wje-input, wje-input[name]').join(' ');
-                    root.querySelector('[role="status"]').textContent = [name, ...words('[data-position="za"] wje-input')].filter(Boolean).join(', ') || 'Zadajte meno.';
+                    const names = [...form.querySelectorAll('wje-input[name]')].map(field => field.value.trim());
+                    const name = [...before.value, ...names].filter(Boolean).join(' ');
+                    status.textContent = names.some(Boolean) ? [name, ...after.value].join(', ') : 'Zadajte meno.';
                 };
             }
         },
         '3.03': {
             uses: 'wje-checkbox, wje-button',
             html: `<form class="demo-form">
-                <p>V tejto ukážke sa voľba uchová iba do obnovenia stránky. Nevytvárame súbory cookies ani nespúšťame meranie návštevnosti.</p>
-                <h2>Nevyhnutné cookies</h2>
+                <p class="lead">V tejto ukážke sa voľba uchová iba do obnovenia stránky. Nevytvárame súbory cookies ani nespúšťame meranie návštevnosti.</p>
+                ${mandatory}
+                <h2>Nevyhnutné cookies <span class="required-mark">*</span></h2>
                 <p>Na skutočnom portáli umožňujú napríklad zachovať prihlásenie počas vypĺňania žiadosti.</p>
                 <wje-checkbox checked disabled>Vždy aktívne</wje-checkbox>
-                <h2>Analytické cookies</h2>
+                <h2>Analytické cookies <small>(nepovinné)</small></h2>
                 <p>Pomáhajú zistiť, ktoré služby návštevníci hľadajú najčastejšie.</p>
                 <wje-checkbox name="analytics">Povoliť meranie návštevnosti</wje-checkbox>
-                <h2>Preferenčné cookies</h2>
+                <h2>Preferenčné cookies <small>(nepovinné)</small></h2>
                 <p>Umožňujú zapamätať si jazyk a ďalšie voľby návštevníka.</p>
                 <wje-checkbox name="preferences">Zapamätať si moje voľby</wje-checkbox>
                 <div class="demo-row">
-                    <wje-button type="submit" color="primary">Uložiť nastavenia</wje-button>
+                    <wje-button type="submit" color="primary"><wje-icon name="device-floppy" slot="start"></wje-icon>Uložiť nastavenia</wje-button>
                     <a href="#idsk-1-04">Otvoriť lištu cookies</a>
                 </div>
                 <p role="status"></p>
@@ -119,82 +107,125 @@
             full: true,
             uses: 'wje-icon, wje-card, wje-button',
             html: `<section class="wrap visit-result">
-                <wje-icon class="result-icon" name="circle-x" aria-hidden="true"></wje-icon>
+                <wje-icon class="result-icon" name="x" aria-hidden="true"></wje-icon>
                 <h1 tabindex="-1">Stránka sa nenašla (Chyba 404)</h1>
-                <p class="lead">Adresa môže byť nesprávna alebo sme stránku presunuli.</p>
+                <p class="lead">Stránka, ktorú hľadáte, neexistuje, bola presunutá alebo ste zadali nesprávnu adresu.</p>
                 ${notice('Odporúčané akcie', `<ul>
                     <li>Skontrolujte, či ste správne zadali adresu stránky.</li>
-                    <li>Vyhľadajte službu podľa názvu alebo sa vráťte na <a href="#idsk-3-09">mestský portál</a>.</li>
+                    <li>Vráťte sa na predošlú stránku alebo prejdite na domovskú stránku.</li>
+                    <li>Vyhľadajte službu podľa názvu.</li>
+                    <li>Ak ste sa sem dostali cez nefunkčný odkaz, nahláste nám ho.</li>
                 </ul>`)}
-                <div class="demo-row">
-                    <wje-button color="primary" href="#hladat"><wje-icon name="search" slot="start"></wje-icon>Vyhľadať službu</wje-button>
-                    <wje-button color="primary" fill="outline" href="#domov">Domov</wje-button>
+                <div class="demo-row result-actions">
+                    <wje-button color="primary" data-back><wje-icon name="arrow-left" slot="start"></wje-icon>Späť na predošlú stránku</wje-button>
+                    <wje-button color="primary" fill="outline" href="#idsk-3-09"><wje-icon name="home" slot="start"></wje-icon>Domovská stránka</wje-button>
+                    <wje-button color="primary" fill="outline" href="#hladat"><wje-icon name="search" slot="start"></wje-icon>Vyhľadať službu</wje-button>
                 </div>
+                <div class="demo-row result-actions" hidden>
+                    <wje-button color="primary" href="#idsk-3-07"><wje-icon name="arrow-left" slot="start"></wje-icon>Späť na predošlý krok</wje-button>
+                    <wje-button color="primary" fill="outline" data-restart><wje-icon name="refresh" slot="start"></wje-icon>Začať odznova</wje-button>
+                </div>
+                <wje-button color="danger" fill="link" href="#podnet"><wje-icon slot="start" name="bug"></wje-icon>Nahlásiť problém</wje-button>
                 <wje-button color="primary" fill="link" data-switch>Ukázať chybu v službe</wje-button>
             </section>`,
             setup(root) {
-                let service = false;
-                const portalActions = root.querySelector('.demo-row').innerHTML;
+                const [portal, reservation] = root.querySelectorAll('.result-actions');
+                reservation.querySelector('[data-restart]').onclick = startAgain;
+                const list = root.querySelector('ul');
+                const tips = list.innerHTML;
                 const change = root.querySelector('[data-switch]');
+                let service = false;
+                portal.querySelector('[data-back]').onclick = () => {
+                    location.hash = previousRoute || 'idsk-3-09';
+                };
                 change.onclick = () => {
                     service = !service;
-                    root.querySelector('.lead').textContent = service ? 'Tento krok rezervácie nie je dostupný. Vráťte sa na začiatok služby.' : 'Adresa môže byť nesprávna alebo sme stránku presunuli.';
-                    root.querySelector('li:last-child').innerHTML = service ? 'Otvorte <a href="#idsk-3-06">rezerváciu návštevy</a> a skontrolujte zvolený krok.' : 'Vyhľadajte službu podľa názvu alebo sa vráťte na <a href="#idsk-3-09">mestský portál</a>.';
-                    root.querySelector('.demo-row').innerHTML = service ? '<wje-button color="primary" href="#idsk-3-06">Späť na službu</wje-button>' : portalActions;
+                    list.innerHTML = service ? '<li>Vráťte sa na predošlý krok alebo začnite rezerváciu odznova.</li><li>Ak sa chyba zopakuje, nahláste nám ju.</li>' : tips;
+                    portal.hidden = service;
+                    reservation.hidden = !service;
                     change.textContent = service ? 'Ukázať chybu v portáli' : 'Ukázať chybu v službe';
                 };
             }
         },
         '3.05': {
             full: true,
-            uses: 'wje-icon, wje-card, wje-button',
+            uses: 'wje-img, wje-icon, wje-card, wje-button',
             html: `<section class="wrap visit-result">
-                <wje-icon class="result-icon" name="circle-check" aria-hidden="true"></wje-icon>
+                <wje-icon class="result-icon" name="check" aria-hidden="true"></wje-icon>
                 <h1 tabindex="-1">Rezerváciu ste úspešne odoslali</h1>
-                <p class="lead">Číslo ukážkovej rezervácie je <strong>LB-2026-042</strong>. Skutočný termín sa nevytvoril.</p>
-                ${notice('Čo bude nasledovať?', '<p>Na úrade by ste prišli k informačnému pultu päť minút pred termínom a uviedli číslo rezervácie.</p>')}
-                <div class="demo-row"><wje-button color="primary">Nová rezervácia</wje-button><a href="#hodiny">Úradné hodiny</a></div>
-                <h2>Súvisiace služby</h2>
-                <div class="demo-grid catalog-start">
-                    <a href="#parkovanie"><wje-card><wje-card-content><h3>Parkovanie</h3><p>Kde zaparkovať pri úrade</p></wje-card-content></wje-card></a>
-                    <a href="#kontakt"><wje-card><wje-card-content><h3>Kontakt na úrad</h3><p>Ako nás nájdete</p></wje-card-content></wje-card></a>
-                </div>
+                <p>Číslo ukážkovej rezervácie je <strong>LB-2026-042</strong>.<br>Skutočný termín sa nevytvoril.</p>
+                ${notice('Čo bude nasledovať?', '<p>Na úrade príďte k informačnému pultu päť minút pred termínom a uveďte číslo rezervácie.</p><a href="#hodiny">Úradné hodiny</a>')}
+                <section class="demo-stack">
+                    <h2>Nadväzujúce služby</h2>
+                    <div class="demo-grid catalog-start">
+                        ${[
+                            ['parkovanie', 'Parkovanie', 'Kde zaparkovať v blízkosti úradu a ako zaplatiť za státie.', 'radnica.svg'],
+                            ['matrika', 'Matrika', 'Ktoré doklady si priniesť na vybavenie rodného listu.', 'lipovy-brod.webp'],
+                            ['podnet', 'Podnet pre mesto', 'Dajte nám vedieť o prekážke na chodníku pred úradom.', 'park.svg']
+                        ].map(([id, title, text, image]) => `<a href="#${id}"><wje-card>
+                            <wje-img no-lazy src="./assets/${image}" alt=""></wje-img>
+                            <wje-card-content><h3>${title}</h3><p>${text}</p></wje-card-content>
+                        </wje-card></a>`).join('')}
+                    </div>
+                </section>
+                <section class="demo-stack">
+                    <h2>V prípade otázok kontaktujte</h2>
+                    <wje-card><wje-card-content><div class="demo-row visit-contact">
+                        <wje-img no-lazy src="./assets/radnica.svg" alt=""></wje-img>
+                        <div><h3>Mestský úrad Lipový Brod</h3><a href="#kontakt">Adresa a kontaktné údaje</a></div>
+                        <wje-button color="primary" fill="outline" data-restart>Nová rezervácia</wje-button>
+                    </div></wje-card-content></wje-card>
+                </section>
             </section>`,
             setup(root) {
-                root.querySelector('wje-button').onclick = startAgain;
+                root.querySelector('[data-restart]').onclick = startAgain;
             }
         },
         '3.06': {
+            full: true,
             title: 'Rezervácia návštevy',
-            uses: 'wje-accordion, wje-progress-bar, wje-radio-group, wje-input, wje-checkbox, wje-select, wje-textarea, wje-file-upload',
-            html: `<form class="demo-form" autocomplete="off" novalidate>
+            uses: 'idsk-error-summary, wje-accordion, wje-progress-bar, wje-radio-group, wje-divider, wje-input, wje-checkbox, wje-select, wje-textarea, wje-file-upload',
+            html: `<form class="wrap demo-stack visit-form" autocomplete="off" novalidate>
                 ${steps(1)}
-                <p>Vyberte si oddelenie a termín. Polia označené hviezdičkou sú povinné.</p>
+                <h1 tabindex="-1">Rezervácia návštevy</h1>
+                <p class="lead">Vyberte si oddelenie a termín. Ak potrebujete sprievod, v ďalšom kroku doplníte jeho meno.</p>
+                ${mandatory}
                 ${notice('Skúšobná rezervácia', '<p>Použite vymyslené údaje. Zostanú v tejto karte do obnovenia stránky.</p>')}
-                <div class="errors" role="alert" hidden tabindex="-1"></div>
-                <wje-select name="desk" label="Oddelenie" required variant="standard" placeholder="Vyberte oddelenie">
-                    ${Object.entries(desks).map(([key,label]) => `<wje-option value="${key}">${label}</wje-option>`).join('')}
-                </wje-select>
-                <wje-radio-group name="time" required label="Kedy chcete prísť?" message-valuemissing="Vyberte termín návštevy.">
+                <idsk-error-summary class="errors" role="alert" hidden tabindex="-1"></idsk-error-summary>
+                <wje-radio-group id="visit-time" name="time" required label="Kedy chcete prísť?" message-valuemissing="Vyberte termín návštevy.">
                     ${Object.entries(timeSlots).map(([key,label]) => `<wje-radio value="${key}">${label}</wje-radio>`).join('')}
                 </wje-radio-group>
-                <wje-input name="person" label="Meno a priezvisko" variant="standard" required placeholder="Jana Lipová" maxlength="80" message-valuemissing="Zadajte meno a priezvisko."></wje-input>
-                <wje-textarea name="note" variant="standard" label="Poznámka (nepovinné)" rows="3" placeholder="Čo potrebujete vybaviť?"></wje-textarea>
+                <fieldset class="pattern-options">
+                    <legend>Čo budete na úrade potrebovať? ${idskHelp('Vyberte všetky možnosti, ktoré sa vás týkajú.')}</legend>
+                    <wje-checkbox name="companion">Prídem so sprievodom</wje-checkbox>
+                    <wje-checkbox name="access">Potrebujem bezbariérový vstup</wje-checkbox>
+                </fieldset>
+                <section class="demo-stack visit-fields">
+                    <div class="pattern-caption"><h2>Údaje o návšteve</h2>${idskHelp('Meno a oddelenie sú potrebné na rezerváciu termínu.')}</div>
+                    <wje-input name="person" id="visit-person" label="Meno a priezvisko" variant="standard" required placeholder="Napr. Jana Lipová" maxlength="80" message-valuemissing="Zadajte meno a priezvisko."></wje-input>
+                    <wje-textarea name="note" variant="standard" label="Poznámka (nepovinné)" rows="3" counter placeholder="Čo potrebujete vybaviť?"></wje-textarea>
+                    <wje-select name="desk" id="visit-desk" label="Oddelenie" required variant="standard" placeholder="Vyberte oddelenie">
+                        ${Object.entries(desks).map(([key,label]) => `<wje-option value="${key}">${label}</wje-option>`).join('')}
+                    </wje-select>
+                </section>
                 <div data-photo>${idskPages['1.11'].html}</div>
-                <wje-checkbox name="companion">Prídem so sprievodom</wje-checkbox>
-                <div class="demo-row visit-actions">
+                <wje-divider></wje-divider>
+                <wje-checkbox name="declaration" id="visit-declaration" required>Potvrdzujem, že som použil iba vymyslené údaje. <span class="required-mark" aria-hidden="true">*</span></wje-checkbox>
+                <div class="pattern-navigation visit-actions">
                     <wje-button color="primary" fill="outline" href="#idsk-3-09"><wje-icon name="arrow-left" slot="start"></wje-icon>Späť</wje-button>
                     <wje-button color="primary" type="submit">Pokračovať<wje-icon name="arrow-right" slot="end"></wje-icon></wje-button>
                 </div>
             </form>`,
             setup(root) {
                 const form = root.querySelector('form');
+                form.querySelector('wje-textarea').maxLength = 300;
+                idskHints(form);
                 root.querySelector('#photo-label').textContent = 'Fotografia k návšteve (nepovinné)';
                 idskPages['1.11'].setup(root.querySelector('[data-photo]'), visit);
                 const fields = Object.fromEntries([...form.querySelectorAll('[name]:not(wje-icon)')].map(field => [field.getAttribute('name'), field]));
                 for (const [name, field] of Object.entries(fields)) {
                     if (visit[name] == null) continue;
-                    if (name === 'companion') field.checked = visit.companion;
+                    if (field.matches('wje-checkbox')) field.checked = visit[name];
                     else if (name === 'desk') field.selectOption(visit.desk, true);
                     else field.value = visit[name];
                 }
@@ -202,15 +233,14 @@
                     event.preventDefault();
                     const errors = form.querySelector('.errors');
                     const problems = [];
-                    if (!desks[fields.desk.value?.[0]]) problems.push('Vyberte oddelenie.');
-                    if (!fields.time.checkValidity()) problems.push('Vyberte termín návštevy.');
-                    if (!fields.person.checkValidity() || !fields.person.value.trim()) problems.push('Zadajte meno a priezvisko.');
-                    if (problems.length) {
-                        errors.hidden = false;
-                        errors.textContent = problems.join(' ');
-                        errors.focus();
-                        return;
-                    }
+                    if (!fields.time.checkValidity()) problems.push([fields.time, 'Vyberte termín návštevy.']);
+                    if (!fields.person.checkValidity() || !fields.person.value.trim()) problems.push([fields.person, 'Zadajte meno a priezvisko.']);
+                    if (!desks[fields.desk.value?.[0]]) problems.push([fields.desk, 'Vyberte oddelenie.']);
+                    if (!fields.declaration.checked) problems.push([fields.declaration, 'Potvrďte použitie vymyslených údajov.']);
+                    errors.show(problems);
+                    if (problems.length) return;
+                    visit.access = fields.access.checked;
+                    visit.declaration = fields.declaration.checked;
                     visit.desk = fields.desk.value[0];
                     visit.time = fields.time.value;
                     visit.person = fields.person.value.trim();
@@ -222,14 +252,17 @@
             }
         },
         '3.07': {
+            full: true,
             title: 'Sprievod na úrade',
             uses: 'wje-progress-bar, wje-accordion, wje-input, wje-card, wje-button',
-            html: () => `<form class="demo-form" autocomplete="off" novalidate>
+            html: () => `<form class="wrap demo-stack visit-form" autocomplete="off" novalidate>
                 ${steps(2)}
-                <p>Ak prídete s ďalšou osobou, rezervujeme miesto aj pre ňu.</p>
+                <h1 tabindex="-1">Sprievod na úrade</h1>
+                <p class="lead">Ak prídete s ďalšou osobou, rezervujeme miesto aj pre ňu.</p>
+                ${mandatory}
                 ${visit.companion ? `<wje-input name="guest" label="Meno sprevádzajúcej osoby" variant="standard" maxlength="80" required message-valuemissing="Zadajte meno sprevádzajúcej osoby."></wje-input>` :
                     notice('Doplňte údaje v predchádzajúcich krokoch', '<p>Ak potrebujete sprievod, vráťte sa o krok späť a zaškrtnite pole „Prídem so sprievodom“. Inak pokračujte na zhrnutie.</p>', 'alert-triangle')}
-                <div class="demo-row visit-actions">
+                <div class="pattern-navigation visit-actions">
                     <wje-button color="primary" fill="outline" href="#idsk-3-06"><wje-icon name="arrow-left" slot="start"></wje-icon>Späť</wje-button>
                     <wje-button color="primary" type="submit">Pokračovať<wje-icon name="arrow-right" slot="end"></wje-icon></wje-button>
                 </div>
@@ -253,36 +286,42 @@
             }
         },
         '3.08': {
+            full: true,
             title: 'Zhrnutie',
-            uses: 'wje-accordion, wje-progress-bar, wje-button, wje-checkbox',
-            html: `<form class="demo-stack visit-summary">
+            uses: 'wje-accordion, wje-progress-bar, wje-button, wje-icon',
+            html: `<form class="wrap demo-stack visit-form visit-summary">
                 ${steps(3)}
+                <h1 tabindex="-1">Zhrnutie</h1>
                 <p class="lead">Skontrolujte údaje pred odoslaním.</p>
                 <p data-preview hidden>Prezeráte si vyplnený príklad. <a href="#idsk-3-06">Začať vlastnú rezerváciu</a></p>
                 <section>
-                    <div class="demo-row"><h2>Údaje o návšteve</h2><a href="#idsk-3-06">Upraviť návštevu</a></div>
-                    <dl>
+                    <div class="pattern-heading"><h2>Údaje o návšteve</h2><a href="#idsk-3-06">Upraviť návštevu</a></div>
+                    <dl class="pattern-summary">
                         <dt>Oddelenie</dt><dd data-value="desk"></dd>
                         <dt>Termín</dt><dd data-value="time"></dd>
                         <dt>Meno a priezvisko</dt><dd data-value="person"></dd>
+                        <dt>Bezbariérový vstup</dt><dd data-value="access"></dd>
                         <dt>Poznámka</dt><dd data-value="note"></dd>
                     </dl>
                 </section>
                 <section>
-                    <div class="demo-row"><h2>Sprievod</h2><a href="#idsk-3-07">Upraviť sprievod</a></div>
-                    <dl><dt>Sprevádzajúca osoba</dt><dd data-value="guest"></dd></dl>
+                    <div class="pattern-heading"><h2>Sprievod</h2><a href="#idsk-3-07">Upraviť sprievod</a></div>
+                    <dl class="pattern-summary"><dt>Sprevádzajúca osoba</dt><dd data-value="guest"></dd></dl>
                 </section>
                 <section>
-                    <div class="demo-row"><h2>Prílohy</h2><a href="#idsk-3-06">Upraviť prílohy</a></div>
-                    <dl><dt>Fotografia</dt><dd data-photo>Bez prílohy</dd></dl>
+                    <div class="pattern-heading"><h2>Prílohy</h2><a href="#idsk-3-06">Upraviť prílohy</a></div>
+                    <dl class="pattern-summary"><dt>Fotografia</dt><dd data-photo>Bez prílohy</dd></dl>
                 </section>
-                <wje-checkbox>Potvrdzujem správnosť údajov v ukážke.</wje-checkbox>
                 <p class="errors" role="alert" hidden tabindex="-1"></p>
                 <div class="demo-row visit-actions">
-                    <wje-button color="primary" fill="outline" href="#idsk-3-07"><wje-icon name="arrow-left" slot="start"></wje-icon>Späť</wje-button>
-                    <wje-button color="primary" type="submit">Odoslať<wje-icon name="send" slot="end"></wje-icon></wje-button>
-                    <wje-button color="primary" type="button" fill="outline" data-save><wje-icon name="device-floppy" slot="start"></wje-icon>Uložiť rozpracované</wje-button>
-                    <wje-button color="danger" type="button" fill="outline" data-cancel>Zahodiť</wje-button>
+                    <div class="pattern-navigation">
+                        <wje-button color="primary" fill="outline" href="#idsk-3-07"><wje-icon name="arrow-left" slot="start"></wje-icon>Späť</wje-button>
+                        <wje-button color="primary" type="submit">Odoslať<wje-icon name="send" slot="end"></wje-icon></wje-button>
+                    </div>
+                    <div class="demo-row visit-secondary">
+                        <wje-button color="primary" type="button" fill="outline" data-save><wje-icon name="device-floppy" slot="start"></wje-icon>Uložiť rozpracované</wje-button>
+                        <wje-button color="danger" type="button" fill="outline" data-cancel><wje-icon slot="start" name="trash"></wje-icon>Zahodiť</wje-button>
+                    </div>
                 </div>
                 <p role="status"></p>
             </form>`,
@@ -294,6 +333,7 @@
                     time: timeSlots[visit.time] || timeSlots.morning,
                     person: visit.person || 'Jana Lipová',
                     note: visit.note || 'Bez poznámky',
+                    access: visit.access ? 'Áno' : 'Nie',
                     guest: visit.companion ? visit.guest || 'Chýba meno sprievodu' : 'Bez sprievodu'
                 };
                 for (const row of root.querySelectorAll('[data-value]')) row.textContent = details[row.dataset.value];
@@ -319,9 +359,9 @@
                 root.querySelector('form').onsubmit = event => {
                     event.preventDefault();
                     const error = root.querySelector('.errors');
-                    if ((visit.companion && !visit.guest) || !root.querySelector('wje-checkbox').checked) {
+                    if (visit.companion && !visit.guest) {
                         error.hidden = false;
-                        error.textContent = visit.companion && !visit.guest ? 'Vráťte sa na krok Sprievod a doplňte meno.' : 'Potvrďte správnosť údajov v ukážke.';
+                        error.textContent = 'Vráťte sa na krok Sprievod a doplňte meno.';
                         error.focus();
                         return;
                     }
@@ -332,79 +372,92 @@
         '3.09': {
             full: true,
             title: 'Mestský portál Lipový Brod',
-            uses: 'wje-img, wje-button, wje-card, wje-accordion, wje-icon',
-            html: `<section class="wrap hero">
+            uses: 'wje-img, wje-button, wje-card, wje-badge, wje-icon',
+            html: `<section class="wrap pattern-section pattern-media pattern-hero">
                     <div>
                         <h1 tabindex="-1">Mesto Lipový Brod</h1>
                         <p class="lead">Služby, oznamy a kontakty pre obyvateľov mesta na oboch brehoch rieky.</p>
+                        <p>Vybavte si návštevu úradu alebo zistite, ako mestu oznámiť poruchu vo vašej ulici.</p>
                         <div class="demo-row">
-                            <wje-button color="primary" href="#hladat">Vyhľadať službu<wje-icon slot="end" name="arrow-right"></wje-icon></wje-button>
-                            <a href="#hodiny">Úradné hodiny</a>
+                            <wje-button color="primary" href="#hladat">Vyhľadať službu</wje-button>
+                            <wje-button color="primary" fill="link" href="#hodiny">Úradné hodiny</wje-button>
                         </div>
                     </div>
                     <wje-img src="./assets/lipovy-brod.webp" no-lazy alt="Radnica v Lipovom Brode za kamenným mostom"></wje-img>
                 </section>
-                <section class="wrap demo-stack">
-                    <h2>Čo potrebujete vybaviť?</h2>
-                    <p>Vyberte oblasť a zistite, čo si priniesť na úrad.</p>
-                    <div class="services"></div>
-                    <div><wje-button color="primary" fill="outline" aria-expanded="false" data-more>Zobraziť viac služieb</wje-button></div>
+                <section class="wrap pattern-section">
+                    <div class="pattern-intro">
+                        <h2>Čo potrebujete vybaviť?</h2>
+                        <p class="lead">Vyberte oblasť a zistite, aké doklady si priniesť, koľko zaplatíte a kde vybavíte žiadosť.</p>
+                    </div>
+                    <div class="services compact" id="portal-services"></div>
+                    <div>
+                        <wje-button color="primary" fill="link" aria-controls="portal-services" aria-expanded="false" data-more>Zobraziť viac služieb</wje-button>
+                        <wje-button color="primary" fill="link" aria-pressed="false" data-simple>Zjednodušené karty</wje-button>
+                    </div>
                 </section>
-                <section class="wrap portal-row">
-                    <wje-img no-lazy src="./assets/radnica.svg" alt="Mestská radnica s hodinami"></wje-img>
-                    <div class="demo-stack">
+                <section class="wrap pattern-section pattern-media">
+                    <div>
                         <h2>Dohodnite si návštevu</h2>
-                        <p>Na matrike, oddelení daní aj parkovania si môžete vyskúšať rezerváciu na konkrétny čas. V stredu sa dá prísť aj po práci.</p>
-                        <div><wje-button color="primary" href="#idsk-3-06">Rezervovať termín</wje-button></div>
+                        <p class="lead">Na matrike, oddelení daní aj parkovania si môžete vyskúšať rezerváciu na konkrétny čas. V stredu sa dá prísť aj po práci.</p>
+                        <p><a href="#idsk-3-06">Rezervovať termín</a></p>
                     </div>
+                    <wje-img no-lazy src="./assets/radnica.svg" alt="Mestská radnica s hodinami"></wje-img>
                 </section>
-                <section class="wrap portal-row">
-                    <div class="demo-stack">
-                        <h2>Pomôžte nám starať sa o mesto</h2>
-                        <p>Našli ste poškodenú lavičku alebo nefunkčné osvetlenie? V zozname si overte, či už niekto problém nahlásil.</p>
-                        <div class="demo-row"><wje-button color="primary" href="#podnet">Pridať podnet</wje-button><a href="#podnety">Zoznam podnetov</a></div>
-                    </div>
+                <section class="wrap pattern-section pattern-media">
                     <wje-img no-lazy src="./assets/park.svg" alt="Lavička pod lipami pri rieke"></wje-img>
-                </section>
-                <div class="portal-links">
-                    <section class="wrap portal-row">
-                        <div><h2>Pred návštevou úradu</h2><p>Naplánujte si cestu na Lipové námestie.</p></div>
-                        <ul>
-                            <li><a href="#kontakt">Adresa a bezbariérový vstup</a></li>
-                            <li><a href="#hodiny">Kedy je úrad otvorený</a></li>
-                            <li><a href="#parkovanie">Parkovanie pri úrade</a></li>
-                        </ul>
-                    </section>
-                </div>
-                <section class="wrap demo-stack">
-                    <h2>Aktuality z mesta</h2>
-                    <wje-card class="featured-news"><wje-card-content>
-                        <div class="portal-row">
-                            <wje-img no-lazy src="./assets/park.svg" alt=""></wje-img>
-                            <div class="demo-stack">
-                                <p>18. decembra 2026</p>
-                                <h3><a href="#podnety">Čo sa podarilo opraviť v uliciach</a></h3>
-                                <p>Prejdite si podnety obyvateľov a pozrite si, ktoré opravy už mesto dokončilo.</p>
-                            </div>
-                        </div>
-                    </wje-card-content></wje-card>
-                    <div class="demo-grid">
-                        ${[
-                            ['odpad','16. decembra 2026','Ako vymeniť poškodenú nádobu na odpad'],
-                            ['skolky','12. decembra 2026','Pripravte sa na zápis do materskej školy'],
-                            ['pomoc','9. decembra 2026','Donáška obedov aj v zimných mesiacoch']
-                        ].map(([id,date,caption]) => `<wje-card><wje-card-content><p>${date}</p><h3><a href="#${id}">${caption}</a></h3></wje-card-content></wje-card>`).join('')}
+                    <div>
+                        <h2>Pomôžte nám starať sa o mesto</h2>
+                        <p class="lead">Našli ste poškodenú lavičku alebo nefunkčné osvetlenie? V zozname si overte, či už niekto problém nahlásil.</p>
+                        <p><a href="#podnet">Pridať podnet</a></p>
                     </div>
                 </section>
-                <section class="wrap demo-stack" data-faq></section>`,
+                <section class="wrap pattern-section pattern-links">
+                    <div>
+                        <h2>Pred návštevou úradu</h2>
+                        <p class="lead">Naplánujte si cestu na Lipové námestie.</p>
+                        <a href="#kontakt">Adresa a bezbariérový vstup</a>
+                    </div>
+                    <ul>
+                        <li><a href="#hodiny">Kedy je úrad otvorený</a></li>
+                        <li><a href="#parkovanie">Parkovanie pri úrade</a></li>
+                        <li><a href="#otazky">Časté otázky</a></li>
+                        <li><a href="#pomoc">Pomoc pre seniorov</a></li>
+                        <li><a href="#idsk-3-10">Prístupnosť portálu</a></li>
+                    </ul>
+                </section>
+                <section class="wrap pattern-section">
+                    <div class="pattern-intro">
+                        <h2>Aktuality z mesta</h2>
+                        <p class="lead">Čo sa mení vo vašej štvrti, kedy sa začína zápis do škôlky a ako požiadať o pomoc.</p>
+                    </div>
+                    <div class="demo-stack news-cards featured-news">
+                        ${idskCards.newsCard('podnety', 'Čo sa podarilo opraviť v uliciach', 'Prejdite si podnety obyvateľov a pozrite si, ktoré opravy už mesto dokončilo.', 'park.svg', 'Mestský park', '2026-12-18', 'Opravy')}
+                        <div class="demo-grid">
+                            ${idskCards.newsCard('odpad', 'Ako vymeniť nádobu na odpad', 'Na vyzdvihnutie novej nádoby stačí číslo domu a fotografia poškodenej nádoby.', 'radnica.svg', 'Radnica', '2026-12-16', 'Odpad')}
+                            ${idskCards.newsCard('skolky', 'Zápis do materskej školy', 'Pozrite si, čo budete potrebovať pri podaní žiadosti o prijatie dieťaťa.', 'lipovy-brod.webp', 'Centrum mesta', '2026-12-12', 'Rodina')}
+                            ${idskCards.newsCard('pomoc', 'Obedy aj v zimných mesiacoch', 'Mestská kuchyňa rozváža teplé obedy aj obyvateľom na druhom brehu.', 'park.svg', 'Lavička pri rieke', '2026-12-09', 'Pomoc')}
+                        </div>
+                    </div>
+                    <a href="#idsk-2-13">Zobraziť viac aktualít</a>
+                </section>
+                <section class="wrap pattern-section">
+                    <h2>Ďalšie možnosti</h2>
+                    <div class="services signposts portal-shortcuts">
+                        ${idskCards.signpost('#podnety', 'Sledovať podnet', 'Zistite, čo sa práve opravuje.', '')}
+                        ${idskCards.signpost('#kontakt', 'Kontakt', '', '')}
+                        ${idskCards.signpost('#hodiny', 'Úradné hodiny', '', '')}
+                        ${idskCards.signpost('#otazky', 'Časté otázky', '', '')}
+                    </div>
+                    <a href="#sluzby">Všetky služby</a>
+                </section>`,
             setup(root) {
-                const services = root.querySelector('.services');
+                const services = root.querySelector('#portal-services');
                 for (const card of cards) {
                     const copy = card.cloneNode(true);
                     copy.hidden = false;
                     services.append(copy);
                 }
-                root.querySelector('[data-faq]').innerHTML = document.querySelector('#otazky').innerHTML;
                 for (const [hash, name, icon, text] of [
                     ['idsk-3-06', 'Rezervácie', 'calendar', 'Vyberte si oddelenie a termín návštevy.'],
                     ['podnet', 'Nový podnet', 'pencil', 'Upozornite nás na poruchu v meste.'],
@@ -422,7 +475,12 @@
                     more.setAttribute('aria-expanded', expanded);
                     more.textContent = expanded ? 'Zobraziť menej služieb' : 'Zobraziť viac služieb';
                 };
-                services.classList.add('compact');
+                const toggle = root.querySelector('[data-simple]');
+                toggle.onclick = () => {
+                    const on = root.classList.toggle('simple-cards');
+                    toggle.setAttribute('aria-pressed', on);
+                    toggle.textContent = on ? 'Plné karty' : 'Zjednodušené karty';
+                };
             }
         },
         '3.10': {
@@ -439,7 +497,7 @@
                 <h2>Spätná väzba a kontaktné informácie</h2>
                 <p>Pri opise problému uveďte adresu stránky, použitý prehliadač a krok, ktorý sa vám nepodarilo dokončiť. V ukážke sa správa nikam neodošle.</p>
                 <div><wje-button color="primary" href="#podnet">Vyskúšať nahlásenie problému</wje-button></div>
-                <h2>Postup pri riešení podnetu</h2>
+                <h2>Vynucovacie konanie</h2>
                 <p>Na skutočnom portáli tu prevádzkovateľ uvedie kontakty na príslušný orgán a postup pre prípad, že odpoveďou nebol problém vyriešený.</p>
             </div>`
         }

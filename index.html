@@ -27,11 +27,14 @@
             'wj.stepper.button.finish': 'Potvrdiť',
             'wj.pagination.prev': 'Predchádzajúca strana',
             'wj.pagination.next': 'Nasledujúca strana',
+            'wj.pagination.itemsPerPage': 'Zobrazené položky',
+            'wj.pagination.of': 'z',
             'wj.file.upload.error.file.too.large': 'Vyberte fotografiu s veľkosťou najviac 5 MB.',
-            'wj.file.upload.error.max.files': 'Vyberte iba jednu fotografiu.',
+            'wj.file.upload.error.max.files': 'Vybrali ste priveľa súborov. Skontrolujte uvedený limit.',
             'wj.file.upload.error.invalid.type': 'Vyberte fotografiu vo formáte JPG alebo PNG.'
         });
     </script>
+    <script defer src="./examples/idsk-elements.js"></script>
     <script defer src="./reports.js"></script>
     <script defer src="./report.js"></script>
     <script defer src="./examples/catalog.js"></script>
@@ -42,7 +45,7 @@
     <script defer src="./page.js"></script>
 </head>
 <body id="domov">
-    <a class="skip" href="#obsah">Preskočiť na hlavný obsah</a>
+    <a class="skip" href="#obsah"><span>Preskočiť na hlavný obsah</span></a>
     <header>
         <div class="demo">
             <div class="wrap">
@@ -94,18 +97,35 @@
             </wje-menu>
         </nav>
     </header>
-    <wje-sliding-container id="mobile" variant="over" direction="right" max-width="min(390px, 100vw)"
+    <wje-sliding-container id="mobile" variant="over" direction="right" max-width="min(320px, 100vw)"
         animation-duration="180" animation-easing="ease-out" backdrop backdrop-dismiss hide-button aria-label="Menu">
         <nav aria-label="Mobilná navigácia">
             <div class="results">
                 <h2>Menu</h2>
-                <wje-button id="close" fill="outline" color="primary"><wje-icon name="x" slot="start"></wje-icon>Zavrieť</wje-button>
+                <wje-button id="close" fill="link" color="primary" aria-label="Zavrieť menu"><wje-icon name="x"></wje-icon></wje-button>
             </div>
+            <h3>Profil</h3>
+            <wje-button id="demo-login" color="primary" fill="outline"><wje-icon name="user" slot="start"></wje-icon>Prihlásiť sa v ukážke</wje-button>
             <div id="mobile-profile" hidden>
-                <h3>Jana Lipová</h3>
-                <p>Ukážkový profil</p>
-                <wje-button color="primary" fill="link">Odhlásiť sa</wje-button>
+                <div class="demo-row"><wje-icon name="user-circle"></wje-icon><div>Jana Lipová<small>Ukážkový profil</small></div></div>
+                <dl>
+                    <dt>Číslo schránky</dt><dd>LB000042</dd>
+                    <dt>Zastupovanie</dt><dd>Vo vlastnom mene</dd>
+                </dl>
+                <wje-button color="primary" fill="outline" href="#podnety">Moje podnety</wje-button>
+                <wje-button color="primary" fill="link" data-switch-user>Prepnúť zastupovanie</wje-button>
+                <wje-button color="danger" fill="link" data-sign-out>Odhlásiť sa</wje-button>
             </div>
+            <form id="drawer-search" role="search" aria-label="Vyhľadávanie v menu">
+                <wje-input variant="standard" label="Vyhľadávanie" placeholder="Napr. parkovanie"></wje-input>
+                <wje-button fill="outline" color="primary" type="submit" aria-label="Vyhľadať službu"><wje-icon name="search"></wje-icon></wje-button>
+            </form>
+            <div id="drawer-actions" hidden>
+                <h3>Akčný panel</h3>
+                <a href="#podnet"><wje-icon name="pencil"></wje-icon>Pridať podnet</a>
+                <a href="#idsk-3-06"><wje-icon name="calendar"></wje-icon>Rezervovať termín</a>
+            </div>
+            <h3>Navigácia</h3>
             <wje-menu active aria-label="Hlavná navigácia">
                 <wje-menu-item href="#domov">Domov</wje-menu-item>
                 <wje-menu-item href="#hladat"><wje-icon slot="start" name="search"></wje-icon>Vyhľadať službu</wje-menu-item>
@@ -358,21 +378,21 @@
             <div class="report-layout">
                 <form id="report" novalidate autocomplete="off">
                     <p>Polia označené hviezdičkou sú povinné.</p>
-                    <div class="errors" role="alert" hidden tabindex="-1"></div>
-                    <wje-input name="title" variant="standard" label="Názov podnetu" required
+                    <idsk-error-summary class="errors" role="alert" hidden tabindex="-1"></idsk-error-summary>
+                    <wje-input name="title" id="report-title" variant="standard" label="Názov podnetu" required
                         placeholder="Nefunguje lampa pri moste" maxlength="100"
                         message-valuemissing="Napíšte krátky názov podnetu."></wje-input>
-                    <wje-radio-group label="Oblasť podnetu" name="category" required
+                    <wje-radio-group label="Oblasť podnetu" name="category" id="report-category" required
                         message-valuemissing="Vyberte oblasť podnetu.">
                         <wje-radio value="cesty">Cesty a chodníky</wje-radio>
                         <wje-radio value="svetlo">Verejné osvetlenie</wje-radio>
                         <wje-radio value="zelen">Čistota a zeleň</wje-radio>
                         <wje-radio value="ine">Iné</wje-radio>
                     </wje-radio-group>
-                    <wje-input name="location" variant="standard" label="Miesto" required
+                    <wje-input name="location" id="report-location" variant="standard" label="Miesto" required
                         placeholder="Ulica, číslo domu alebo orientačný bod" maxlength="120"
                         message-valuemissing="Uveďte, kde ste si problém všimli."></wje-input>
-                    <wje-textarea name="description" variant="standard" label="Opis podnetu" required rows="5" counter
+                    <wje-textarea name="description" id="report-description" variant="standard" label="Opis podnetu" required rows="5" counter
                         placeholder="Čo by bolo potrebné opraviť alebo zmeniť?"
                         message-valuemissing="Stručne opíšte problém."></wje-textarea>
                     <div>
@@ -442,9 +462,9 @@
             </wje-accordion>
         </section>
     </main>
+    <div class="wrap back-row"><a href="#obsah" id="back-top">Späť hore</a></div>
     <footer>
         <div class="wrap">
-            <a href="#obsah" id="back-top">Späť hore</a>
             <a href="#katalog">Ukážky IDSK</a>
             <a href="#idsk-3-10">Vyhlásenie o prístupnosti</a>
             <a href="#idsk-3-03">Nastavenia cookies</a>
@@ -452,7 +472,10 @@
             <a href="https://github.com/lencys/wj-elements-idsk/archive/refs/heads/main.zip">Stiahnuť ukážku (ZIP)</a>
             <a href="https://elements.webjet.sk/">WJ Elements</a>
             <a href="https://idsk.gov.sk/">Dizajnový systém IDSK</a>
-            <p>Neoficiálna ukážka témy podľa IDSK 3.2.0. Lipový Brod je vymyslené mesto.</p>
+            <div class="footer-identity">
+                <p>Neoficiálna ukážka témy podľa IDSK 3.2.0.<br>Lipový Brod je vymyslené mesto.</p>
+                <a href="#domov"><wje-icon name="building-bank"></wje-icon>Lipový Brod</a>
+            </div>
         </div>
     </footer>
 </body>

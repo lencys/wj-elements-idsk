@@ -1,45 +1,234 @@
+/* Shared structure for form, summary and portal pages. */
 #example .pattern-columns {
     display: grid;
     grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
     gap: var(--section-space, 2rem);
     align-items: start;
 }
-#example .pattern-text { max-width: 740px; }
-#example .pattern-pair {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+#example .pattern-columns aside h3:first-child { margin-top: 0; }
+#example .pattern-columns aside a { display: inline-block; margin-top: 20px; }
+
+#example .pattern-heading,
+#example .pattern-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
     gap: 20px;
 }
-#example .pattern-options {
-    min-width: 0;
-    margin: 0;
-    padding: 0;
-    border: 0;
+#example .pattern-navigation { justify-content: start; }
+#example .pattern-summary {
+    display: grid;
+    grid-template-columns: min(40%, 250px) minmax(0, 1fr);
+    gap: 10px 0;
+    margin-top: 20px;
 }
+#example .pattern-summary :is(dt,dd) { font-weight: 400; margin: 0; }
+#example .pattern-summary dd { padding-left: 20px; }
+#example .pattern-summary dd a { display: inline-flex; gap: 10px; align-items: center; }
+#example .pattern-summary wje-icon { flex-shrink: 0; }
+#example .pattern-summary :is(dt,dd):has(~ dt:not([hidden])) { padding-bottom: 10px; border-bottom: 1px solid var(--page-border, var(--wje-border-color)); }
+
+#example .pattern-section {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--section-space, 2rem);
+    padding-block: 40px;
+}
+#example #example-body.wrap > .pattern-section:not(.pattern-summary-section) { max-width: 1060px; margin-inline: auto; }
+#example .pattern-intro,
+#example .pattern-media > div,
+#example .pattern-links > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    max-width: 740px;
+}
+#example .pattern-section .lead { margin: 0; text-wrap: wrap; }
+#example .pattern-media { grid-template-columns: minmax(0, 569fr) minmax(0, 451fr); align-items: center; }
+#example .pattern-media:has(> wje-img:first-child) { grid-template-columns: minmax(0, 451fr) minmax(0, 569fr); }
+#example .pattern-media .demo-row { margin-top: 20px; gap: 20px; }
+#example .pattern-media wje-img {
+    display: block;
+    aspect-ratio: 451 / 392;
+    object-fit: cover;
+    --wje-img-height: 100%;
+}
+#example .pattern-hero { padding-block: var(--hero-space, 3rem); }
+#example .pattern-links { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; }
+#example .pattern-links > div > a { justify-self: start; margin-top: 20px; }
+#example .pattern-links ul { display: grid; gap: var(--section-space, 2rem); list-style: none; padding: 0; }
+#example .pattern-links li a { display: inline-flex; align-items: center; gap: 10px; }
+#example .pattern-links wje-icon { flex-shrink: 0; --wje-icon-size: 24px; }
+#example .pattern-accordions .pattern-heading { align-items: end; }
+#example .pattern-accordions [slot="headline"],
+#example .pattern-accordions [slot="content"] {
+    display: grid;
+    max-width: 740px;
+    gap: 10px;
+}
+#example .pattern-accordions [slot="content"] { gap: 20px; }
+#example .pattern-accordions [slot="content"] a { justify-self: start; }
+#example .pattern-accordions [slot="toggle"] { align-self: start; }
+#example .pattern-accordions .expanded [slot="toggle"] { transform: rotate(180deg); }
+
+#example .pattern-form { max-width: 640px; }
+#example .pattern-options { min-width: 0; margin: 0; padding: 0; border: 0; }
 #example .pattern-options legend {
     font-size: var(--wje-radio-group-label-font-size, 1.25rem);
     font-weight: 700;
     padding: 0;
 }
-#example .pattern-options > * + * { margin-top: 16px; }
+#example .pattern-options > * + * { margin-top: 20px; }
+#example .pattern-group,
+#example .pattern-field {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+}
+#example .pattern-field { gap: 5px; }
+#example .pattern-caption { display: flex; align-items: center; gap: 5px; }
+#example .pattern-field:not(:has(wje-textarea)),
+#example .pattern-form :is(wje-input, wje-select, .pattern-pair) { max-width: 400px; }
+#example .pattern-pair {
+    display: grid;
+    align-items: start;
+    grid-template-columns: minmax(0, 199fr) minmax(0, 181fr);
+    gap: 20px;
+}
+#example .pattern-pair:has(> wje-input[hidden]) { grid-template-columns: minmax(0, 1fr); }
+#example .pattern-group .pattern-intro { gap: 10px; }
+#example :is(.pattern-form, .visit-form) wje-tooltip { display: inline-flex; vertical-align: middle; cursor: help; }
+#example .pattern-form :is(wje-checkbox, wje-radio) wje-tooltip { margin-left: 5px; }
+#example .pattern-required { font-size: 1rem; line-height: 1.5rem; vertical-align: top; font-weight: 700; }
 #example .pattern-result {
     border-left: 5px solid var(--page-link, var(--wje-color-primary-9));
     background: var(--page-subtle, var(--wje-color-contrast-1));
     padding: 16px 20px;
     overflow-wrap: anywhere;
 }
-#example .pattern-text dl { grid-template-columns: auto minmax(0, 1fr); }
-#example .pattern-text dd { overflow-wrap: anywhere; }
-#example .pattern-text li + li { margin-top: 10px; }
-#example .pattern-columns aside h3:first-child { margin-top: 0; }
-#example .pattern-columns aside a,
-#example .demo-grid wje-card-content > a { display: inline-block; margin-top: 20px; }
-#example .pattern-text wje-stepper::part(header) { flex-wrap: wrap; }
-#example .pattern-text wje-stepper::part(content) { margin-block: 20px 30px; }
+#example[data-page="2.16"] .pattern-form { max-width: 827px; }
+#example[data-page="2.16"] .pattern-group { gap: 10px; }
+#example[data-page="2.16"] wje-checkbox { min-width: 0; width: 100%; max-width: 802px; }
+#example[data-page="2.16"] .pattern-required { align-self: start; }
+
+[data-theme="idsk"] #example :is(.pattern-group, .pattern-heading, .pattern-form) :is(h2,h3) {
+    font-size: var(--page-heading-size);
+    font-weight: 700;
+    line-height: var(--page-heading-height);
+}
+[data-theme="idsk"] #example .pattern-hero h2 { font-size: 3rem; line-height: 3.4375rem; }
+[data-theme="idsk"] #example .pattern-media .demo-row > a,
+[data-theme="idsk"] #example .pattern-links > div > a,
+[data-theme="idsk"] #example .pattern-section .lead { font-size: 1.5rem; line-height: 2.25rem; }
+[data-theme="idsk"] #example .pattern-form {
+    --wje-input-color-invalid: #c3112b;
+    --wje-radio-margin-top: 20px;
+    --wje-checkbox-margin-top: 0;
+    --wje-textarea-margin-bottom: 0;
+}
+[data-theme="idsk"] #example .pattern-pair small { color: var(--page-secondary); font-size: .875rem; letter-spacing: normal; }
+[data-theme="idsk"] #example .pattern-field wje-textarea::part(input) { box-sizing: border-box; height: 100px; }
+[data-theme="idsk"] #example[data-page="2.04"] wje-radio:first-child { --wje-radio-margin-top: 0; }
+[data-theme="idsk"] #example .pattern-form :is(.pattern-required, [role="alert"]) { color: var(--wje-input-color-invalid); }
+[data-theme="idsk"] #example .pattern-group:has(> [role="alert"]:not([hidden]), > wje-checkbox[invalid]) {
+    border-inline-start: 5px solid var(--wje-input-color-invalid);
+    padding-inline-start: 15px;
+}
+[data-theme="idsk"] #example[data-page="2.16"] .pattern-group:has(wje-checkbox[invalid]) { padding-inline-start: 20px; }
+[data-theme="idsk"] #example[data-page="2.16"] wje-checkbox > span:first-child { color: var(--page-text); anchor-name: --declaration; }
+/* The inline error extends the checkbox. Keep the focus ring centred on the label. */
+@supports (top: anchor(--declaration center)) {
+    [data-theme="idsk"] #example[data-page="2.16"] wje-checkbox::after { top: anchor(--declaration center); }
+}
+@supports not (top: anchor(--declaration center)) {
+    [data-theme="idsk"] #example[data-page="2.16"] wje-checkbox[invalid]::after { width: 100%; height: 100%; }
+}
+[data-theme="idsk"] #example[data-page="2.16"] [slot="error"] { font-size: var(--wje-font-size); line-height: var(--wje-line-height-normal); }
+[data-theme="idsk"] #example .pattern-form [role="alert"]:focus { outline: none; }
+[data-theme="idsk"] #example .pattern-field p { color: var(--page-secondary); }
+[data-theme="idsk"] #example :is(.pattern-form, .visit-form) wje-tooltip wje-icon { color: var(--page-link); --wje-icon-size: 24px; border-radius: 50%; }
+[data-theme="idsk"] #example :is(.pattern-form, .visit-form) wje-tooltip wje-icon:focus-visible { outline: var(--page-focus-ring); outline-offset: 2px; }
+[data-theme="idsk"] #example .pattern-accordions wje-accordion-item::part(headline) { align-items: start; gap: 10px; padding: 20px; }
+[data-theme="idsk"] #example .pattern-accordions [slot="headline"] p { font-size: var(--wje-font-size); }
+[data-theme="idsk"] #example .pattern-heading wje-button[fill="link"] { --wje-padding-start: 0; --wje-padding-end: 0; }
+[data-theme="idsk"] #example .pattern-summary-section .pattern-heading wje-button { --wje-padding-top: 10px; --wje-padding-bottom: 10px; }
+[data-theme="idsk"] #example :is(.pattern-heading, .pattern-navigation, .pattern-media, .pattern-accordions) wje-icon { --wje-icon-size: 24px; }
+[data-theme="idsk"] #example .pattern-section wje-button[href]:not([fill="link"])::part(native):not(:hover) { text-decoration: none; }
+[data-theme="idsk"] #example :is(.pattern-navigation, .pattern-media) wje-button {
+    --wje-padding-start: 15px;
+    --wje-padding-end: 15px;
+    --wje-padding-top: 11px;
+    --wje-padding-bottom: 11px;
+}
+[data-theme="idsk"] #example :is(.pattern-navigation, .pattern-media) wje-button::part(native) { min-height: 49px; box-sizing: border-box; }
+[data-theme="idsk"] #example :is(.pattern-navigation, .pattern-media) wje-button[fill="outline"] { --wje-padding-top: 10px; --wje-padding-bottom: 10px; }
+
+#example .pattern-grid.news-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#example .pattern-grid.news-cards .demo-row { justify-content: start; }
+#example .pattern-grid.signposts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+#example .pattern-grid.news-cards .pattern-first { grid-column: 1 / -1; }
+#example .pattern-pages { width: 100%; }
+#example .pattern-pages wje-pagination::part(page-size-label) { display: block; }
+#example .pattern-pages wje-pagination::part(pages) { order: -1; }
+#example .pattern-pages wje-pagination::part(native) { align-items: start; }
+[data-theme="idsk"] #example .pattern-grid + .demo-row wje-button[fill="link"] {
+    --wje-font-size: 1.5rem;
+    --wje-button-font-weight: 400;
+    --wje-button-line-height: 2.25rem;
+    --wje-padding-start: 0;
+    --wje-padding-end: 0;
+}
+
+@media (min-width: 761px) {
+    #example .pattern-grid.news-cards:not(.pattern-wide) a:not(.pattern-first) wje-card::part(native) { display: flex; }
+    #example .pattern-grid.news-cards:not(.pattern-wide) a:not(.pattern-first) wje-img { height: 192px; }
+    #example .pattern-grid.pattern-wide { grid-template-columns: minmax(0, 1fr); }
+    #example .pattern-wide.signposts wje-icon:first-child { display: none; }
+    #example .pattern-wide.signposts wje-icon + h3 { grid-column: 1; grid-row: 1; }
+}
+@media (min-width: 761px) and (max-width: 960px) {
+    #example .pattern-grid.signposts:not(.pattern-wide) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media (max-width: 760px) {
+    #example .pattern-desktop { display: none; }
+    #example .pattern-options > * + * { margin-top: 15px; }
     #example .pattern-columns,
     #example .pattern-pair,
-    #example .pattern-text dl { grid-template-columns: minmax(0, 1fr); }
-    #example .pattern-text dt { font-weight: 700; }
-    #example .pattern-text wje-stepper { --wje-spacing-medium: 5px; }
+    #example .pattern-media,
+    #example .pattern-media:has(> wje-img:first-child),
+    #example .pattern-links,
+    #example .pattern-grid.news-cards,
+    #example .pattern-grid.signposts { grid-template-columns: minmax(0, 1fr); }
+    #example .pattern-grid,
+    #example .pattern-group,
+    #example .pattern-pair,
+    #example .pattern-intro,
+    #example .pattern-media > div,
+    #example .pattern-links > div { gap: 15px; }
+    #example .pattern-section { padding-block: 20px; gap: 30px; }
+    #example .pattern-hero { padding-block: 40px; }
+    #example .pattern-media { gap: 10px; }
+    #example .pattern-media wje-img { grid-row: 1; width: min(100%, 451px); justify-self: center; aspect-ratio: 290 / 260; }
+    #example .pattern-media .demo-row { margin-top: 15px; }
+    #example .pattern-links > div > a { margin-top: 0; }
+    #example .pattern-heading { gap: 15px; }
+    #example .pattern-accordions .pattern-heading { align-items: start; flex-direction: column; gap: 20px; }
+    #example .pattern-group .pattern-intro { gap: 5px; }
+    #example .pattern-navigation { flex-direction: column-reverse; gap: 15px; align-items: stretch; }
+    #example .pattern-navigation wje-button::part(native) { width: 100%; }
+    #example .pattern-summary dt { padding-right: 5px; }
+    #example .pattern-summary dd { padding-left: 5px; }
+    #example .pattern-grid.signposts wje-icon:first-child { display: none; }
+    #example .pattern-grid.signposts wje-icon + h3 { grid-column: 1; grid-row: 1; }
+    #example .pattern-pages wje-pagination { --wje-pagination-mobile-gap: 20px; }
+    [data-theme="idsk"] #example .pattern-field wje-textarea::part(input) { height: 114px; }
+    [data-theme="idsk"] #example .pattern-form { --wje-radio-margin-top: 15px; }
+    [data-theme="idsk"] #example .pattern-hero h2 { font-size: 2.25rem; line-height: 2.8125rem; }
+    [data-theme="idsk"] #example .pattern-section .lead,
+    [data-theme="idsk"] #example .pattern-media .demo-row > a,
+    [data-theme="idsk"] #example .pattern-links > div > a { font-size: 1.1875rem; line-height: 1.75rem; }
+    [data-theme="idsk"] #example .pattern-grid + .demo-row wje-button[fill="link"] {
+        --wje-font-size: 1.1875rem;
+        --wje-button-line-height: 1.75rem;
+    }
 }

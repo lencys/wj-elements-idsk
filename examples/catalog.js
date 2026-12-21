@@ -131,7 +131,8 @@ function catalogPage(key) {
             ${list}
             ${differences ? `<section class="demo-stack statement">
                 <h2>Čo sa podarilo vyskladať</h2>
-                <p><a href="#idsk-1-13">Mobilná navigácia</a> používa tlačidlo s rovnakým cieľom ako nadradený odkaz. Zachováva slovenský názov aj farebný fokus.</p>
+                <p>Dva prvky vznikli priamo pre túto tému. <a href="#idsk-1-10"><code>idsk-error-summary</code></a> prepojí chyby s poľami. <a href="#idsk-3-02"><code>idsk-title-fields</code></a> pridáva a odoberá riadky s titulmi pred menom a za ním. Obe ukážky používajú pôvodné prvky WJ.</p>
+                <p><a href="#idsk-1-13">Omrvinková navigácia</a> v téme IDSK zalamuje dlhé názvy aj na mobile. Po vypnutí témy na malej obrazovke zostáva odkaz na nadradenú stránku.</p>
                 <p><a href="#idsk-1-14">Informačné lišty</a> a <a href="#idsk-1-19">dátový panel</a> sú karty s obsahom, ikonami a akciami. <a href="#idsk-1-26">Krokovník</a> spája ukazovateľ priebehu s akordeónom.</p>
                 <p><a href="#idsk-1-24">Dialóg</a> používa slovenské tlačidlo v slote hlavičky. <a href="#idsk-1-20">Vysvetlivka</a> a <a href="#idsk-1-23">záložky</a> dopĺňajú obsluhu klávesnice cez udalosti.</p>
                 <p><a href="#idsk-1-28">Tabuľka</a> používa sémantické HTML s hlavičkami stĺpcov a riadkov. Rozloženie zabezpečuje CSS. Ikony a identita patria fiktívnemu mestu.</p>
@@ -183,9 +184,9 @@ function showExample(key) {
             <div class="demo-row"><a href="#${group}">${exampleGroups[group].name}</a>
             ${next && groupFor(next) === group ? `<a href="${exampleLink(next)}">Ďalej · ${exampleNames[next]}</a>` : '<a href="#katalog">Všetky ukážky</a>'}</div>
         </div>` : ''}
-        ${group === 'sablony' && code ? `<div class="wrap example-feedback">
-            <wje-button color="primary" data-top><wje-icon slot="start" name="arrow-up"></wje-icon>Späť hore</wje-button>
-            ${idskPages['1.15'].html}
+        ${(group === 'sablony' && code) || code === '2.01' ? `<div class="example-feedback">
+            <div class="wrap"><wje-button color="primary" data-top>Späť hore</wje-button></div>
+            <div class="feedback-strip"><div class="wrap">${idskPages['1.15'].html}</div></div>
         </div>` : ''}`;
     const breadcrumb = exampleView.querySelector('.example-heading wje-breadcrumbs');
     if (breadcrumb) setTrail(breadcrumb, crumbs);

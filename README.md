@@ -6,10 +6,11 @@ Explore eight services in Lipový Brod, a fictional Slovak town. [Report a broke
 
 ## Explore IDSK in the town navigation
 
-Open **Ukážky IDSK → Všetky ukážky**. [Search the catalogue](https://lencys.github.io/wj-elements-idsk/#katalog) by a Slovak name or a number from the Figma library, such as `1.12`. The 58 numbered entries cover [32 components](https://lencys.github.io/wj-elements-idsk/#komponenty), [16 patterns](https://lencys.github.io/wj-elements-idsk/#vzory) and [10 templates](https://lencys.github.io/wj-elements-idsk/#sablony). The examples adapt the designs to a fictional town and use WJ icons. They illustrate the named designs and selected variants. They do not reproduce the entire Figma asset library.
+Open **Ukážky IDSK → Všetky ukážky**. [Search the catalogue](https://lencys.github.io/wj-elements-idsk/#katalog) by a Slovak name or a number from the Figma library, such as `1.12`. The 58 numbered entries cover [32 components](https://lencys.github.io/wj-elements-idsk/#komponenty), [16 patterns](https://lencys.github.io/wj-elements-idsk/#vzory) and [10 templates](https://lencys.github.io/wj-elements-idsk/#sablony). The examples adapt the designs to a fictional town and use WJ icons. Use the controls inside each example to explore its variants. The [review by page](docs/idsk.md) records the interactions tested and remaining differences from the design.
 
 - Start with the [portal home page](https://lencys.github.io/wj-elements-idsk/#idsk-3-09), a [service detail](https://lencys.github.io/wj-elements-idsk/#matrika) or the [two 404 variants](https://lencys.github.io/wj-elements-idsk/#idsk-3-04).
 - [Book a sample visit](https://lencys.github.io/wj-elements-idsk/#idsk-3-06). Try the empty second step, then go back and select **Prídem so sprievodom**. Edit the summary, download your sample attachment or start again. Data stays in memory. Refresh to clear it.
+- Open the [service header](https://lencys.github.io/wj-elements-idsk/#idsk-1-01) to change the language of its information bar, show a profile and open the drawer. Try [button sizes](https://lencys.github.io/wj-elements-idsk/#idsk-1-03) and [multiple attachments](https://lencys.github.io/wj-elements-idsk/#idsk-1-11).
 - Try [linked errors](https://lencys.github.io/wj-elements-idsk/#idsk-1-10), [four notifications](https://lencys.github.io/wj-elements-idsk/#idsk-1-14), [accordion controls](https://lencys.github.io/wj-elements-idsk/#idsk-2-09) and [an editable data panel](https://lencys.github.io/wj-elements-idsk/#idsk-1-19). The [cookie settings](https://lencys.github.io/wj-elements-idsk/#idsk-3-03) simulate consent without setting cookies or running analytics.
 
 Each example names its building blocks. The [comparison notes](docs/idsk.md) document remaining differences and the public APIs used. For the visual foundations, open [Štýly a ikony](https://lencys.github.io/wj-elements-idsk/#styly).
@@ -73,6 +74,19 @@ Load the linked WJ styles first, then [the font declarations](assets/fonts.css) 
 
 [The catalogue](examples/catalog.js) mounts one example at a time. Its plain scripts register examples for [controls](examples/controls.js), [other components](examples/components.js), [patterns](examples/patterns.js) and [templates](examples/templates.js). The corresponding CSS files sit next to the scripts. A fragment such as `#idsk-3-09` works from a ZIP and on GitHub Pages. Unknown fragments display a sample 404 view. A static host still determines the HTTP status.
 
+[Two small custom elements](examples/idsk-elements.js) combine the existing WJ controls in the light DOM. Use `idsk-title-fields` with `position="pred"` or `position="za"` for repeatable [titles before or after a name](https://lencys.github.io/wj-elements-idsk/#idsk-3-02). Read its `value` array. The [error summary](https://lencys.github.io/wj-elements-idsk/#idsk-1-10) takes field and message pairs and moves focus back to the selected field.
+
+```html
+<idsk-error-summary class="errors" role="alert" hidden tabindex="-1"></idsk-error-summary>
+<wje-input id="street" variant="standard" label="Ulica" required></wje-input>
+```
+
+```js
+const street = document.querySelector('#street');
+const errors = document.querySelector('idsk-error-summary');
+errors.show(street.value.trim() ? [] : [[street, 'Zadajte ulicu.']]);
+```
+
 Some components declare their own defaults on the host. Set the button padding on `wje-button` and the accordion variables on `wje-accordion-item`. The WJ bundle stays unchanged. The theme uses public `::part()` selectors for details such as the focus target and card sizing. It never writes into Shadow DOM.
 
 ## What the token API covers
@@ -83,13 +97,13 @@ Some components declare their own defaults on the host. Set the button padding o
 | `wje-button` | 48 px submit button with Source Sans 3 at 16 px, weight 700 and line height 24 px | Inline padding of 15 px gives the submit button a width of 164 px. |
 | `wje-card` and `wje-card-content` | 2 px border, 10 px corners, 20 px content padding, no shadow | Set the host and its `::part(native)` to 100% height to align the signposts. |
 | `wje-accordion-item` | Border, background and content color follow the theme | The headline part sets padding and the slotted heading supplies typography. |
-| `wje-menu` and `wje-menu-item` | The panel opens 5 px below the trigger. The 25 px chevron rotates upwards. | Set `--wje-menu-margin-top: 5px` on the nested menu. The gap stays inside the popup so the pointer can reach the links. Hover uses a grey inset border. Keyboard focus uses an orange outline. Opening the menu by pointer gives the trigger a blue background and underline. |
+| `wje-menu` and `wje-menu-item` | The panel opens 5 px below the trigger. The 25 px chevron rotates upwards. | Set `--wje-menu-margin-top: 5px` on the nested menu. The gap stays inside the popup so the pointer can reach the links. Hover adds a 5 px grey outer shadow. The 3 px orange focus outline starts 2 px outside the trigger. Both are visible when the menu opens under the pointer. The submenu has a blue inset focus outline. |
 | `wje-radio-group` and `wje-radio` | 40 px radio buttons, 2 px unselected border and a 24 px bold heading | The selected indicator uses the WJ ring. The reference uses a center dot. |
-| `wje-select` and `wje-checkbox` | 48 px status selector and 44 px checkbox | The checkbox shrinks to 24 px below 768 px. The selected text in the dropdown stays at 14 px. |
+| `wje-select` and `wje-checkbox` | 48 px status selector and 40 px checkbox | The checkbox shrinks to 24 px below 768 px. The selected text in the dropdown stays at 14 px. |
 
 The report page keeps one form and one picker. After a successful submission, `form.reset()` restores the fields without replacing their DOM nodes. The reset listener also calls `removeFile(file)` for the pending attachment. The report retains the original File in memory for the download link.
 
-The header identifies this as a demo. Small screens use a WJ link button for the parent destination. The theme toggle needs further accessibility review because axe reported nested interactive controls.
+The header identifies this as a demo. Long breadcrumbs wrap on mobile. With the theme disabled, small screens use a link button for the parent destination. The theme toggle needs further accessibility review because axe reported nested interactive controls.
 
 ## Credits
 
