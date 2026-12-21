@@ -111,20 +111,10 @@ main h1[tabindex="-1"]:focus { outline: none; }
     [data-theme="idsk"] wje-button[fill="link"]::part(native):hover {
         text-decoration-thickness: 3px;
     }
-    [data-theme="idsk"] #theme:hover:not(:focus-within)::part(toggle) {
-        box-shadow: 0 0 0 5px white;
-    }
 }
 [data-theme="idsk"] wje-button::part(native) { white-space: normal; }
 [data-theme="idsk"] wje-button::part(native):focus-visible {
     outline: var(--page-focus-ring);
-    outline-offset: 2px;
-}
-[data-theme="idsk"] #theme::part(toggle) {
-    border-radius: var(--wje-toggle-border-radius);
-}
-[data-theme="idsk"] #theme:focus-within::part(toggle) {
-    outline: 3px solid white;
     outline-offset: 2px;
 }
 [data-theme="idsk"] :is(.services, .catalog-start) a:focus-visible::after { content: none; }
@@ -186,11 +176,10 @@ main h1[tabindex="-1"]:focus { outline: none; }
 [data-theme="idsk"] a { color: var(--page-link); }
 [data-theme="idsk"] a:hover { color: var(--page-primary); text-decoration-thickness: 2px; }
 [data-theme="idsk"] a:focus-visible { outline: none; }
-[data-theme="idsk"] .demo a:hover { color: #e0e0e0; }
 [data-theme="idsk"] :is(header, footer) { font: 1rem/1.5rem var(--wje-font-family); }
-[data-theme="idsk"] :is(.demo, footer) a { color: inherit; }
-[data-theme="idsk"] .identity a:first-child { line-height: 2.1875rem; letter-spacing: 0; }
-[data-theme="idsk"] .identity small { line-height: 1.5rem; letter-spacing: .5px; }
+[data-theme="idsk"] footer a { color: inherit; font-weight: 400; }
+[data-theme="idsk"] footer p { font: inherit; letter-spacing: inherit; }
+[data-theme="idsk"] :is(#back-top, idsk-feedback-bar wje-button)::part(native) { letter-spacing: .5px; }
 [data-theme="idsk"] h1 { font: 900 3rem/3.4375rem var(--wje-font-family); letter-spacing: 0; }
 [data-theme="idsk"] h2 { font: 900 2.25rem/2.8125rem var(--wje-font-family); letter-spacing: 0; }
 [data-theme="idsk"] :is(.lead, h3) { font-size: 1.5rem; line-height: 2.25rem; }
@@ -206,8 +195,6 @@ main h1[tabindex="-1"]:focus { outline: none; }
         --section-space: 30px;
         --hero-space: 40px;
     }
-    [data-theme="idsk"] .identity a:first-child { line-height: 1.625rem; }
-    [data-theme="idsk"] .identity small { line-height: 1.25rem; }
     [data-theme="idsk"] h1 { font-size: 2.25rem; line-height: 2.8125rem; }
     [data-theme="idsk"] h2 { font-size: 1.5rem; line-height: 2.1875rem; }
     [data-theme="idsk"] :is(.lead, h3) { font-size: 1.1875rem; line-height: 1.75rem; }
@@ -433,17 +420,20 @@ main h1[tabindex="-1"]:focus { outline: none; }
 [data-theme="idsk"] .report-layout h2 { font-size: 1.5rem; line-height: 1.4; }
 
 [data-theme="idsk"] #back-top {
-    background: var(--page-link);
-    color: white;
-    padding: 12px 24px;
-    text-decoration: none;
-    border-radius: 10px 10px 0 0;
-    font: 700 1rem/1.5rem var(--wje-font-family);
+    --wje-color-primary-9: var(--page-link);
+    --wje-icon-size: 25px;
+    --wje-button-border-radius: 10px 10px 0 0;
+    --wje-button-border-width: 0;
+    --wje-padding-start: 10px;
+    --wje-padding-end: 15px;
 }
-[data-theme="idsk"] #back-top:hover { box-shadow: 0 0 0 5px var(--page-hover); }
-[data-theme="idsk"] body > footer { margin-top: 0; }
-[data-theme="idsk"] body > footer p { margin: 0; flex-basis: auto; }
-[data-theme="idsk"] body > footer .footer-identity { margin-top: 20px; }
+[data-theme="idsk"] #back-top::part(native) { min-height: 45px; min-width: 127px; gap: 5px; }
+[data-theme="idsk"] #back-top::part(native):hover { box-shadow: 0 0 0 3px var(--page-hover); }
+[data-theme="idsk"] footer .footer-columns h2 {
+    font: 700 1.25rem/1.625rem var(--wje-font-family);
+    box-shadow: inset 0 -1px var(--page-border);
+    padding-bottom: 10px;
+}
 [data-theme="idsk"] main wje-button:not([fill]):not([disabled])::part(native):active {
     background-color: var(--page-top);
     border-color: var(--page-top);
@@ -469,7 +459,10 @@ main h1[tabindex="-1"]:focus { outline: none; }
     --wje-select-border-color: var(--wje-input-color-invalid);
     --wje-textarea-border-color: var(--wje-input-color-invalid);
 }
-@media (max-width: 729px) {
+@media (max-width: 760px) {
     [data-theme="idsk"] body > footer { font-size: .875rem; line-height: 1.25rem; }
+    [data-theme="idsk"] footer .footer-columns h2 { font-size: 1.1875rem; line-height: 1.5rem; }
+}
+@media (max-width: 729px) {
     [data-theme="idsk"] .errors { padding: 18px 13px 18px 10px; }
 }

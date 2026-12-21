@@ -2,18 +2,18 @@
 
 [**Live demo**](https://lencys.github.io/wj-elements-idsk/) · [Download ZIP](https://github.com/lencys/wj-elements-idsk/archive/refs/heads/main.zip) · [Theme CSS](idsk.css) · [Mobile screenshot](docs/phone.png)
 
-Explore eight services in Lipový Brod, a fictional Slovak town. [Report a broken streetlight](https://lencys.github.io/wj-elements-idsk/#podnet) with a sample photo, then find your report in the list. Switch **Téma IDSK 3.2.0** off and on to compare the same WJ components while keeping your draft.
+Explore eight services in Lipový Brod, a fictional Slovak town. [Report a broken streetlight](https://lencys.github.io/wj-elements-idsk/#podnet) with a sample photo, then find your report in the list.
 
 ## Explore IDSK in the town navigation
 
 Open **Ukážky IDSK → Všetky ukážky**. [Search the catalogue](https://lencys.github.io/wj-elements-idsk/#katalog) by a Slovak name or a number from the Figma library, such as `1.12`. The 58 numbered entries cover [32 components](https://lencys.github.io/wj-elements-idsk/#komponenty), [16 patterns](https://lencys.github.io/wj-elements-idsk/#vzory) and [10 templates](https://lencys.github.io/wj-elements-idsk/#sablony). The examples adapt the designs to a fictional town and use WJ icons. Use the controls inside each example to explore its variants. The [review by page](docs/idsk.md) records the interactions tested and remaining differences from the design.
 
-- Start with the [portal home page](https://lencys.github.io/wj-elements-idsk/#idsk-3-09), a [service detail](https://lencys.github.io/wj-elements-idsk/#matrika) or the [two 404 variants](https://lencys.github.io/wj-elements-idsk/#idsk-3-04).
+- Start with the [portal home page](https://lencys.github.io/wj-elements-idsk/#idsk-3-09), a [service detail](https://lencys.github.io/wj-elements-idsk/#matrika) or the [portal 404](https://lencys.github.io/wj-elements-idsk/#idsk-3-04) and [service 404](https://lencys.github.io/wj-elements-idsk/#idsk-3-04-sluzba).
 - [Book a sample visit](https://lencys.github.io/wj-elements-idsk/#idsk-3-06). Try the empty second step, then go back and select **Prídem so sprievodom**. Edit the summary, download your sample attachment or start again. Data stays in memory. Refresh to clear it.
 - Open the [service header](https://lencys.github.io/wj-elements-idsk/#idsk-1-01) to change the language of its information bar, show a profile and open the drawer. Try [button sizes](https://lencys.github.io/wj-elements-idsk/#idsk-1-03) and [multiple attachments](https://lencys.github.io/wj-elements-idsk/#idsk-1-11).
 - Try [linked errors](https://lencys.github.io/wj-elements-idsk/#idsk-1-10), [four notifications](https://lencys.github.io/wj-elements-idsk/#idsk-1-14), [accordion controls](https://lencys.github.io/wj-elements-idsk/#idsk-2-09) and [an editable data panel](https://lencys.github.io/wj-elements-idsk/#idsk-1-19). The [cookie settings](https://lencys.github.io/wj-elements-idsk/#idsk-3-03) simulate consent without setting cookies or running analytics.
 
-Each example names its building blocks. The [comparison notes](docs/idsk.md) document remaining differences and the public APIs used. For the visual foundations, open [Štýly a ikony](https://lencys.github.io/wj-elements-idsk/#styly).
+The separate notes below each example list its building blocks and link to related pages. The [comparison notes](docs/idsk.md) document remaining differences and the public APIs used. For the visual foundations, open [Štýly a ikony](https://lencys.github.io/wj-elements-idsk/#styly).
 
 [![IDSK catalogue inside Lipový Brod](docs/catalog.png)](https://lencys.github.io/wj-elements-idsk/#katalog)
 
@@ -25,16 +25,26 @@ This is an independent theming experiment based on selected patterns from [IDSK]
 
 [![Directory of municipal services in Lipový Brod with the IDSK theme enabled](docs/idsk.png)](https://lencys.github.io/wj-elements-idsk/)
 
-## Compare the same elements
+## Use a template without the catalogue notes
 
-1. Type `rodny list` in the search box. **Matrika** matches the accented Slovak words.
-2. Switch **Téma IDSK 3.2.0** off and on. The field keeps your text and the result stays filtered. [View the base theme](docs/default.png).
-3. Select **Matrika** and follow **Späť na služby** to return to the result. **Zobraziť všetky služby** clears the search. Direct links like [parking](https://lencys.github.io/wj-elements-idsk/#parkovanie) also work.
+Remove this one line from [index.html](index.html) to drop the optional notes from every example. All of their spacing and the separator belong to this block.
+
+```html
+<aside id="example-notes" class="wrap" aria-label="Technické údaje ukážky" hidden></aside>
+```
+
+[Desktop 404](docs/404.png) · [Mobile 404](docs/404-mobile.png) · [Desktop 404 without notes](docs/404-clean.png)
+
+[The information banner](examples/notification.js) uses an inline `wje-toast` with `open` and `duration="0"` so its recommendations stay visible. [The feedback bar](examples/feedback.js) combines WJ buttons and a text area. Try **Áno**, **Nie** or **Oznámte chybu**. The answers stay in this example. The shared [header](page.js) labels the fictional site and offers language choices for its information bar.
+
+## Find a service
+
+Type `rodny list` in the search box. **Matrika** matches the accented Slovak words. Select **Matrika** and follow **Späť na služby** to return to the result. **Zobraziť všetky služby** clears the search.
 
 ## Try the report form
 
 1. Open **Podnety → Pridať podnet**. Give the issue a title, choose a category and add the location and a description. Leave a field empty to try the Slovak validation messages.
-2. Select or drop one optional JPEG or PNG up to 5 MB. Switch themes while editing. You can remove the file and choose another one.
+2. Select or drop one optional JPEG or PNG up to 5 MB. You can remove the file and choose another one.
 3. Choose **Pridať do zoznamu**. Your report appears at the top of **Podnety pre mesto**. Try **Len moje podnety**, filter by status or search for `lavicka` in the sample records.
 4. Reload to return to the five examples. Reports and attachments live only in the open page. The file picker uses `auto-process-files="false"` and the page never calls the upload method. There is no backend or browser storage for reports. Use sample data.
 
@@ -48,7 +58,7 @@ The [desktop menu](docs/menu.png) uses `wje-menu variant="megamenu"`. Each dropd
 
 ## How to reuse it
 
-[HTML](index.html) contains the content and the WJ components. [Page CSS](page.css) defines the common layout. [Theme CSS](idsk.css) maps colors, spacing and typography to custom properties. It also styles the surrounding HTML headings, links and navigation. [JavaScript](page.js) handles local search, menu state and fragment navigation. [report.js](report.js) handles a draft and its attachment. [reports.js](reports.js) renders the list and manages the filters. The theme switch changes only the value of `data-theme` on the root element.
+[HTML](index.html) contains the content and the WJ components. [Page CSS](page.css) defines the common layout. [Theme CSS](idsk.css) maps colors, spacing and typography to custom properties. It also styles the surrounding HTML headings, links and navigation. [JavaScript](page.js) handles local search, menu state and fragment navigation. [report.js](report.js) handles a draft and its attachment. [reports.js](reports.js) renders the list and manages the filters.
 
 Load the linked WJ styles first, then [the font declarations](assets/fonts.css) and `idsk.css`. Keep the font files next to `fonts.css` and set `<html data-theme="idsk">`. To reuse a smaller piece in an existing project, copy just the variables that component consumes.
 
@@ -103,8 +113,10 @@ Some components declare their own defaults on the host. Set the button padding o
 
 The report page keeps one form and one picker. After a successful submission, `form.reset()` restores the fields without replacing their DOM nodes. The reset listener also calls `removeFile(file)` for the pending attachment. The report retains the original File in memory for the download link.
 
-The header identifies this as a demo. Long breadcrumbs wrap on mobile. With the theme disabled, small screens use a link button for the parent destination. The theme toggle needs further accessibility review because axe reported nested interactive controls.
+The header labels the demo. Long breadcrumbs wrap on mobile. The examples share one back-to-top button, one feedback bar and one footer.
 
 ## Credits
+
+The state emblem in the header and the monochrome MIRRI SR logo in the footer come from the [IDSK 3.2.0 Figma Community file](https://www.figma.com/community/file/1715011944034601606/idsk-3-2-0), sections 1.01 and 1.02. The code license excludes these marks. Use your own identity when adapting this example.
 
 The [WJ Elements](https://github.com/lencys/wj-elements) runtime is [MIT licensed](assets/WJ-Elements-LICENSE.txt). [Source Sans 3](https://fontsource.org/fonts/source-sans-3) comes from Fontsource Variable 5.3.2, with [SIL Open Font License 1.1](assets/Source-Sans-3-OFL.txt). The main illustration was generated for this example with AI. The two SVG landscapes were drawn for the portal template. The demo code is available under the [MIT license](LICENSE).

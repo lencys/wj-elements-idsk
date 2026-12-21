@@ -8,14 +8,17 @@
     <link rel="icon" href="data:,">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wj-elements@0.13.1/dist/light.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wj-elements@0.13.1/dist/styles.css">
-    <link rel="stylesheet" href="./assets/fonts.css">
-    <link rel="stylesheet" href="./page.css">
-    <link rel="stylesheet" href="./idsk.css">
-    <link rel="stylesheet" href="./examples/catalog.css">
-    <link rel="stylesheet" href="./examples/controls.css">
-    <link rel="stylesheet" href="./examples/components.css">
-    <link rel="stylesheet" href="./examples/patterns.css">
-    <link rel="stylesheet" href="./examples/templates.css">
+    <link rel="stylesheet" href="./assets/fonts.css?v=20261221">
+    <link rel="stylesheet" href="./page.css?v=20261221">
+    <link rel="stylesheet" href="./idsk.css?v=20261221">
+    <link rel="stylesheet" href="./examples/catalog.css?v=20261221">
+    <link rel="stylesheet" href="./examples/controls.css?v=20261221">
+    <link rel="stylesheet" href="./examples/components.css?v=20261221">
+    <link rel="stylesheet" href="./examples/patterns.css?v=20261221">
+    <link rel="stylesheet" href="./examples/templates.css?v=20261221">
+    <link rel="stylesheet" href="./examples/header.css?v=20261221">
+    <link rel="stylesheet" href="./examples/notification.css?v=20261221">
+    <link rel="stylesheet" href="./examples/feedback.css?v=20261221">
     <script>window.translations = new Map([["sk-sk", {}]]);</script>
     <script type="module">
         import { Localizer } from 'https://cdn.jsdelivr.net/npm/wj-elements@0.13.1/dist/wje-master.js';
@@ -34,30 +37,56 @@
             'wj.file.upload.error.invalid.type': 'Vyberte fotografiu vo formáte JPG alebo PNG.'
         });
     </script>
-    <script defer src="./examples/idsk-elements.js"></script>
-    <script defer src="./reports.js"></script>
-    <script defer src="./report.js"></script>
-    <script defer src="./examples/catalog.js"></script>
-    <script defer src="./examples/controls.js"></script>
-    <script defer src="./examples/components.js"></script>
-    <script defer src="./examples/patterns.js"></script>
-    <script defer src="./examples/templates.js"></script>
-    <script defer src="./page.js"></script>
+    <script defer src="./examples/idsk-elements.js?v=20261221"></script>
+    <script defer src="./examples/notification.js?v=20261221"></script>
+    <script defer src="./examples/feedback.js?v=20261221"></script>
+    <script defer src="./reports.js?v=20261221"></script>
+    <script defer src="./report.js?v=20261221"></script>
+    <script defer src="./examples/catalog.js?v=20261221"></script>
+    <script defer src="./examples/controls.js?v=20261221"></script>
+    <script defer src="./examples/components.js?v=20261221"></script>
+    <script defer src="./examples/patterns.js?v=20261221"></script>
+    <script defer src="./examples/templates.js?v=20261221"></script>
+    <script defer src="./page.js?v=20261221"></script>
 </head>
 <body id="domov">
     <a class="skip" href="#obsah"><span>Preskočiť na hlavný obsah</span></a>
     <header>
-        <div class="demo">
-            <div class="wrap">
-                <a href="https://github.com/lencys/wj-elements-idsk"><wje-icon name="brand-github"></wje-icon>Ukážka WJ Elements</a>
-                <wje-toggle id="theme" color="primary" checked>Téma IDSK 3.2.0</wje-toggle>
-            </div>
-        </div>
-        <div class="wrap identity">
-            <a href="#domov"><wje-icon name="building-bank"></wje-icon>
+        <idsk-header-bar></idsk-header-bar>
+        <div class="wrap city-head">
+            <a class="city-logo" href="#domov">
+                <img src="./assets/state-sign.svg" width="33" height="41" alt="">
                 <span>Lipový Brod<small>Mestský úrad</small></span>
+                <span>Rezervácia<small>Lipový Brod</small></span>
             </a>
-            <a href="#hladat"><wje-icon name="search"></wje-icon>Vyhľadať službu</a>
+            <div class="city-tools">
+                <form role="search" aria-label="Vyhľadávanie v hlavičke">
+                    <wje-input variant="standard" aria-label="Názov služby" placeholder="Napr. parkovanie" hidden></wje-input>
+                    <wje-button type="submit" fill="link" color="primary" label="Vyhľadať službu" aria-expanded="false" aria-controls="suggestions">
+                        <wje-icon name="search"></wje-icon>
+                    </wje-button>
+                    <wje-menu id="suggestions" aria-label="Návrhy služieb"></wje-menu>
+                </form>
+                <wje-button data-member fill="link" color="primary" label="Moje podnety" href="#podnety"><wje-icon name="mail" filled></wje-icon></wje-button>
+                <wje-button data-member fill="link" color="primary" label="Oznamy" href="#oznamy"><wje-icon name="bell" filled></wje-icon></wje-button>
+                <wje-button fill="link" color="primary" label="Časté otázky" href="#otazky"><wje-icon name="help-circle"></wje-icon></wje-button>
+                <wje-dropdown placement="bottom-start" offset="5">
+                    <wje-button slot="trigger" color="primary" fill="link">Navigácia<wje-icon slot="end" name="chevron-down"></wje-icon></wje-button>
+                    <wje-menu active aria-label="Navigácia služby">
+                        <wje-menu-item href="#domov">Domov</wje-menu-item>
+                        <wje-menu-item href="#sluzby">Služby</wje-menu-item>
+                        <wje-menu-item href="#podnety">Podnety</wje-menu-item>
+                        <wje-menu-item href="#hodiny">Úradné hodiny</wje-menu-item>
+                        <wje-menu-item href="#katalog">Ukážky IDSK</wje-menu-item>
+                    </wje-menu>
+                </wje-dropdown>
+                <wje-button fill="link" color="primary" href="#kontakt">Kontakt</wje-button>
+                <wje-button data-login color="primary" fill="outline" aria-controls="mobile"><wje-icon name="user" filled slot="start"></wje-icon>Prihlásiť sa</wje-button>
+                <wje-button data-member data-profile color="primary" fill="link" aria-controls="mobile">
+                    <wje-avatar slot="start" label="Jana Lipová"><wje-icon slot="icon" name="user" filled></wje-icon></wje-avatar>
+                    <span>Jana<small>Profil mesta</small></span>
+                </wje-button>
+            </div>
             <wje-button id="menu" fill="outline" color="primary" aria-expanded="false" aria-controls="mobile">
                 <wje-icon name="menu-2" slot="start"></wje-icon>Menu
             </wje-button>
@@ -423,6 +452,7 @@
         </section>
 
         <div id="example" hidden></div>
+        <aside id="example-notes" class="wrap" aria-label="Technické údaje ukážky" hidden></aside>
 
         <section class="office">
             <div class="wrap">
@@ -462,19 +492,29 @@
             </wje-accordion>
         </section>
     </main>
-    <div class="wrap back-row"><a href="#obsah" id="back-top">Späť hore</a></div>
+    <div class="wrap back-row">
+        <wje-button id="back-top" color="primary"><wje-icon name="arrow-up" slot="start"></wje-icon>Späť hore</wje-button>
+    </div>
+    <idsk-feedback-bar id="feedback"></idsk-feedback-bar>
     <footer>
         <div class="wrap">
-            <a href="#katalog">Ukážky IDSK</a>
-            <a href="#idsk-3-10">Vyhlásenie o prístupnosti</a>
-            <a href="#idsk-3-03">Nastavenia cookies</a>
-            <a href="https://github.com/lencys/wj-elements-idsk/blob/main/idsk.css">CSS tokeny</a>
-            <a href="https://github.com/lencys/wj-elements-idsk/archive/refs/heads/main.zip">Stiahnuť ukážku (ZIP)</a>
-            <a href="https://elements.webjet.sk/">WJ Elements</a>
-            <a href="https://idsk.gov.sk/">Dizajnový systém IDSK</a>
+            <nav aria-label="Odkazy v päte">
+                <a href="#idsk-3-10">Vyhlásenie o prístupnosti</a>
+                <a href="#kontakt">Kontakt</a>
+                <a href="./oznamy.xml">RSS</a>
+                <a href="#mapa">Mapa sídla</a>
+                <a href="#metodika">Metodické usmernenia</a>
+                <a href="#oznamy">Oznamy</a>
+                <a href="#bezpecnost">Základné zásady bezpečnosti</a>
+                <a href="#idsk-3-03">Nastavenia cookies</a>
+                <a href="#sukromie">Ochrana osobných údajov</a>
+            </nav>
             <div class="footer-identity">
-                <p>Neoficiálna ukážka témy podľa IDSK 3.2.0.<br>Lipový Brod je vymyslené mesto.</p>
-                <a href="#domov"><wje-icon name="building-bank"></wje-icon>Lipový Brod</a>
+                <div>
+                    <p>Prevádzkovateľom je mesto Lipový Brod.</p>
+                    <p>Správca je Mestský úrad Lipový Brod.</p>
+                </div>
+                <img src="./assets/mirri.svg" width="290" height="66" alt="Logo MIRRI SR z predlohy IDSK. Neoficiálna ukážka.">
             </div>
         </div>
     </footer>

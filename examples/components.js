@@ -724,14 +724,7 @@
                 <div class="demo-stack">
                     <h2 tabindex="-1">Služby mesta od A po Z</h2>
                     ${serviceList([...services].sort((a, b) => a[1].localeCompare(b[1], 'sk')))}
-                    <wje-button class="top-action" color="primary"><wje-icon name="arrow-up" slot="start"></wje-icon>Späť hore</wje-button>
-                </div>`,
-            setup(root) {
-                root.querySelector('.top-action').addEventListener('click', () => {
-                    document.querySelector('#example h1').focus({ preventScroll: true });
-                    window.scrollTo(0, 0);
-                });
-            }
+                </div>`
         },
         '1.31': {
             uses: 'HTML a, wje-button',

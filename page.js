@@ -1,12 +1,139 @@
-const theme = document.querySelector('#theme');
-theme.addEventListener('wje-toggle:change', () => {
-    document.documentElement.dataset.theme = theme.checked ? 'idsk' : 'light';
+// Both the portal and the service preview use the same IDSK information bar.
+customElements.define('idsk-header-bar', class extends HTMLElement {
+    connectedCallback() {
+        if (this.children.length) return;
+        const id = this.closest('header') ? 'city-info' : 'service-info';
+        this.innerHTML = `
+            <div class="wrap">
+                <wje-button color="primary" fill="link" data-info aria-expanded="false" aria-controls="${id}">
+                    <span><span data-en="Unofficial demo of" data-de="Inoffizielle Demo von">Neoficiálna ukážka mesta</span> <strong>Lipový Brod</strong></span>
+                    <wje-icon slot="end" name="caret-down" filled></wje-icon>
+                </wje-button>
+                <wje-dropdown placement="bottom-end" offset="5">
+                    <wje-button color="primary" fill="link" slot="trigger">
+                        <span data-en="English" data-de="Deutsch">Slovenčina</span>
+                        <wje-icon slot="end" name="caret-down" filled></wje-icon>
+                    </wje-button>
+                    <wje-menu active aria-label="Jazyk lišty">
+                        <wje-menu-item lang="sk" hidden>Slovenčina</wje-menu-item>
+                        <wje-menu-item lang="en">English</wje-menu-item>
+                        <wje-menu-item lang="de">Deutsch</wje-menu-item>
+                    </wje-menu>
+                </wje-dropdown>
+            </div>
+            <div class="wrap" id="${id}" hidden>
+                <div>
+                    <strong data-en="About this website" data-de="Über diese Website">O tejto stránke</strong>
+                    <p data-en="Lipový Brod is a fictional town. This WJ Elements demo uses the IDSK 3.2.0 design." data-de="Lipový Brod ist eine fiktive Stadt. Dieses Beispiel zeigt WJ Elements im Design von IDSK 3.2.0.">Lipový Brod je vymyslené mesto. Na jeho stránke si môžete vyskúšať WJ Elements v dizajne IDSK 3.2.0.</p>
+                </div>
+                <div>
+                    <strong data-en="Use sample data" data-de="Nur Testdaten verwenden">Použite vymyslené údaje</strong>
+                    <p data-en="Reports stay in your browser. The language switch applies only to this bar." data-de="Meldungen bleiben in Ihrem Browser. Die Sprachwahl gilt nur für diese Leiste.">Podnety zostávajú v prehliadači. Výber jazyka sa vzťahuje len na túto lištu.</p>
+                </div>
+                <a href="https://github.com/lencys/wj-elements-idsk" data-en="Source code on GitHub" data-de="Quellcode auf GitHub">Zdrojový kód ukážky na GitHube</a>
+            </div>`;
+        const about = this.querySelector('[data-info]');
+        const info = this.lastElementChild;
+        about.onclick = () => {
+            about.focus({ preventScroll: true });
+            info.hidden = !info.hidden;
+            about.setAttribute('aria-expanded', String(!info.hidden));
+        };
+        const picker = this.querySelector('wje-dropdown');
+        setupHeaderDropdown(picker);
+        const texts = this.querySelectorAll('[data-en]');
+        for (const text of texts) text.dataset.sk = text.textContent;
+        for (const item of picker.querySelectorAll('wje-menu-item')) {
+            item.onclick = () => {
+                this.lang = item.lang;
+                for (const text of texts) text.textContent = text.dataset[this.lang];
+                picker.querySelector('[hidden]').hidden = false;
+                item.hidden = true;
+                item.parentElement.setAttribute('aria-label', { sk: 'Jazyk lišty', en: 'Bar language', de: 'Sprache der Leiste' }[this.lang]);
+                picker.querySelector('[slot="trigger"]').focus();
+            };
+        }
+        this.onkeydown = event => {
+            if (event.key === 'Escape' && !picker.contains(event.target) && !info.hidden) {
+                about.click();
+                about.focus();
+            }
+        };
+    }
 });
 
+const header = document.querySelector('body > header');
 const menu = document.querySelector('#menu');
 const mobile = document.querySelector('#mobile');
+setupHeaderDropdown(header.querySelector('.city-tools wje-dropdown'));
+
+function setupHeaderDropdown(dropdown) {
+    dropdown.addEventListener('wje-dropdown:open', () => dropdown.querySelector('wje-menu-item:not([hidden])').focus());
+    dropdown.onkeydown = event => {
+        if (event.key !== 'Escape') return;
+        dropdown.onClose();
+        dropdown.querySelector('[slot="trigger"]').focus();
+    };
+}
+
+// Suggest the same services as the directory, then hand the full search to it.
+const search = header.querySelector('form');
+const query = search.querySelector('wje-input');
+const submit = search.querySelector('wje-button');
+const suggestions = search.querySelector('wje-menu');
+function suggestServices() {
+    const words = normalize(query.value.trim()).split(/\s+/);
+    const matches = cards.filter(card => words.every(word => normalize(card.textContent + ' ' + card.dataset.keywords).includes(word)));
+    suggestions.replaceChildren(...matches.slice(0, 5).map(card => {
+        const item = document.createElement('wje-menu-item');
+        item.setAttribute('href', card.getAttribute('href'));
+        item.textContent = card.querySelector('h3').textContent;
+        return item;
+    }));
+    suggestions.toggleAttribute('active', matches.length > 0);
+}
+function closeSearch() {
+    query.hidden = true;
+    suggestions.removeAttribute('active');
+    submit.setAttribute('aria-expanded', 'false');
+}
+search.onsubmit = event => {
+    event.preventDefault();
+    if (query.hidden) {
+        query.hidden = false;
+        submit.setAttribute('aria-expanded', 'true');
+        suggestServices();
+        query.focus();
+        return;
+    }
+    input.value = query.value;
+    filterServices();
+    closeSearch();
+    location.hash = 'sluzby';
+    if (!directory.hidden) results.focus();
+};
+query.addEventListener('wje-input:input', suggestServices);
+search.onkeydown = event => {
+    if (event.key === 'Escape') {
+        closeSearch();
+        submit.focus();
+    } else if (event.target === query && !event.isComposing && ['Enter', 'ArrowDown'].includes(event.key)) {
+        event.preventDefault();
+        if (event.key === 'Enter') search.requestSubmit();
+        else suggestions.firstElementChild?.focus();
+    }
+};
+search.onfocusout = event => {
+    if (event.relatedTarget && !search.contains(event.relatedTarget)) closeSearch();
+};
+document.addEventListener('pointerdown', event => {
+    if (!query.hidden && !search.contains(event.target)) closeSearch();
+});
+search.onclick = event => {
+    if (event.target.closest('wje-menu-item')) closeSearch();
+};
 const dismiss = document.querySelector('#close');
-const background = document.querySelectorAll('body > :is(header, main, footer, .skip)');
+const background = document.querySelectorAll('body > :is(header, main, footer, .skip, .back-row, idsk-feedback-bar)');
 let restoreFocus = false;
 let opener = menu;
 const profile = document.querySelector('#mobile-profile');
@@ -20,7 +147,13 @@ function showProfile(signedIn) {
     representation.textContent = 'Vo vlastnom mene';
 }
 
+function signIn(signedIn) {
+    header.dataset.signedIn = String(signedIn);
+    if (header.contains(opener) && opener !== menu) opener = header.querySelector(signedIn ? '[data-profile]' : '[data-login]');
+}
+
 login.onclick = () => {
+    signIn(true);
     showProfile(true);
     profile.querySelector('wje-button').focus();
 };
@@ -28,6 +161,7 @@ profile.querySelector('[data-switch-user]').onclick = () => {
     representation.textContent = representation.textContent === 'Vo vlastnom mene' ? 'Združenie Lipka' : 'Vo vlastnom mene';
 };
 profile.querySelector('[data-sign-out]').onclick = () => {
+    signIn(false);
     showProfile(false);
     login.focus();
 };
@@ -37,7 +171,12 @@ function openMenu(button, signedIn = false) {
     showProfile(signedIn);
     mobile.open();
 }
-menu.addEventListener('click', () => openMenu(menu));
+header.querySelector('[data-login]').onclick = () => {
+    signIn(true);
+    openMenu(header.querySelector('[data-profile]'), true);
+};
+header.querySelector('[data-profile]').onclick = event => openMenu(event.currentTarget, true);
+menu.onclick = () => openMenu(menu, header.dataset.signedIn === 'true' || (!header.dataset.signedIn && document.body.hasAttribute('data-service')));
 mobile.addEventListener('wje-sliding-container:beforeOpen', () => {
     restoreFocus = true;
     menu.setAttribute('aria-expanded', 'true');
@@ -153,7 +292,12 @@ function showPage(event) {
     const target = document.getElementById(hash.slice(1));
     const service = target?.matches('#detail article') ? target : null;
     const key = hash.slice(1);
-    const isExample = Object.hasOwn(indexNames, key) || Object.hasOwn(exampleGroups, key) || exampleCodes.some(code => exampleLink(code) === hash);
+    const serviceError = key === 'idsk-3-04-sluzba';
+    document.body.toggleAttribute('data-service', serviceError || key === 'idsk-3-05');
+    document.querySelector('#feedback').reset();
+    document.querySelector('#example-notes')?.setAttribute('hidden', '');
+    document.querySelector('footer .footer-columns')?.remove();
+    const isExample = serviceError || Object.hasOwn(indexNames, key) || Object.hasOwn(exampleGroups, key) || exampleCodes.some(code => exampleLink(code) === hash);
     const view = service ? detail : target === report || target === reports ? target : isExample || !target ? exampleView : directory;
     const active = view === exampleView && key.startsWith('idsk-') ? '#' + groupFor(key.slice(5)) : service ? '#sluzby' : hash;
     for (const page of [directory, detail, reports, report, exampleView]) page.hidden = page !== view;
@@ -166,7 +310,7 @@ function showPage(event) {
     const content = service || view;
     document.querySelector('.skip').href = view === directory ? '#obsah' : '#' + content.id;
     if (view === exampleView) {
-        showExample(isExample ? key : 'idsk-3-04');
+        showExample(isExample && !serviceError ? key : 'idsk-3-04');
         return;
     }
     exampleView.replaceChildren();

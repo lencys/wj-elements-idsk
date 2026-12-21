@@ -42,7 +42,7 @@
         </section>`;
 
     const footerColumns = [
-        ['Služby mesta', ['pobyt', 'Trvalý pobyt'], ['matrika', 'Matrika'], ['parkovanie', 'Parkovanie'], ['odpad', 'Odvoz odpadu']],
+        ['Služby mesta', ['pobyt', 'Trvalý pobyt'], ['matrika', 'Matrika'], ['parkovanie', 'Parkovanie'], ['odpad', 'Odvoz odpadu'], ['dane', 'Miestne dane'], ['stavby', 'Stavby']],
         ['Mestský úrad', ['hodiny', 'Úradné hodiny'], ['kontakt', 'Kontakt'], ['otazky', 'Časté otázky'], ['idsk-3-06', 'Rezervácia návštevy']],
         ['Podnety', ['podnet', 'Pridať podnet'], ['podnety', 'Zoznam podnetov']],
         ['Ukážky IDSK', ['katalog', 'Katalóg'], ['komponenty', 'Komponenty'], ['vzory', 'Vzory'], ['sablony', 'Šablóny stránok']]
@@ -57,7 +57,7 @@
 
     Object.assign(window.idskPages, {
         '1.01': {
-            uses: 'wje-menu, wje-menu-item, wje-dropdown, wje-sliding-container, wje-button, wje-input, wje-icon, wje-avatar, wje-badge, wje-checkbox',
+            uses: 'idsk-header-bar, wje-menu, wje-menu-item, wje-dropdown, wje-sliding-container, wje-button, wje-input, wje-icon, wje-avatar, wje-badge, wje-checkbox',
             html: `
                 <div class="demo-stack">
                     <h2>Web mesta</h2>
@@ -68,34 +68,9 @@
                     <h2>Hlavička elektronickej služby</h2>
                     <wje-checkbox data-account checked>Zobraziť ukážkový profil</wje-checkbox>
                     <section class="service-header" aria-label="Podnety pre mesto">
-                        <div class="service-bar" lang="sk">
-                            <div>
-                                <wje-button color="primary" fill="link" data-info aria-expanded="false" aria-controls="service-info">
-                                    <span data-en="About the Lipový Brod service demo">Ukážka elektronickej služby mesta Lipový Brod</span>
-                                    <wje-icon slot="end" name="chevron-down"></wje-icon>
-                                </wje-button>
-                                <wje-dropdown placement="bottom-end" offset="5">
-                                    <wje-button color="primary" fill="link" slot="trigger">
-                                        <span data-en="English">Slovenčina</span>
-                                        <wje-icon slot="end" name="chevron-down"></wje-icon>
-                                    </wje-button>
-                                    <wje-menu active aria-label="Jazyk lišty">
-                                        <wje-menu-item lang="sk" aria-current="true">Slovenčina</wje-menu-item>
-                                        <wje-menu-item lang="en">English</wje-menu-item>
-                                    </wje-menu>
-                                </wje-dropdown>
-                            </div>
-                            <div id="service-info" hidden>
-                                <p data-en="Lipový Brod is a fictional town. Try reporting a problem and checking its status in this demo.">Lipový Brod je vymyslené mesto. V ukážke si môžete vyskúšať pridanie podnetu aj kontrolu jeho stavu.</p>
-                                <div>
-                                    <strong data-en="Use sample data">Použite vymyslené údaje</strong>
-                                    <p data-en="Reports stay in your browser. The language switch applies only to this bar.">Podnety zostávajú v prehliadači. Výber jazyka sa vzťahuje len na túto lištu.</p>
-                                </div>
-                                <a href="#katalog" data-en="Browse all examples">Pozrieť všetky ukážky</a>
-                            </div>
-                        </div>
+                        <idsk-header-bar></idsk-header-bar>
                         <div class="service-tools">
-                            <a href="#podnety"><wje-icon name="building-bank"></wje-icon><span>Podnety pre mesto<small>Lipový Brod</small></span></a>
+                            <a class="city-logo" href="#podnety"><img src="./assets/state-sign.svg" width="33" height="41" alt=""><span>Podnety pre mesto<small>Lipový Brod</small></span></a>
                             <wje-button color="primary" fill="link" label="Vyhľadať službu" data-search aria-expanded="false" aria-controls="service-query"><wje-icon name="search"></wje-icon></wje-button>
                             <wje-button color="primary" fill="link" data-user label="Správy" aria-expanded="false" aria-controls="service-inbox"><wje-icon name="mail"></wje-icon></wje-button>
                             <wje-button color="primary" fill="link" data-user label="Oznámenia" aria-expanded="false" aria-controls="service-news">
@@ -145,39 +120,6 @@
                     item.focus();
                     item.click();
                 };
-                const bar = root.querySelector('.service-bar');
-                const about = bar.querySelector('[data-info]');
-                const info = bar.querySelector('#service-info');
-                about.onclick = () => {
-                    info.hidden = !info.hidden;
-                    about.setAttribute('aria-expanded', String(!info.hidden));
-                };
-                const picker = bar.querySelector('wje-dropdown');
-                const trigger = picker.querySelector('[slot="trigger"]');
-                const languages = picker.querySelectorAll('wje-menu-item');
-                const texts = bar.querySelectorAll('[data-en]');
-                for (const text of texts) text.dataset.sk = text.textContent;
-                for (const item of languages) {
-                    item.onclick = () => {
-                        bar.lang = item.lang;
-                        for (const text of texts) text.textContent = text.dataset[bar.lang];
-                        for (const option of languages) option.removeAttribute('aria-current');
-                        item.setAttribute('aria-current', 'true');
-                        picker.querySelector('wje-menu').setAttribute('aria-label', bar.lang === 'sk' ? 'Jazyk lišty' : 'Bar language');
-                        trigger.focus();
-                    };
-                }
-                picker.addEventListener('wje-dropdown:open', () => picker.querySelector('[aria-current]').focus());
-                bar.onkeydown = event => {
-                    if (event.key !== 'Escape') return;
-                    if (picker.contains(event.target)) {
-                        picker.onClose();
-                        trigger.focus();
-                    } else if (!info.hidden) {
-                        about.click();
-                        about.focus();
-                    }
-                };
                 const profile = root.querySelector('[data-profile]');
                 const account = root.querySelector('[data-account]');
                 profile.onclick = () => openMenu(profile, true);
@@ -223,44 +165,37 @@
                 <div class="demo-stack">
                     <div class="demo-row">
                         <wje-button color="primary" type="button"><wje-icon slot="start" name="arrow-down"></wje-icon>Prejsť na pätu stránky</wje-button>
-                        <wje-select variant="standard" label="Navigácia v päte" placeholder="Podľa šírky obrazovky">
+                        <wje-select variant="standard" label="Navigácia v päte" placeholder="Zjednodušená">
+                            <wje-option value="0">Bez navigácie</wje-option>
                             <wje-option value="1">Zjednodušená</wje-option>
                             <wje-option value="2">Dva stĺpce</wje-option>
                             <wje-option value="3">Tri stĺpce</wje-option>
                             <wje-option value="4">Štyri stĺpce</wje-option>
                         </wje-select>
                     </div>
-                    <section class="footer-preview" aria-label="Päta mesta">
-                        <nav aria-label="Odkazy v päte">
-                            ${footerColumns.map(([heading, ...links]) => `
-                                <div>
-                                    <h2>${heading}</h2>
-                                    ${links.map(([href, text]) => `<a href="#${href}">${text}</a>`).join('')}
-                                </div>`).join('')}
-                        </nav>
-                        <div class="demo-row">
-                            <a href="#idsk-3-03">Nastavenia cookies</a>
-                            <a href="#kontakt">Kontakt</a>
-                            <a href="#domov">Späť na úvod</a>
-                        </div>
-                        <div class="demo-row">
-                            <p>Ukážka webu fiktívneho mesta Lipový Brod.<br>Vytvorené pomocou <a href="https://elements.webjet.sk/">WJ Elements</a>.</p>
-                            <strong><wje-icon name="building-bank"></wje-icon>Lipový Brod</strong>
-                        </div>
-                    </section>
                 </div>`,
             setup(root) {
-                root.querySelector('wje-button').onclick = () => {
-                    const footer = document.querySelector('body > footer');
-                    footer.scrollIntoView();
-                    footer.querySelector('a').focus({ preventScroll: true });
-                };
+                const footer = document.querySelector('body > footer');
                 const select = root.querySelector('wje-select');
-                const columns = root.querySelectorAll('.footer-preview nav > div');
-                select.addEventListener('wje-select:change', () => {
-                    root.querySelector('.footer-preview nav').toggleAttribute('data-columns', !!select.value[0]);
-                    columns.forEach((column, i) => column.hidden = i >= Number(select.value[0] || 4));
-                });
+                const nav = document.createElement('nav');
+                nav.className = 'footer-columns';
+                nav.setAttribute('aria-label', 'Navigácia v päte');
+                footer.querySelector('.wrap').prepend(nav);
+                function update() {
+                    const count = Number(select.value?.[0] || 1);
+                    nav.hidden = count === 0;
+                    nav.innerHTML = footerColumns.slice(0, count).map(([heading, ...links]) => `
+                        <div>
+                            <h2>${heading}</h2>
+                            ${links.map(([href, text]) => `<a href="#${href}">${text}</a>`).join('')}
+                        </div>`).join('');
+                }
+                update();
+                select.addEventListener('wje-select:change', update);
+                root.querySelector('wje-button').onclick = () => {
+                    footer.scrollIntoView();
+                    footer.querySelector('nav:not([hidden]) a').focus({ preventScroll: true });
+                };
             }
         },
         '1.03': {
@@ -751,92 +686,27 @@
             }
         },
         '1.14': {
-            uses: 'wje-card, wje-card-content, wje-icon',
+            uses: 'idsk-notification-banner, wje-toast, wje-icon',
             html: `
                 <div class="demo-stack city-notices">
-                    ${[messages[3], messages[0], messages[1], messages[2]].map(([kind, icon, title, text, page, label]) => `
-                        <wje-card class="city-notice" data-kind="${kind}">
-                            <wje-card-content>
-                                <div class="city-message">
-                                    <wje-icon name="${icon}" aria-hidden="true"></wje-icon>
-                                    <div>
-                                        <h2>${title}</h2>
-                                        <p>${text}</p>
-                                        <a href="#${page}">${label}</a>
-                                    </div>
-                                </div>
-                            </wje-card-content>
-                        </wje-card>`).join('')}
+                    ${[messages[3], messages[0], messages[1], messages[2]].map(([kind, , title, text, page, label]) => `
+                        <idsk-notification-banner type="${kind}">
+                            <h2>${title}</h2>
+                            <p>${text}</p>
+                            <a href="#${page}">${label}</a>
+                        </idsk-notification-banner>`).join('')}
                 </div>`
         },
         '1.15': {
-            uses: 'wje-card, wje-card-content, wje-button, wje-textarea, wje-icon',
+            uses: 'idsk-feedback-bar, wje-button, wje-textarea, wje-icon',
             html: `
-                <wje-card class="city-feedback" role="region" aria-label="Lišta spätnej väzby">
-                    <wje-card-content>
-                        <div class="feedback-row">
-                            <div data-question role="group" aria-labelledby="feedback-question">
-                                <strong id="feedback-question">Boli tieto informácie pre vás užitočné?</strong>
-                                <div class="feedback-actions">
-                                    <wje-button color="primary" fill="outline" data-yes>Áno</wje-button>
-                                    <wje-button color="primary" fill="outline" data-no>Nie</wje-button>
-                                </div>
-                            </div>
-                            <div data-thanks role="status" tabindex="-1" hidden>
-                                <wje-icon name="circle-check" aria-hidden="true"></wje-icon>
-                                <strong>Ďakujeme, že nám pomáhate zlepšovať kvalitu portálu.</strong>
-                            </div>
-                            <wje-button color="primary" fill="link" data-report aria-controls="feedback-report" aria-expanded="false">Oznámte chybu</wje-button>
-                        </div>
-                        <form class="demo-form" id="feedback-report" novalidate hidden>
-                            <wje-textarea variant="standard" name="feedback" rows="3" counter required label="Čo na stránke nefunguje?"
-                                message-valuemissing="Opíšte chybu." placeholder="Napríklad odkaz na úradné hodiny"></wje-textarea>
-                            <p>Vynechajte osobné údaje. V ukážke sa odpoveď nikam neodošle.</p>
-                            <div class="demo-row">
-                                <wje-button color="primary" type="submit">Potvrdiť oznámenie</wje-button>
-                                <wje-button color="primary" type="button" fill="link" data-back>Späť</wje-button>
-                            </div>
-                        </form>
-                        <p role="status" data-saved hidden>Ďakujeme za upozornenie. Oznámenie zostalo len v ukážke.</p>
-                    </wje-card-content>
-                </wje-card>
-                <wje-button color="primary" fill="link" data-edit hidden>Vyskúšať hodnotenie znova</wje-button>`,
+                <p>Nad pätou stránky vyberte Áno alebo Nie. Chybu môžete oznámiť aj po hodnotení.</p>
+                <wje-button color="primary" fill="link" data-edit>Vyskúšať hodnotenie znova</wje-button>`,
             setup(root) {
-                const bar = root.querySelector('.city-feedback');
-                const question = bar.querySelector('[data-question]');
-                const thanks = bar.querySelector('[data-thanks]');
-                const edit = root.querySelector('[data-edit]');
-                const report = bar.querySelector('[data-report]');
-                const saved = bar.querySelector('[data-saved]');
-                const form = bar.querySelector('form');
-                const text = form.querySelector('wje-textarea');
-                for (const choice of question.querySelectorAll('wje-button')) {
-                    choice.onclick = () => {
-                        question.hidden = true;
-                        thanks.hidden = false;
-                        edit.hidden = root.id !== 'example-body';
-                        thanks.focus();
-                    };
-                }
-                edit.onclick = () => {
-                    edit.hidden = true;
-                    thanks.hidden = true;
-                    question.hidden = false;
-                    question.querySelector('wje-button').focus();
-                };
-                function toggleReport() {
-                    form.hidden = !form.hidden;
-                    report.setAttribute('aria-expanded', String(!form.hidden));
-                    saved.hidden = true;
-                    (form.hidden ? report : text).focus();
-                }
-                report.onclick = bar.querySelector('[data-back]').onclick = toggleReport;
-                form.onsubmit = event => {
-                    event.preventDefault();
-                    if (!text.checkValidity() || !text.value.trim()) return text.focus();
-                    form.reset();
-                    toggleReport();
-                    saved.hidden = false;
+                root.querySelector('[data-edit]').onclick = () => {
+                    const bar = document.querySelector('#feedback');
+                    bar.reset();
+                    bar.querySelector('[data-yes]').focus();
                 };
             }
         },

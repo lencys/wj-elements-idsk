@@ -35,18 +35,35 @@
 .title-input wje-select { width: min(100%, 400px); }
 #example[data-page="3.02"] .demo-form { max-width: 740px; }
 #example[data-page="3.02"] wje-input { max-width: 400px; }
-#example .visit-form { padding-top: var(--section-space, 2rem); gap: var(--section-space, 2rem); }
-#example .visit-form .city-steps wje-accordion-item { margin-bottom: 0; }
+#example .visit-form { padding-block: 40px; gap: var(--section-space); }
+#example .visit-form .city-steps wje-accordion-item { margin-bottom: 0; --wje-accordion-background: white; }
+#example .visit-form .city-steps [slot="headline"] wje-icon { background: white; width: 45px; height: 43px; }
+#example .visit-form:not(.visit-summary) .city-steps { margin-bottom: 20px; }
+#example .visit-form .lead { text-wrap: wrap; }
+#example .visit-form .mandatory { padding-block: 8px; }
+#example .visit-form .pattern-options > * + * { margin-top: 0; }
+#example .visit-form idsk-notification-banner p, #example[data-page="3.05"] idsk-notification-banner p { max-width: 740px; }
+#example .visit-form .visit-actions wje-button::part(native) { min-height: 49px; }
+#example .visit-form .visit-actions wje-button[fill="outline"]::part(native):not(:hover) { text-decoration: none; }
 #example .visit-form .lead, #example .demo-form .lead { margin: 0; }
 .visit-form .pattern-options { display: grid; justify-items: start; border: 0; min-width: 0; padding: 0; margin: 0; gap: 20px; }
 .visit-form legend { font-size: var(--page-heading-size, 1.25rem); font-weight: 700; padding: 0; margin-bottom: 20px; }
 .visit-form [name="declaration"] { max-width: 800px; }
 .visit-form :is(wje-select, wje-input) { width: min(100%, 400px); }
 .visit-form :is(.visit-fields, [data-photo]) { max-width: 640px; }
-.visit-form .city-notice { display: block; }
 .visit-form .visit-actions { margin-top: var(--section-space, 2rem); justify-content: space-between; }
 .visit-summary section + section { padding-top: var(--section-space, 2rem); border-top: 2px solid var(--page-secondary, currentColor); }
-.visit-summary .pattern-heading { flex-wrap: wrap; }
+.visit-summary .pattern-heading { flex-wrap: wrap; min-height: 48px; }
+.visit-summary .pattern-heading a { font-size: 1rem; font-weight: 700; }
+#example .visit-summary .visit-secondary { gap: 20px; }
+@media (max-width: 729px) {
+    #example .visit-form { padding-block: 20px; }
+    #example .visit-form .city-steps [slot="headline"] wje-icon { height: 35px; }
+    #example .visit-form:not(.visit-summary) .city-steps { margin-bottom: 0; }
+    [data-theme="idsk"] #example .visit-form .mandatory { font-size: .875rem; line-height: 1.25rem; }
+    #example .visit-form .visit-actions { margin-top: 10px; }
+    #example .visit-summary .visit-secondary { gap: 15px; }
+}
 .visit-summary [data-photo] a { overflow-wrap: anywhere; }
 #example .mandatory, #example .statement, #example[data-page="3.03"] .demo-form { max-width: 740px; }
 [data-theme="idsk"] #example :is(.mandatory, h2 small) { color: var(--page-secondary); font: 400 1rem/1.5rem var(--wje-font-family); }
@@ -54,12 +71,48 @@
 [data-theme="idsk"] #example :is(.visit-form h1, .example-heading h1) { font-size: 2.25rem; line-height: 2.8125rem; }
 [data-theme="idsk"] #example :is(.statement h2, .visit-fields h2, .pattern-heading h2),
 [data-theme="idsk"] #example[data-page="3.03"] .demo-form h2 { font-size: var(--page-heading-size); line-height: var(--page-heading-height); font-weight: 700; }
+/* Cookie settings and accessibility statement */
+#example:is([data-page="3.03"], [data-page="3.10"]) .example-heading { padding-block: 40px 20px; }
+#example:is([data-page="3.03"], [data-page="3.10"]) .example-heading wje-breadcrumbs { margin-bottom: 40px; padding-block: 8px; }
+#example:is([data-page="3.03"], [data-page="3.10"]) #example-body { padding-bottom: 40px; }
+#example:is([data-page="3.03"], [data-page="3.10"]) .lead { margin: 0; text-wrap: wrap; }
 #example .statement { gap: 20px; }
-#example .statement .lead { margin: 0 0 20px; }
+#example .statement .lead { margin-bottom: 20px; }
+#example[data-page="3.03"] .demo-form { gap: 40px; }
+#example[data-page="3.03"] .mandatory { padding-block: 8px; }
+#example[data-page="3.03"] section h2 { display: flex; align-items: start; gap: 10px; text-wrap: wrap; }
+#example[data-page="3.03"] h2 small { margin-top: 2px; white-space: nowrap; }
+#example[data-page="3.03"] section p { margin: 10px 0 20px; }
+#example[data-page="3.03"] wje-checkbox { --wje-checkbox-size: 40px; --wje-checkbox-margin-top: 0; }
+#example[data-page="3.03"] wje-button {
+    justify-self: start;
+    --wje-icon-size: 25px;
+    --wje-padding-start: 12px;
+    --wje-padding-end: 12px;
+}
+#example[data-page="3.03"] wje-button::part(native) { min-width: 190px; min-height: 49px; }
+#example[data-page="3.03"] [role="status"]:empty { display: none; }
+@media (max-width: 760px) {
+    #example:is([data-page="3.03"], [data-page="3.10"]) .example-heading { padding-block: 20px 15px; }
+    #example:is([data-page="3.03"], [data-page="3.10"]) .example-heading wje-breadcrumbs { margin-bottom: 20px; }
+    #example:is([data-page="3.03"], [data-page="3.10"]) #example-body { padding-bottom: 20px; }
+    #example .statement { gap: 15px; }
+    #example .statement .lead { margin-bottom: 15px; }
+    #example[data-page="3.03"] .mandatory { font-size: .875rem; line-height: 1.25rem; }
+    #example[data-page="3.03"] .demo-form { gap: 30px; }
+    #example[data-page="3.03"] section {
+        --page-heading-size: 1.5rem;
+        --page-heading-height: 2.1875rem;
+        --wje-font-size: 1.1875rem;
+        --wje-line-height-normal: 1.75rem;
+        font-size: var(--wje-font-size);
+        line-height: var(--wje-line-height-normal);
+    }
+}
 
 /* Error and confirmation templates */
-#example .visit-result { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 24px; text-align: center; }
-.visit-result h1, .visit-result .lead { max-width: 660px; margin: 0; }
+#example .visit-result { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; padding-top: 72.5px; gap: 20px; text-align: center; }
+.visit-result h1, .visit-result .lead { max-width: 740px; margin: 0; text-wrap: wrap; }
 #example .result-icon {
     display: grid;
     place-items: center;
@@ -72,11 +125,57 @@
     --wje-icon-color: white;
 }
 #example[data-page="3.04"] .result-icon { background: var(--wje-color-danger-9); }
-#example .visit-result > :is(section,.city-notice,.result-actions) { width: 100%; text-align: left; }
+#example .visit-result > :is(section,idsk-notification-banner,.result-actions) { width: 100%; text-align: left; }
 #example .visit-result > section { margin-top: var(--section-space, 2rem); gap: var(--section-space, 2rem); }
-.visit-result .city-notice { margin-top: 16px; }
-.visit-result .city-message ul { margin-top: 8px; padding-left: 1.25em; }
-.visit-result .catalog-start wje-img { display: block; height: 190px; --wje-img-height: 100%; object-fit: cover; }
+#example .visit-result .result-icon { margin-bottom: 22.5px; }
+#example .visit-result idsk-notification-banner { margin-top: 20px; }
+#example .result-actions { gap: 20px; margin-top: 20px; }
+#example .result-actions wje-button {
+    --wje-padding-start: 10px;
+    --wje-padding-end: 10px;
+    --wje-padding-top: 0;
+    --wje-padding-bottom: 0;
+    --wje-icon-size: 25px;
+}
+#example .result-actions wje-button:not([fill]) { --wje-padding-start: 11px; --wje-padding-end: 11px; }
+#example .result-actions wje-button::part(native) { min-height: 49px; letter-spacing: .5px; }
+#example .result-actions wje-button::part(inner) { gap: 5px; }
+#example[data-page="3.04"] .result-icon::part(svg) { width: 90%; height: 90%; stroke-linecap: butt; }
+#example .result-actions wje-button:not([fill="link"])::part(native) { text-decoration: none; }
+#example .result-actions wje-button:not([fill="link"])::part(native):hover { text-decoration: underline; }
+#example .visit-result h1 span { white-space: nowrap; }
+/* The service frame changes its recommended actions on small screens. */
+body:not([data-service]) #example .service-tip { display: none; }
+@media (min-width: 730px) {
+    #example .service-tip, #example [data-report-problem] { display: none; }
+}
+@media (max-width: 729px) {
+    body[data-service] #example .portal-tip { display: none; }
+    #example .visit-result { padding-block: 46px 20px; gap: 15px; }
+    #example .visit-result .result-icon { margin-bottom: 10px; }
+    #example .visit-result h1 span { display: block; }
+    #example .visit-result idsk-notification-banner, #example .result-actions { margin-top: 15px; }
+    #example .result-actions { gap: 15px; }
+    #example .result-actions wje-button { width: 100%; }
+}
+/* Successful submission */
+#example[data-page="3.05"] .visit-result { padding-top: 52.5px; }
+#example[data-page="3.05"] .result-icon { background: #078814; margin-bottom: 32.5px; }
+#example[data-page="3.05"] .visit-receipt { display: grid; gap: 10px; }
+#example[data-page="3.05"] .visit-result > :is(section, idsk-notification-banner) { margin-top: 60px; }
+#example[data-page="3.05"] .catalog-start { gap: 20px; }
+#example[data-page="3.05"] .catalog-start wje-img { display: block; height: 190px; --wje-img-height: 100%; object-fit: cover; }
+#example[data-page="3.05"] .catalog-start h3 { margin: 0 0 10px; }
+#example[data-page="3.05"] .catalog-start p { font-weight: 400; }
+#example[data-page="3.05"] .city-tags { margin-top: 10px; gap: 10px; }
+#example[data-page="3.05"] .visit-contact { padding-block: 10px; }
+#example[data-page="3.05"] .visit-contact wje-button::part(native) { min-height: 49px; }
+@media (max-width: 729px) {
+    #example[data-page="3.05"] .visit-result { padding-top: 28px; }
+    #example[data-page="3.05"] .visit-result .result-icon { width: 83px; height: 83px; margin-bottom: 23px; --wje-icon-size: 64px; }
+    #example[data-page="3.05"] .visit-result > :is(section, idsk-notification-banner) { margin-top: 25px; }
+    #example[data-page="3.05"] .visit-contact { padding-block: 0; }
+}
 .visit-result .visit-contact { gap: 20px; }
 .visit-contact wje-img { display: block; width: 120px; aspect-ratio: 4 / 3; }
 .visit-contact > div { display: grid; gap: 6px; }
@@ -84,14 +183,30 @@
 .visit-contact wje-button { margin-left: auto; }
 
 /* Portal */
+#example .featured-news { gap: 20px; }
 #example .featured-news > .demo-grid { max-width: none; }
-#example .portal-shortcuts { grid-template-columns: minmax(0,1fr); }
+#example .portal-shortcuts { grid-template-columns: minmax(0, 1fr); }
+#example .portal-shortcuts p { max-width: 740px; }
+#example[data-page="3.09"] :is(.services, .featured-news) { --wje-card-content-padding: 18px; }
 #example .portal-shortcuts p:empty { display: none; }
 #example .pattern-section > a { justify-self: start; }
+#example[data-page="3.09"] :is(.pattern-section > a, .demo-row > a) { font-size: 1.5rem; line-height: 2.25rem; }
 #portal-services.compact > a:nth-child(n + 9) { display: none; }
-#portal-services + div { display: flex; flex-wrap: wrap; gap: 20px; }
-#portal-services + div wje-button { --wje-padding-start: 0; --wje-padding-end: 0; }
-#portal-services + div [aria-pressed] { display: none; }
+#portal-services wje-card-content > div { --wje-icon-size: 36px; }
+#portal-services + div wje-button, #portal-news + div wje-button {
+    --wje-padding-start: 0;
+    --wje-padding-end: 0;
+    --wje-padding-top: 0;
+    --wje-padding-bottom: 0;
+    --wje-font-size: 1.5rem;
+    --wje-button-font-weight: 400;
+    --wje-button-line-height: 2.25rem;
+}
+#portal-news + div [data-simple] { display: none; }
+@media (min-width: 761px) {
+    #example[data-page="3.09"] .pattern-media { grid-template-columns: minmax(0, 629fr) minmax(0, 451fr); }
+    #example[data-page="3.09"] .pattern-media:has(> wje-img:first-child) { grid-template-columns: minmax(0, 451fr) minmax(0, 629fr); }
+}
 @media (max-width: 1000px) {
     #portal-services.compact > a:nth-child(n + 5) { display: none; }
 }
@@ -99,13 +214,16 @@
     #example .visit-secondary, #example .visit-actions, #example .result-actions { flex-direction: column; align-items: stretch; width: 100%; }
     #example .visit-actions { gap: 40px; }
     #example .pattern-navigation.visit-actions { flex-direction: column-reverse; gap: 15px; }
-    #example #portal-services + div [aria-pressed] { display: inline-flex; }
+    #example[data-page="3.09"] :is(.pattern-section > a, .demo-row > a) { font-size: 1.1875rem; line-height: 1.75rem; }
+    #example[data-page="3.09"] :is(.featured-news, .portal-shortcuts, #portal-services) { gap: 15px; }
+    #example .portal-shortcuts p, #example #portal-news > a, #portal-news.simple-cards wje-img { display: none; }
+    #example #portal-news > .demo-grid { grid-template-columns: minmax(0, 1fr); gap: 15px; }
+    #example #portal-news + div [data-simple] { display: inline-flex; }
+    #portal-services + div wje-button, #portal-news + div wje-button { --wje-font-size: 1.1875rem; --wje-button-line-height: 1.75rem; }
     #example #portal-services { grid-template-columns: minmax(0, 1fr); }
     #example #portal-services wje-icon:first-child { display: none; }
     #example #portal-services wje-card-content > div { float: right; }
     #example #portal-services h3 { margin: 0 0 10px; }
-    #example .simple-cards #portal-services p { display: none; }
-    #example .simple-cards #portal-services h3 { margin: 0; }
     #example .result-icon { width: 64px; height: 64px; --wje-icon-size: 48px; }
     #example .visit-contact { flex-direction: column; align-items: start; }
     #example .visit-contact wje-img { align-self: center; }

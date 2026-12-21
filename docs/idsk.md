@@ -25,8 +25,14 @@ Uvedené úpravy sú návrhy pre ďalšiu verziu. Predvolené hodnoty WJ by mali
 - V hlavnej navigácii má sivý obrys pri ukázaní myšou 5 px a farbu `#757575`. Oranžový fokus má 3 px, farbu `#d96e00` a posun 2 px. Pri súčasnom stave ostáva viditeľná sivá aj oranžová. Otvorená položka má modrú spodnú čiaru. V podmenu má položka modrý vnútorný obrys a podčiarknutie. Chybné pole si ponechá červený okraj `#c3112b` aj pri fokuse.
 - `idsk-error-summary` prijíma zoznam dvojíc poľa a správy. Zameria súhrn a každý odkaz presunie fokus na neplatný prvok. Používa ho podnet aj rezervácia.
 - `idsk-title-fields` spája `wje-select` a `wje-button`. Atribút `position` vyberie tituly pred menom alebo za ním. Obe vlastné značky sú v `examples/idsk-elements.js`.
-- Krokovník skladá ukazovateľ priebehu, akordeón a odkazy. Hlásenia používajú karty, ikony a tlačidlá. Tabuľka používa sémantické HTML a ovládanie WJ. Rozloženie sekcií zabezpečuje CSS.
-- Ilustrácie, znak a texty sú mestské. Identita, e-mail, podnety, súhlasy, rezervácia aj zmena zastupovania sú simulované. Fotografie zostanú v prehliadači.
+- Krokovník skladá ukazovateľ priebehu, akordeón a odkazy. Informačné lišty skladajú trvalo otvorený `wje-toast` s ikonou, nadpisom a obsahom. Oznamovacia lišta používa kartu. Tabuľka používa sémantické HTML a ovládanie WJ. Rozloženie sekcií zabezpečuje CSS.
+- Ilustrácie a texty sú mestské. Štátny znak aj logo MIRRI SR pochádzajú z predlohy IDSK. Ide o neoficiálnu ukážku. Identita, e-mail, podnety, súhlasy, rezervácia aj zmena zastupovania sú simulované. Fotografie zostanú v prehliadači.
+
+## Spoločná hlavička a päta
+
+Hlavička `idsk-header-bar` uvádza, že ide o ukážku. Z ponuky možno zmeniť jazyk jej informačného textu. Téma IDSK je zapnutá stále. Na konci stránky je jedna akcia **Späť hore** s ikonou, lišta `idsk-feedback-bar` a päta. Horný okraj lišty aj horný okraj päty tvoria samostatné čiary s hrúbkou 1 px a farbou `#bdbdbd`. Pri šírke 1 420 px má tlačidlo rozmer 127 × 45 px, lišta výšku 88 px a päta bez navigačných skupín 224 px. Pri 320 px má lišta výšku 207 px a päta 616 px.
+
+Technický blok s názvom, zoznamom prvkov a odkazmi je na samostatnom riadku pod obsahom. Ak v súbore [index.html](../index.html) vynecháte riadok s `<aside id="example-notes" …></aside>`, zmizne aj jeho okraj a odsadenie. [Ukážka 404](404.png) a [rovnaká stránka po vynechaní bloku](404-clean.png).
 
 ## Ako čítať kontrolu
 
@@ -34,7 +40,7 @@ V exporte 58 stránok z Figmy bolo samostatne spracovaných 767 definícií vrá
 
 Pri 1.05, 1.06 a 1.07 sme v Chrome samostatne preverili 100 kombinácií textu, dostupnosti, zamerania, otvorenia ponuky, chyby a polohy kurzora. V ôsmich prípadoch sa po začatí písania stratila chyba prázdneho poľa. Predloha zobrazuje aj chybu pri rozpracovanom texte. V ukážke je po vložení textu pravidlo povinnosti splnené. Iný výsledok môže poskytnúť formulár s ďalším pravidlom validácie.
 
-Rozloženie každej stránky sme preverili v Chrome a WebKite pri šírkach 320, 390, 768, 1 024 a 1 420 px. Kontrola zahŕňala pretečenie stránky, načítanie značiek WJ, hlavný nadpis a ciele vnútorných odkazov. Pri 320 a 1 420 px sme skontrolovali aj režim s vypnutou témou v Chrome. Testy mobilného zobrazenia prebehli v prehliadači so zmenšenou šírkou. Pri každej položke uvádzame konkrétne interakcie. Kontrola nepokrýva všetky kombinácie udalostí, fyzických zariadení ani opakovaných ukážok v návode. Doklad o zhode s IDSK alebo WCAG by vyžadoval samostatný audit.
+Rozloženie každej stránky sme preverili v Chrome a WebKite pri šírkach 320, 390, 768, 1 024 a 1 420 px. Kontrola zahŕňala pretečenie stránky, načítanie značiek WJ, hlavný nadpis a ciele vnútorných odkazov. Testy mobilného zobrazenia prebehli v prehliadači so zmenšenou šírkou. Pri každej položke uvádzame konkrétne interakcie. Kontrola nepokrýva všetky kombinácie udalostí, fyzických zariadení ani opakovaných ukážok v návode. Doklad o zhode s IDSK alebo WCAG by vyžadoval samostatný audit.
 
 ## 1. Komponenty
 
@@ -43,9 +49,9 @@ Rozloženie každej stránky sme preverili v Chrome a WebKite pri šírkach 320,
 Počet podkladov z Figmy – 67
 
 - **Pred úpravou** — Ukážka len odkazovala na spoločnú hlavičku mesta. Chýbal variant elektronickej služby.
-- **Po úprave** — Hlavička služby má hornú lištu s informáciou a jazykom SK/EN, vyhľadávanie, správy, zvonček, profil s vysúvacím panelom aj menu WJ s podmenu. V tmavom menu má položka pri hover a focus oba obrysy súčasne.
+- **Po úprave** — Hlavička služby má hornú lištu s informáciou a jazykom SK/EN/DE, vyhľadávanie, správy, zvonček, profil s vysúvacím panelom aj menu WJ s podmenu. V tmavom menu má položka pri hover a focus oba obrysy súčasne.
 - **Kontrola** — Chrome a WebKit, 320 – 1 440 px. Horná lišta má 121 alebo 49 px. Overené rozbalenie, výber jazyka klávesnicou aj kliknutím, Escape, správy, profil a podmenu. Súčasne nameraný sivý vonkajší tieň 5 px a oranžový obrys 3 px s odstupom 2 px.
-- **Odlišnosť** — Jazyk sa mení len na hornej lište. Ukážkový profil používa iniciály, bez fotografie a skutočného prihlásenia. Hlavička nepoužíva štátne logotypy.
+- **Odlišnosť** — Jazyk sa mení len na hornej lište. Ukážkový profil používa iniciály, bez fotografie a skutočného prihlásenia.
 
 ### [1.02 Päta](https://lencys.github.io/wj-elements-idsk/#idsk-1-02)
 
@@ -53,8 +59,8 @@ Počet podkladov z Figmy – 8
 
 - **Pred úpravou** — Bol k dispozícii iba presun na spoločnú pätu. Chýbali stĺpcové varianty navigácie.
 - **Po úprave** — Pribudla zjednodušená päta aj navigácia v dvoch, troch a štyroch stĺpcoch s odkazmi a identitou mesta. Na mobile je predvolene zjednodušená.
-- **Kontrola** — V oboch prehliadačoch sa pri každej zo štyroch volieb zobrazil správny počet skupín. Presun na pätu nastavil fokus na jej prvý odkaz.
-- **Odlišnosť** — Znak a identita patria fiktívnemu mestu, bez štátnych logotypov.
+- **Kontrola** — V oboch prehliadačoch sa pri každej z piatich volieb zobrazil správny počet skupín. Presun na pätu nastavil fokus na jej prvý odkaz.
+- **Odlišnosť** — Päta používa logo MIRRI SR z predlohy, názvy prevádzkovateľa a správcu sú ukážkové.
 
 ### [1.03 Tlačidlo](https://lencys.github.io/wj-elements-idsk/#idsk-1-03)
 
@@ -162,14 +168,14 @@ Počet podkladov z Figmy – 8
 - **Pred úpravou** — Lišty mali iný pomer hrúbok okrajov a ikona zostávala naľavo aj na úzkej obrazovke.
 - **Po úprave** — Doplnená paleta štyroch stavov, rámy so silnejšou ľavou hranou, rozostupy, šírka do 740 px a presun ikony nad nadpis na mobile.
 - **Kontrola** — V oboch prehliadačoch som vizuálne porovnal štyri stavy a overil odkaz z informácie o zbere na #odpad.
-- **Odlišnosť** — Ikony sú obrysové zo sady WJ, niektoré predlohy používajú plnú výplň.
+- **Odlišnosť** — Plné ikony zo sady WJ majú mierne odlišné tvary ako v predlohe.
 
 ### [1.15 Lišta spätnej väzby](https://lencys.github.io/wj-elements-idsk/#idsk-1-15)
 
 Počet podkladov z Figmy – 4
 
 - **Pred úpravou** — Voľba Nie otvárala formulár. Chýbalo samostatné hlásenie chyby a odoslaný stav s ikonou.
-- **Po úprave** — Obe voľby vedú na poďakovanie so zelenou ikonou. Akcia Oznámte chybu otvára nezávislý formulár. Lišta sa používa aj v šablónach.
+- **Po úprave** — Obe voľby vedú na poďakovanie so zelenou ikonou. Akcia Oznámte chybu otvára nezávislý formulár. Spoločná lišta patrí všetkým stránkam. Pri otvorení inej stránky sa jej stav resetuje.
 - **Kontrola** — V oboch prehliadačoch som vyskúšal Nie, návrat k výberu, Áno, formulár a potvrdenie hlásenia. Stav po hodnotení som overil aj v 3.06.
 - **Odlišnosť** — Spätná väzba a oznámenie zostávajú v prehliadači bez prenosu na server.
 
@@ -499,9 +505,9 @@ Počet podkladov z Figmy – 2
 Počet podkladov z Figmy – 4
 
 - **Pred úpravou** — Portál a služba mali veľmi podobný obsah aj akcie.
-- **Po úprave** — Portál ponúka návrat, domov a hľadanie. Služba ponúka návrat ku kroku a nový začiatok. Pribudli odporúčané akcie a responzívna ikona.
-- **Kontrola** — Prepnutie oboch variantov tam aj späť, návrat do katalógu a neznáma adresa.
-- **Odlišnosť** — Ukážka sa otvorí pri neznámej adrese za mriežkou. HTTP kód určuje hosting.
+- **Po úprave** — [Portál](https://lencys.github.io/wj-elements-idsk/#idsk-3-04) má päť odporúčaní a tri akcie. [Služba](https://lencys.github.io/wj-elements-idsk/#idsk-3-04-sluzba) používa na veľkej obrazovke hlavičku s profilom a tie isté tri akcie. Na mobile obsahuje tri odporúčania, návrat ku kroku a nový začiatok. Mobilná akcia Nahlásiť problém otvorí formulár spätnej väzby.
+- **Kontrola** — Na šírke 1 420 px má lišta Odporúčané akcie 1 120 × 225 px. Na 320 px má [portál](404-mobile.png) 290 × 351 px a služba 290 × 255 px. Overené s technickým blokom aj po odstránení jeho riadka z HTML.
+- **Odlišnosť** — Oproti rámom 3.04 je tu navyše pás s tlačidlom Späť hore podľa 1.30, vysoký 50 px. Obe odpovede v lište sú aktívne. Texty sú určené pre fiktívne mesto a WJ používa ikony Tabler. Pri neznámom fragmente URL sa zobrazí portálová ukážka. HTTP stav určuje hosting.
 
 ### [3.05 Úspešné odoslanie](https://lencys.github.io/wj-elements-idsk/#idsk-3-05)
 
@@ -543,7 +549,7 @@ Počet podkladov z Figmy – 2
 Počet podkladov z Figmy – 3
 
 - **Pred úpravou** — Úvod mal menej sekcií, krátky zoznam aktualít a jeden typ mobilných kariet.
-- **Po úprave** — Sedem častí zahŕňa úvod, rozšíriteľný rázcestník, dve opačne orientované obsahové sekcie, akordeón, aktuality a súvisiace odkazy. Mobil má prepínač zjednodušených kariet.
+- **Po úprave** — Sedem častí zahŕňa úvod, rozšíriteľný rázcestník, dve opačne orientované obsahové sekcie, akordeón, aktuality a súvisiace odkazy. Mobil umožňuje zobraziť aktuality bez obrázkov. Popisy služieb ostávajú zobrazené.
 - **Kontrola** — Úvodných 8 alebo 4 položky podľa šírky, rozšírenie na 12, zjednodušenie kariet na mobile a otvorenie Matriky.
 - **Odlišnosť** — Ilustrácie, ikony a poradie služieb sú prispôsobené Lipovému Brodu.
 
@@ -552,6 +558,6 @@ Počet podkladov z Figmy – 3
 Počet podkladov z Figmy – 2
 
 - **Pred úpravou** — Časti vzoru vyhlásenia mali všeobecné rozloženie katalógu a stručný záver.
-- **Po úprave** — Čitateľný stĺpec s nadpismi pre stav súladu, neprístupný obsah, vypracovanie vyhlásenia, spätnú väzbu a vynucovacie konanie.
-- **Kontrola** — Prechod z vyhlásenia na podnet pre mesto a zo súhrnu chýb na jeho prvé povinné pole.
+- **Po úprave** — Čitateľný stĺpec s nadpismi pre stav súladu, vypracovanie vyhlásenia, spätnú väzbu a vynucovacie konanie.
+- **Kontrola** — Zobrazenie úvodného textu, častí vyhlásenia, odkazu na kontakt a spoločnej spätnej väzby.
 - **Odlišnosť** — Vzor fiktívneho mesta bez právneho hodnotenia alebo certifikácie prístupnosti.

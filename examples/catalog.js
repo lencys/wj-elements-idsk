@@ -68,17 +68,37 @@ const exampleGroups = {
     vzory: { prefix: '2', name: 'Vzory', icon: 'layout-grid', description: 'Sekcie stránky, skupiny polí, navigácia medzi krokmi a zhrnutie.' },
     komponenty: { prefix: '1', name: 'Komponenty', icon: 'components', description: 'Ovládacie prvky, navigácia, hlásenia a zobrazenie údajov.' }
 };
+const footerPages = {
+    mapa: ['Mapa sídla', `<h2>Služby mesta</h2>
+        <ul><li><a href="#sluzby">Služby pre občanov</a></li><li><a href="#idsk-3-06">Rezervácia návštevy</a></li>
+        <li><a href="#podnet">Pridať podnet</a></li><li><a href="#podnety">Zoznam podnetov</a></li></ul>
+        <h2>Mestský úrad</h2><ul><li><a href="#idsk-3-09">Mestský portál</a></li><li><a href="#oznamy">Oznamy</a></li>
+        <li><a href="#hodiny">Úradné hodiny</a></li><li><a href="#kontakt">Kontakt</a></li></ul>
+        <a href="#katalog">Katalóg ukážok IDSK</a>`],
+    metodika: ['Metodické usmernenia', `<p>Portál Lipový Brod slúži na skúšanie komponentov IDSK 3.2.0 v bežnom HTML.</p>
+        <a href="#katalog">Prejsť príklady</a><a href="#rozdiely">Rozdiely oproti návrhu</a>
+        <a href="https://idsk.gov.sk/">Usmernenia dizajnového systému IDSK</a>`],
+    oznamy: ['Oznamy', `<h2>Opravy v uliciach</h2><p>V <a href="#podnety">zozname podnetov</a> si môžete pozrieť stav nahlásených porúch.</p>
+        <h2>Výmena nádoby na odpad</h2><p>Pred podaním žiadosti si pripravte číslo domu a fotografiu poškodenej nádoby. <a href="#odpad">Ako požiadať o výmenu</a></p>`],
+    bezpecnost: ['Základné zásady bezpečnosti', `<p>V tejto ukážke používajte vymyslené mená a skúšobné súbory bez osobných údajov.</p>
+        <p>Prihlásenie iba zobrazí vzorový profil. Ukážka od vás nepýta heslo ani údaje z dokladov.</p>`],
+    sukromie: ['Ochrana osobných údajov', `<p>Podnety, skúšobné rezervácie a prílohy zostávajú v pamäti otvorenej stránky. Obnovením stránky ich vymažete.</p>
+        <p>Spätná väzba sa nikam neodosiela. Knižnica WJ Elements sa načítava zo siete jsDelivr.</p>
+        <a href="#idsk-3-03">Nastavenia cookies</a>`]
+};
 const indexNames = { katalog: 'Ukážky IDSK', styly: 'Štýly a ikony', rozdiely: 'Rozdiely oproti IDSK' };
+for (const [key, [title]] of Object.entries(footerPages)) indexNames[key] = title;
 const exampleLink = code => '#idsk-' + code.replace('.', '-');
 const exampleCodes = Object.keys(exampleNames);
 const groupFor = code => Object.keys(exampleGroups).find(key => exampleGroups[key].prefix === code[0]);
 const exampleView = document.querySelector('#example');
 
 function catalogPage(key) {
+    if (Object.hasOwn(footerPages, key)) return { html: `<div class="demo-stack statement">${footerPages[key][1]}</div>` };
     if (key === 'styly') return {
         html: `<div class="demo-stack">
             <h2>Typografia</h2>
-            <p class="lead">Source Sans 3. Prepínač v hlavičke mení tému aj v tejto ukážke.</p>
+            <p class="lead">Source Sans 3. Písmo je uložené priamo v šablóne.</p>
             <h3>Úradné hodiny mestského úradu</h3>
             <p>V stredu vybavíte žiadosť do 17.00. <a href="#hodiny">Pozrieť všetky dni</a></p>
             <h2>Farby a interakcie</h2>
@@ -108,6 +128,7 @@ function catalogPage(key) {
             <ul>${codes.map(code => {
                 const page = idskPages[code];
                 return `<li><a href="${exampleLink(code)}"><span>${code}</span>${exampleNames[code]}</a>
+                    ${code === '3.04' ? '<a href="#idsk-3-04-sluzba">Chyba 404 v službe</a>' : ''}
                     ${differences ? `<p>${page.gap}</p>` : ''}
                 </li>`;
             }).join('')}</ul></section>`;
@@ -129,13 +150,14 @@ function catalogPage(key) {
                 <a href="#styly">Štýly a ikony</a><a href="#rozdiely">Rozdiely oproti IDSK</a></div>
                 <p role="status" hidden></p>`}
             ${list}
+            ${overview ? '<div class="demo-row"><a href="https://github.com/lencys/wj-elements-idsk">Zdrojový kód ukážky</a><a href="https://github.com/lencys/wj-elements-idsk/archive/refs/heads/main.zip">Stiahnuť ZIP</a><a href="https://elements.webjet.sk/">WJ Elements</a></div>' : ''}
             ${differences ? `<section class="demo-stack statement">
                 <h2>Čo sa podarilo vyskladať</h2>
-                <p>Dva prvky vznikli priamo pre túto tému. <a href="#idsk-1-10"><code>idsk-error-summary</code></a> prepojí chyby s poľami. <a href="#idsk-3-02"><code>idsk-title-fields</code></a> pridáva a odoberá riadky s titulmi pred menom a za ním. Obe ukážky používajú pôvodné prvky WJ.</p>
-                <p><a href="#idsk-1-13">Omrvinková navigácia</a> v téme IDSK zalamuje dlhé názvy aj na mobile. Po vypnutí témy na malej obrazovke zostáva odkaz na nadradenú stránku.</p>
-                <p><a href="#idsk-1-14">Informačné lišty</a> a <a href="#idsk-1-19">dátový panel</a> sú karty s obsahom, ikonami a akciami. <a href="#idsk-1-26">Krokovník</a> spája ukazovateľ priebehu s akordeónom.</p>
+                <p><a href="#idsk-1-10"><code>idsk-error-summary</code></a> prepojí chyby s poľami. <a href="#idsk-3-02"><code>idsk-title-fields</code></a> pridáva a odoberá riadky s titulmi pred menom a za ním.</p>
+                <p><a href="#idsk-1-13">Omrvinková navigácia</a> v téme IDSK zalamuje dlhé názvy aj na mobile.</p>
+                <p><a href="#idsk-1-14">Informačná lišta</a> používa trvalo otvorený <code>wje-toast</code>. <a href="#idsk-1-15">Spätná väzba</a> spája tlačidlá a textové pole v prvku <code>idsk-feedback-bar</code>. <a href="#idsk-1-26">Krokovník</a> spája ukazovateľ priebehu s akordeónom.</p>
                 <p><a href="#idsk-1-24">Dialóg</a> používa slovenské tlačidlo v slote hlavičky. <a href="#idsk-1-20">Vysvetlivka</a> a <a href="#idsk-1-23">záložky</a> dopĺňajú obsluhu klávesnice cez udalosti.</p>
-                <p><a href="#idsk-1-28">Tabuľka</a> používa sémantické HTML s hlavičkami stĺpcov a riadkov. Rozloženie zabezpečuje CSS. Ikony a identita patria fiktívnemu mestu.</p>
+                <p><a href="#idsk-1-28">Tabuľka</a> používa sémantické HTML s hlavičkami stĺpcov a riadkov. Rozloženie zabezpečuje CSS. Štátny znak a logo v päte pochádzajú z predlohy IDSK. Ide o neoficiálnu ukážku.</p>
             </section>` : ''}
         </div>`,
         setup(root) {
@@ -165,36 +187,33 @@ function showExample(key) {
     const name = exampleNames[code] || indexNames[key] || exampleGroups[key].name;
     const page = code ? idskPages[code] : catalogPage(key);
     const title = page.title || name;
-    const next = exampleCodes[exampleCodes.indexOf(code) + 1];
+    const template = code && (group === 'sablony' || code === '2.01');
     const crumbs = [{ id: 'domov', label: 'Domov', href: '#domov' }];
-    if (key !== 'katalog') crumbs.push({ id: 'katalog', label: indexNames.katalog, href: '#katalog' });
+    if (!Object.hasOwn(footerPages, key) && key !== 'katalog') crumbs.push({ id: 'katalog', label: indexNames.katalog, href: '#katalog' });
     if (code) crumbs.push({ id: group, label: exampleGroups[group].name, href: '#' + group });
     crumbs.push({ id: key, label: name });
 
+    exampleView.classList.toggle('template', Boolean(template));
     exampleView.dataset.page = code || key;
     exampleView.innerHTML = `
         ${page.full ? '' : `<div class="wrap example-heading">
             <wje-breadcrumbs aria-label="Poloha na stránke"></wje-breadcrumbs>
             <h1 tabindex="-1">${title}</h1>
         </div>`}
-        <div id="example-body" class="${page.full ? '' : 'wrap'}">${typeof page.html === 'function' ? page.html() : page.html}</div>
-        ${code ? `<div class="wrap example-notes">
-            <p><strong>${code} · ${name}</strong>${page.uses ? '  — ' + page.uses : ''}</p>
-            ${page.gap ? `<p>${page.gap} <a href="#rozdiely">Všetky rozdiely</a></p>` : ''}
-            <div class="demo-row"><a href="#${group}">${exampleGroups[group].name}</a>
-            ${next && groupFor(next) === group ? `<a href="${exampleLink(next)}">Ďalej · ${exampleNames[next]}</a>` : '<a href="#katalog">Všetky ukážky</a>'}</div>
-        </div>` : ''}
-        ${(group === 'sablony' && code) || code === '2.01' ? `<div class="example-feedback">
-            <div class="wrap"><wje-button color="primary" data-top>Späť hore</wje-button></div>
-            <div class="feedback-strip"><div class="wrap">${idskPages['1.15'].html}</div></div>
-        </div>` : ''}`;
+        <div id="example-body" class="${page.full ? '' : 'wrap'}">${typeof page.html === 'function' ? page.html() : page.html}</div>`;
+    const notes = document.querySelector('#example-notes');
+    if (notes && code) {
+        const next = exampleCodes[exampleCodes.indexOf(code) + 1];
+        notes.innerHTML = `
+            <strong>${code} · ${name}</strong>
+            ${page.uses ? `<span>${page.uses}</span>` : ''}
+            ${page.gap ? `<span>${page.gap} <a href="#rozdiely">Všetky rozdiely</a></span>` : ''}
+            <a href="#${group}">${exampleGroups[group].name}</a>
+            ${next && groupFor(next) === group ? `<a href="${exampleLink(next)}">Ďalej · ${exampleNames[next]}</a>` : '<a href="#katalog">Všetky ukážky</a>'}`;
+        notes.hidden = false;
+    }
     const breadcrumb = exampleView.querySelector('.example-heading wje-breadcrumbs');
     if (breadcrumb) setTrail(breadcrumb, crumbs);
-    const feedback = exampleView.querySelector('.example-feedback');
-    if (feedback) {
-        idskPages['1.15'].setup(feedback);
-        feedback.querySelector('[data-top]').onclick = () => document.querySelector('#back-top').click();
-    }
     page.setup?.(exampleView.querySelector('#example-body'));
     document.title = title + ' | Lipový Brod | Ukážka WJ Elements';
     exampleView.querySelector('h1')?.focus({ preventScroll: true });

@@ -1,72 +1,10 @@
 /* Header, service navigation and footer */
-#example .service-bar { padding-inline: 15px; }
-#example .service-bar > div:first-child {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    min-height: 49px;
-}
-#example .service-bar [data-info] { max-width: 100%; }
-#example .service-bar [data-info]::part(native) { white-space: normal; }
-#example .service-bar wje-button wje-icon { margin-left: 10px; }
-#example .service-bar wje-button[aria-expanded="true"] wje-icon { transform: rotate(180deg); }
-#example #service-info {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px 20px;
-    padding-block: 10px 20px;
-}
-#example #service-info strong + p { margin-top: 10px; }
-#example #service-info a { grid-column: 1 / -1; width: fit-content; }
-[data-theme="idsk"] #example .service-bar {
-    background: var(--page-top);
-    color: white;
-    font: 1rem/1.5rem var(--wje-font-family);
-}
-[data-theme="idsk"] #example .service-bar wje-button {
-    --wje-color-primary-1: var(--page-top);
-    --wje-color-primary-9: white;
-    --wje-button-border-width: 0;
-    --wje-padding-start: 0;
-    --wje-padding-end: 0;
-    --wje-padding-top: 5px;
-    --wje-padding-bottom: 5px;
-    --wje-icon-size: 25px;
-}
-[data-theme="idsk"] #example .service-bar [slot="trigger"] { min-width: 117px; }
-[data-theme="idsk"] #example .service-bar wje-button[aria-expanded="true"]::part(native),
-[data-theme="idsk"] #example .service-bar wje-button::part(native):active {
-    background: var(--wje-color-primary-2);
-    color: var(--page-link);
-}
-[data-theme="idsk"] #example .service-bar wje-menu {
-    min-width: 117px;
-    --wje-menu-background: white;
-    --wje-menu-padding-top: 0;
-    --wje-menu-padding-bottom: 0;
-    --wje-menu-item-color: var(--page-link);
-    --wje-menu-item-color-focus: var(--page-link);
-    --wje-menu-item-color-hover: var(--page-link);
-    --wje-menu-item-font-size: 1rem;
-    --wje-menu-item-padding-top: 13px;
-    --wje-menu-item-padding-bottom: 13px;
-    --wje-menu-item-check-icon-width: 10px;
-    --wje-menu-item-submenu-icon-width: 10px;
-    --wje-menu-item-background-hover: var(--page-subtle);
-    --wje-menu-item-background-focus: var(--page-subtle);
-}
-[data-theme="idsk"] #example .service-bar wje-menu-item:is(:hover, :focus-visible) { text-decoration: underline 2px; }
-[data-theme="idsk"] #example .service-bar wje-menu-item:focus-visible::part(native) { outline: 3px solid var(--page-link); outline-offset: -3px; }
-[data-theme="idsk"] #example #service-info a { color: white; }
-#example .service-tools, #example .service-tools > a, #example .footer-preview strong {
+#example .service-tools {
     display: flex;
     align-items: center;
     gap: 10px;
 }
 #example .service-tools { padding-block: 15px; }
-#example .service-tools > a { margin-right: auto; font-size: var(--page-heading-size); font-weight: 700; text-decoration: none; }
-#example .service-tools small { display: block; font-size: 1rem; font-weight: 400; color: var(--page-text); }
-#example .service-tools > a wje-icon, #example .footer-preview strong wje-icon { --wje-icon-size: 40px; }
 #example .service-tools wje-button { position: relative; }
 #example .service-tools wje-badge { position: absolute; top: -3px; right: 0; }
 #example :is(#service-inbox, #service-news) { padding-block: 15px; }
@@ -129,14 +67,6 @@
 [data-theme="idsk"] #example #service-links wje-menu[slot] wje-menu-item::part(native):is(:hover, :focus-visible) { text-decoration: underline 2px; }
 [data-theme="idsk"] #example #service-links wje-menu[slot] wje-menu-item::part(native):focus-visible { outline: 3px solid var(--page-link); outline-offset: -3px; }
 #example:is([data-page="1.02"], [data-page="1.03"]) .demo-row wje-select { max-width: min(100%, 400px); }
-#example .footer-preview { display: grid; gap: 20px; padding: 30px 15px; }
-#example .footer-preview nav { display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; gap: 30px; padding-bottom: 20px; }
-#example .footer-preview nav > div { display: grid; align-content: start; gap: 20px; }
-#example .footer-preview .demo-row:last-child { justify-content: space-between; }
-[data-theme="idsk"] #example .footer-preview { background: var(--page-subtle); border-top: 1px solid var(--page-border); }
-[data-theme="idsk"] #example .footer-preview nav { border-bottom: 1px solid var(--page-secondary); }
-[data-theme="idsk"] #example .footer-preview h2 { font: 700 1.25rem/1.625rem var(--wje-font-family); border-bottom: 1px solid var(--page-border); padding-bottom: 10px; }
-[data-theme="idsk"] #example .footer-preview a { color: inherit; width: fit-content; }
 
 /* Button sizes, variations and states */
 #example .button-samples section { display: grid; gap: 15px; }
@@ -285,40 +215,16 @@
     font-size: var(--wje-font-size);
     line-height: var(--wje-line-height-normal);
 }
-/* Notifications, feedback and announcements */
+/* Notifications and announcements */
 #example .city-notices { max-width: 740px; }
 #example .city-message { display: grid; align-items: center; grid-template-columns: auto minmax(0, 1fr); gap: 20px; }
 #example .city-announcement .city-message { grid-template-columns: auto minmax(0, 1fr) auto; }
-#example .city-notices h2 { margin-bottom: 10px; }
 #example .city-message a { display: inline-block; margin-top: 10px; }
-#example .feedback-row, #example .feedback-row > div { display: flex; flex-wrap: wrap; align-items: center; gap: 30px; }
-#example .feedback-row > [data-thanks] { gap: 10px; }
-#example .feedback-row > [data-report] { margin-left: auto; }
-#example .feedback-actions { display: flex; gap: 24px; width: min(100%, 480px); }
-#example .feedback-actions wje-button { flex: 1; min-width: 0; }
-#example .feedback-row [data-question] { flex: 1 1 780px; }
-#example .city-feedback form, #example .city-feedback [data-saved] { margin-top: 20px; }
-#example .city-feedback + [data-edit] { margin-top: 15px; }
 [data-theme="idsk"] #example [data-kind="info"] { --notice-color: var(--page-primary); --notice-bg: #eff5fe; }
 [data-theme="idsk"] #example [data-kind="success"] { --notice-color: #078814; --notice-bg: #ebf5ec; }
 [data-theme="idsk"] #example [data-kind="warning"] { --notice-color: #bd730c; --notice-bg: #faf4ec; }
 [data-theme="idsk"] #example [data-kind="error"] { --notice-color: #c3112b; --notice-bg: #fbeef0; }
-[data-theme="idsk"] #example .city-notice {
-    --wje-card-border-width: 2px 2px 2px 5px;
-    --wje-card-border-radius: 5px;
-    --wje-card-border-color: var(--notice-color);
-    --wje-card-content-padding: 18px 28px 18px 25px;
-}
 [data-theme="idsk"] #example .city-message > wje-icon { --wje-icon-size: 25px; --wje-icon-color: var(--notice-color); }
-[data-theme="idsk"] #example .city-feedback {
-    --wje-card-background: var(--page-subtle);
-    --wje-card-border-width: 1px 0 0;
-    --wje-card-border-radius: 0;
-    --wje-card-content-padding: 19px 15px 20px;
-}
-[data-theme="idsk"] #example .feedback-row [data-thanks] wje-icon { --wje-icon-color: #078814; --wje-icon-size: 24px; }
-[data-theme="idsk"] #example .feedback-actions wje-button { --wje-padding-top: 6px; --wje-padding-bottom: 6px; }
-[data-theme="idsk"] #example .feedback-row [data-report] { min-height: 48px; }
 [data-theme="idsk"] #example .city-announcement {
     --wje-card-background: var(--notice-bg);
     --wje-card-content-padding: 20px 15px;
@@ -330,21 +236,10 @@
     width: 49px;
     height: 49px;
 }
-@media (max-width: 1000px) {
-    #example .feedback-row { justify-content: center; gap: 25px; }
-    #example .feedback-row [data-question] { justify-content: center; text-align: center; flex-basis: 100%; }
-    #example .feedback-row > [data-report] { margin-inline: auto; }
-}
 @media (max-width: 729px) {
-    #example .service-bar > div:first-child { flex-direction: column-reverse; align-items: flex-start; padding-block: 7px; }
-    [data-theme="idsk"] #example .service-bar [data-info]::part(native) { min-height: 72px; text-align: left; }
-    #example #service-info { row-gap: 20px; }
-    [data-theme="idsk"] #example #service-info { font-size: .875rem; line-height: 1.25rem; }
     #example .service-tools { flex-wrap: wrap; }
     #example .service-tools > a { flex-basis: 100%; }
     #example #service-links > wje-menu::part(native) { gap: 5px; }
-    #example .footer-preview nav { grid-auto-flow: row; }
-    #example .footer-preview nav:not([data-columns]) > div:not(:first-child) { display: none; }
     #example .cookie-notice { padding: 54px 15px 30px; }
     #example .cookie-notice h2 { margin: 0 0 15px; }
     #example .cookie-actions, #example .button-samples .demo-row:not(.button-icons) { flex-direction: column; align-items: stretch; }
@@ -352,11 +247,6 @@
     #example .city-message, #example .city-announcement .city-message { grid-template-columns: minmax(0, 1fr); gap: 10px; }
     #example .city-announcement .city-message { grid-template-columns: 1fr auto; row-gap: 0; }
     #example .city-announcement .city-message > div { grid-column: 1 / -1; grid-row: 2; }
-    #example .feedback-row > [data-thanks] { flex-direction: column; gap: 5px; text-align: center; }
-    [data-theme="idsk"] #example .city-feedback { --wje-card-content-padding: 29px 15px 30px; }
-    [data-theme="idsk"] #example .feedback-row [data-thanks] wje-icon { --wje-icon-size: 32px; }
-    [data-theme="idsk"] #example .feedback-row wje-button { --wje-padding-top: 3px; --wje-padding-bottom: 3px; min-height: 34px; }
-    [data-theme="idsk"] #example .feedback-row [data-report] { min-height: 34px; }
     [data-theme="idsk"] #example .city-announcement { --wje-card-content-padding: 10px 15px 20px; }
     [data-theme="idsk"] #example[data-page="1.06"] wje-textarea::part(input) { min-height: 106px; }
 }

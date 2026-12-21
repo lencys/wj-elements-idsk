@@ -350,16 +350,6 @@
 }
 
 /* Return to the top and skip navigation */
-#example .top-action { justify-self: end; }
-[data-theme="idsk"] #example .top-action {
-    --wje-color-primary-9: var(--page-link);
-    --wje-icon-size: 25px;
-    --wje-button-border-radius: 10px 10px 0 0;
-    --wje-padding-start: 10px;
-    --wje-padding-end: 10px;
-}
-[data-theme="idsk"] #example .top-action::part(native) { height: 45px; }
-[data-theme="idsk"] #example .top-action::part(native):hover { box-shadow: 0 0 0 3px var(--page-hover); }
 [data-theme="idsk"] body > .skip:focus {
     position: absolute;
     top: 0;
