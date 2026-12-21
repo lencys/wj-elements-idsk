@@ -13,7 +13,6 @@ Uvedené úpravy sú návrhy pre ďalšiu verziu. Predvolené hodnoty WJ by mali
 | [1.07 Výber](https://lencys.github.io/wj-elements-idsk/#idsk-1-07), 2.06, 2.07, 3.02, 3.06 | Hodnota a zástupný text majú 14 px s `!important`. IDSK má 19 px na počítači a 16 px na mobile. | Sprístupniť spoločný token veľkosti písma hodnoty a zástupného textu. Zachovať miesto pre stavovú ikonu pri šípke. |
 | [1.08 Zaškrtávanie](https://lencys.github.io/wj-elements-idsk/#idsk-1-08), 2.05, 2.16 | Políčko má okraj 1 px, vzor 2 px. Dlhý popis ho centruje. IDSK ho zarovnáva k prvému riadku. | Pridať hrúbku okraja a zarovnanie ovládača. Sprístupniť samostatnú časť políčka pre obrys fokusu. |
 | [1.09 Rádio](https://lencys.github.io/wj-elements-idsk/#idsk-1-09), 2.04 | Rozmery aj typografiu možno zmeniť. Pri výbere má WJ hrubý prstenec, IDSK má stredovú bodku. | Voliteľný indikátor s vlastným rozmerom a farbou. Na obrys sprístupniť samostatný kruh. |
-| [1.06 Viacriadkové pole](https://lencys.github.io/wj-elements-idsk/#idsk-1-06), 2.06 | Počítadlo je pod poľom. V predlohe je vpravo dole vnútri. Pri chybe chýba miesto pre ikonu. | Voliteľná poloha počítadla s rezervou pre text a slot pre stavovú ikonu. Limit funguje cez vlastnosť `maxLength` pred prvým vykreslením. |
 | [1.11 Súbory](https://lencys.github.io/wj-elements-idsk/#idsk-1-11) | Vnorené tlačidlo si pri zameraní ponecháva natívny obrys. Chýba jednotný stav `disabled`. | Preniesť zakázanie na výber, pretiahnutie aj klávesnicu. Sprístupniť ovládanie fokusu tlačidla. Pridávanie a odoberanie už funguje. |
 | [1.23 Záložky](https://lencys.github.io/wj-elements-idsk/#idsk-1-23) | Pri nedostatku miesta sa zobrazí ponuka s tromi bodkami. IDSK má názov a šípku. | Voliteľný slot alebo atribút pre názov a ikonu ponuky. |
 | [1.29 Stránkovanie](https://lencys.github.io/wj-elements-idsk/#idsk-1-29) | Odlišné symboly a skracovanie dlhých radov strán. | Sloty pre predchádzajúcu a ďalšiu stranu, prípadne počet susedných strán. |
@@ -95,9 +94,9 @@ Počet podkladov z Figmy – 38
 Počet podkladov z Figmy – 38
 
 - **Pred úpravou** — Chýbal celý príklad s vysvetlivkou, chybou a neprístupnou poznámkou.
-- **Po úprave** — Povinný opis poruchy, popis, nápoveda, texty k poľu, počítadlo, limit 100 znakov cez vlastnosť maxLength, validácia, náhľad a zakázaný variant.
+- **Po úprave** — Pole má výšku 100 px na počítači a 110 px na mobile. Počítadlo WJ zostáva vpravo dole v rámčeku aj pri posúvaní textu a zmene výšky. Obe polia majú limit 100 znakov. Pri chybe sa zobrazí červený pás, ikona v poli a hlásenie pod doplnkovým textom.
 - **Kontrola** — Chrome aj WebKit zobrazili chybu, náhľad a vymazanie. Pri vložení 101 znakov sa vložilo 100 a reset vrátil počítadlo na 0/100. Ďalšia kontrola v Chrome zahŕňala 38 stavov poľa podľa predlohy na šírkach 320 a 1 420 px.
-- **Odlišnosť** — WJ zobrazuje počítadlo pod poľom a nemá slot na chybovú ikonu vnútri poľa. Pri vypĺňaní povinného poľa zanikne chyba hneď po vložení platného textu. Vo Figme sú aj varianty s chybou počas písania.
+- **Odlišnosť** — Po zadaní platného opisu chyba povinného poľa zmizne. Figma obsahuje aj varianty s chybou počas písania. Ikony pochádzajú zo sady WJ.
 
 ### [1.07 Rozbaľovací zoznam](https://lencys.github.io/wj-elements-idsk/#idsk-1-07)
 
@@ -380,7 +379,7 @@ Počet podkladov z Figmy – 2
 - **Pred úpravou** — Príklad obsahoval iba tri krátke polia na meno a titul.
 - **Po úprave** — Skupina obsahuje miesto, viacriadkový opis a výber oblasti. Popisy, pomôcky, doplnkové texty a limit 100 znakov zodpovedajú skladbe predlohy.
 - **Kontrola** — Polia široké 400, 640 a 400 px, na mobile 290 px. V Chrome aj WebKite zadaných 115 znakov, prijatých 100, po resete 0/100. Overená kontrola a výsledok.
-- **Odlišnosť** — Počítadlo WJ je pod poľom namiesto pravého dolného rohu v poli. Výber používa pevnú veľkosť textu 14 px.
+- **Odlišnosť** — Výber používa pevnú veľkosť textu 14 px.
 
 ### [2.07 Adresa](https://lencys.github.io/wj-elements-idsk/#idsk-2-07)
 
@@ -526,7 +525,7 @@ Počet podkladov z Figmy – 2
 - **Pred úpravou** — Skupinám chýbalo členenie podľa formulárovej stránky. Vyhlásenie bolo až v súhrne.
 - **Po úprave** — Formulár zdieľa krokovník, označovanie povinných polí, nápovedu, výber termínu, prílohu a vyhlásenie. idsk-error-summary vracia používateľa na chybné pole.
 - **Kontrola** — Štyri povinné údaje, odkaz na chybné meno, výber termínu, zmena prílohy a návrat zo súhrnu.
-- **Odlišnosť** — Preberá rozdiely WJ pri výbere, rádiu, zaškrtávaní, počítadle a nahrávaní. Príloha je jedna fotografia.
+- **Odlišnosť** — Preberá rozdiely WJ pri výbere, rádiu, zaškrtávaní a nahrávaní. Príloha je jedna fotografia.
 
 ### [3.07 Dynamický krok bez obsahu](https://lencys.github.io/wj-elements-idsk/#idsk-3-07)
 

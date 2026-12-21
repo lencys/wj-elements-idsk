@@ -120,7 +120,32 @@
 [data-theme="idsk"] #example .pattern-links > div > a,
 [data-theme="idsk"] #example .pattern-section .lead { font-size: 1.5rem; line-height: 2.25rem; }
 [data-theme="idsk"] #example .pattern-pair small { color: var(--wje-color-contrast-7); font-size: .875rem; letter-spacing: normal; }
-[data-theme="idsk"] #example .pattern-field wje-textarea::part(input) { box-sizing: border-box; height: 100px; }
+#example .pattern-field:has(> wje-textarea) > .pattern-caption {
+    margin-bottom: calc(-1 * var(--wje-spacing-2x-small));
+    min-height: 28px;
+}
+#example .pattern-field > wje-textarea { grid-area: 3 / 1; }
+#example .pattern-field > wje-icon[name="alert-triangle"] {
+    display: none;
+    grid-area: 3 / 1;
+    place-self: start end;
+    z-index: 1;
+    margin: 10px var(--wje-input-padding-inline) 0 0;
+    pointer-events: none;
+}
+[data-theme="idsk"] #example .pattern-field:has(> wje-textarea[invalid]) {
+    border-inline-start: var(--wje-spacing-2x-small) solid var(--wje-textarea-color-invalid);
+    padding-inline-start: var(--wje-input-padding-inline);
+}
+#example .pattern-field > wje-textarea[invalid] + wje-icon { display: block; }
+#example .pattern-field > wje-textarea[invalid]::part(input) { padding-inline-end: 43px; }
+#example .pattern-field > wje-textarea[invalid] [slot="error"] {
+    display: grid;
+    gap: var(--wje-spacing-2x-small);
+}
+[data-theme="idsk"] #example .pattern-field:has(> wje-textarea[disabled]) :is(label, p, .pattern-required) {
+    color: var(--wje-border-color);
+}
 [data-theme="idsk"] #example .pattern-form :is(.pattern-required, [role="alert"]) { color: var(--wje-input-color-invalid); }
 [data-theme="idsk"] #example .pattern-group:has(> [role="alert"]:not([hidden]), > wje-checkbox[invalid]) {
     border-inline-start: 5px solid var(--wje-input-color-invalid);
@@ -195,7 +220,6 @@
     #example .pattern-summary dd { padding-left: 5px; }
     #example .pattern-grid.signposts wje-icon:first-child { display: none; }
     #example .pattern-grid.signposts wje-icon + h3 { grid-column: 1; grid-row: 1; }
-    [data-theme="idsk"] #example .pattern-field wje-textarea::part(input) { height: 114px; }
     [data-theme="idsk"] #example .pattern-hero h2 { font-size: var(--wje-font-size-2x-large); line-height: 2.8125rem; }
     [data-theme="idsk"] #example .pattern-section .lead,
     [data-theme="idsk"] #example .pattern-media .demo-row > a,

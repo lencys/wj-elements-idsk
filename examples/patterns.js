@@ -364,9 +364,9 @@
             </div>
             <div class="pattern-field">
                 ${caption('issue', 'Opis poruchy', 'Čo ste si na mieste všimli?', 'Stačí stručná veta o poškodení.')}
-                <wje-textarea id="field-issue" name="issue" variant="standard" aria-label="Opis poruchy" aria-describedby="hint-issue"
-                    rows="3" counter required message-valuemissing="Popíšte poruchu."></wje-textarea>
-                <p>Do opisu nevkladajte osobné údaje.</p>
+                <wje-textarea id="field-issue" name="issue" variant="standard" aria-label="Opis poruchy" aria-describedby="hint-issue issue-note"
+                    rows="2" counter required message-valuemissing="Popíšte poruchu."></wje-textarea>
+                <p id="issue-note">Do opisu nevkladajte osobné údaje.</p>
             </div>
             <div class="pattern-field">
                 ${caption('area', 'Oblasť', 'Vyberte, čoho sa podnet týka.', 'Podľa oblasti určíme oddelenie.')}
@@ -382,7 +382,7 @@
                 setup(form) {
                     form.querySelector('wje-textarea').maxLength = 100;
                 },
-                gap: 'Počítadlo vo wje-textarea je pod poľom. Vo Figme je vo vnútri pri pravom dolnom okraji.'
+                gap: 'Rozbaľovací zoznam zobrazuje vybranú hodnotu písmom s pevnou veľkosťou 14 px.'
             }),
         '2.07': preview('wje-checkbox, wje-select, wje-option, wje-input', `
             <h2>Adresa</h2>

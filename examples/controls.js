@@ -365,24 +365,36 @@
         },
         '1.06': {
             uses: 'wje-textarea, wje-tooltip, wje-icon, wje-button',
-            gap: 'WJ zobrazuje počítadlo pod poľom. IDSK ho má vnútri poľa.',
             html() {
                 return `<form class="demo-form pattern-form" novalidate>
                     <div class="pattern-field">
                         ${window.idskCaption('fault', 'Opis poruchy', 'Stručne opíšte, čo treba opraviť.', 'Uveďte aj miesto, kde ste si poškodenie všimli.')}
                         <wje-textarea id="field-fault" variant="standard" aria-label="Opis poruchy" name="description" rows="2" counter required
-                            aria-describedby="hint-fault fault-note" message-valuemissing="Opíšte poruchu."
-                            placeholder="Napr. Na lavičke pri fontáne chýba doska."></wje-textarea>
+                            aria-describedby="hint-fault fault-note" message-valuemissing="Opíšte poruchu."></wje-textarea>
+                        <wje-icon name="alert-triangle" filled aria-hidden="true"></wje-icon>
                         <p id="fault-note">Vynechajte mená a kontaktné údaje.</p>
                     </div>
                     ${actions}
-                    <wje-textarea variant="standard" label="Poznámka mesta" rows="2" disabled value="Čaká sa na kontrolu podnetu."></wje-textarea>
+                    <div class="pattern-field">
+                        ${window.idskCaption('city-note', 'Poznámka mesta', 'Poznámku vyplní pracovník úradu.', 'Mesto doplní výsledok kontroly podnetu.')}
+                        <wje-textarea id="field-city-note" variant="standard" aria-label="Poznámka mesta" rows="2" disabled counter
+                            aria-describedby="hint-city-note city-note-info"></wje-textarea>
+                        <p id="city-note-info">Čaká sa na kontrolu podnetu.</p>
+                    </div>
                 </form>`;
             },
             setup(root) {
                 window.idskHints(root);
-                const input = root.querySelector('wje-textarea');
-                input.maxLength = 100;
+                for (const field of root.querySelectorAll('wje-textarea')) field.maxLength = 100;
+                const input = root.querySelector('#field-fault');
+                const note = root.querySelector('#fault-note');
+                // Keep the supplementary text before the WJ validation message.
+                input.addEventListener('invalid', () => input.querySelector('[slot="error"]').prepend(note));
+                function restoreNote() {
+                    if (input.contains(note)) input.parentElement.append(note);
+                }
+                input.addEventListener('input', restoreNote);
+                input.form.addEventListener('reset', restoreNote);
                 preview(root, () => {
                     if (input.checkValidity() && input.value.trim()) return input.value.trim();
                     input.focus();

@@ -113,6 +113,7 @@ Some components declare their own defaults on the host. Set the button padding o
 | Element | Result at a 1420 px viewport | Notes for reuse |
 | --- | --- | --- |
 | `wje-input` | 48 px height, 19 px value, 15 px horizontal padding, 3 px orange focus outline | Height follows line height and border width. Use the paired required symbol properties to move the asterisk to the label. |
+| [`wje-textarea` with `counter`](https://lencys.github.io/wj-elements-idsk/#idsk-1-06) | 100 px minimum height, 16 px counter inside the bottom right corner | The wrapper resizes vertically. The text scrolls above the WJ counter. Below 730 px the minimum height is 110 px and the counter uses 14 px text. |
 | `wje-button` | 48 px submit button with Source Sans 3 at 16 px, weight 700 and line height 24 px | Inline padding of 15 px gives the submit button a width of 164 px. |
 | `wje-card` and `wje-card-content` | 2 px border, 10 px corners, 20 px content padding, no shadow | Set the host and its `::part(native)` to 100% height to align the signposts. |
 | `wje-accordion-item` | Border, background and content color follow the theme | The headline part sets padding and the slotted heading supplies typography. |

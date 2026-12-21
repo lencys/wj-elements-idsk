@@ -237,6 +237,82 @@ nav > wje-menu {
     letter-spacing: .5px;
     font-size: var(--wje-font-size);
     line-height: var(--wje-line-height-normal);
+    resize: vertical;
+}
+/* WJ 0.13.1 puts the counter after the error slot. Keep it in the bottom
+   of the resizable wrapper, outside the scrolling text. */
+[data-theme="idsk"] wje-textarea[counter] {
+    --wje-textarea-padding: 8px calc(var(--wje-input-padding-inline) - var(--wje-textarea-border-width)) 0;
+    display: flex;
+    flex-direction: column-reverse;
+    isolation: isolate;
+    box-sizing: border-box;
+    padding: 0 27px var(--wje-spacing-2x-small) 0;
+    text-align: end;
+    color: var(--wje-color-contrast-7);
+    font-size: var(--wje-font-size-medium);
+    line-height: 1.5rem;
+}
+[data-theme="idsk"] wje-textarea[counter]::part(native) { display: contents; }
+[data-theme="idsk"] wje-textarea[counter]::part(label) {
+    order: 2;
+    color: var(--wje-textarea-color);
+    text-align: start;
+    letter-spacing: .5px;
+}
+[data-theme="idsk"] wje-textarea[counter]::part(wrapper) {
+    order: 1;
+    z-index: -1;
+    background: var(--wje-textarea-background-color);
+    width: calc(100% + 27px);
+    min-height: 100px;
+    margin-bottom: calc(-1lh - var(--wje-spacing-2x-small));
+    padding-bottom: calc(1lh + var(--wje-spacing-2x-small) - var(--wje-textarea-border-width));
+    overflow: hidden;
+    resize: vertical;
+    text-align: start;
+}
+/* Keep the browser's resize target under the six IDSK grip marks. */
+[data-theme="idsk"] wje-textarea[counter]::before {
+    content: "";
+    order: 1;
+    align-self: flex-end;
+    position: relative;
+    margin: -2.4px -22px 0 0;
+    top: 1lh;
+    width: 2.4px;
+    height: 2.4px;
+    background: currentColor;
+    box-shadow: -4.8px 0, -9.6px 0, 0 -4.8px, -4.8px -4.8px, 0 -9.6px,
+        0 0 0 12px var(--wje-textarea-background-color);
+    clip-path: inset(-12px -3px -3px -12px);
+    pointer-events: none;
+}
+[data-theme="idsk"] wje-textarea[counter]::part(input) {
+    height: 100%;
+    resize: none;
+}
+[data-theme="idsk"] wje-textarea[counter][invalid] { padding-block-end: 0; }
+[data-theme="idsk"] wje-textarea[counter] [slot="error"] {
+    /* The standard error slot already adds .25rem on both sides. */
+    margin-block: calc(2 * var(--wje-spacing-2x-small) - .25rem) -.25rem;
+    text-align: start;
+    font-size: var(--wje-font-size);
+    line-height: var(--wje-line-height-normal);
+    letter-spacing: .5px;
+}
+[data-theme="idsk"] wje-textarea[disabled][counter] {
+    --wje-textarea-color: var(--wje-border-color);
+    color: var(--wje-border-color);
+}
+[data-theme="idsk"] wje-textarea[disabled]::part(wrapper) { resize: none; }
+@media (max-width: 729px) {
+    [data-theme="idsk"] wje-textarea[counter] {
+        font-size: .875rem;
+        line-height: 1.25rem;
+        letter-spacing: .15px;
+    }
+    [data-theme="idsk"] wje-textarea[counter]::part(wrapper) { min-height: 110px; }
 }
 @media (hover: hover) {
     [data-theme="idsk"] wje-input:not([disabled])::part(input):hover,
@@ -659,6 +735,10 @@ idsk-error-summary ul { grid-column: 1 / -1; display: grid; gap: 10px; list-styl
 }
 [data-theme="idsk"] #example[data-page="2.04"] wje-radio:first-child { --wje-radio-margin-top: 0; }
 [data-theme="idsk"] #example :is(.pattern-form, .visit-form) wje-tooltip wje-icon { --wje-icon-size: 24px; }
+[data-theme="idsk"] #example .pattern-field > wje-icon[name="alert-triangle"] {
+    --wje-icon-size: 20px;
+    --wje-icon-color: var(--wje-textarea-color-invalid);
+}
 [data-theme="idsk"] #example .pattern-heading wje-button[fill="link"] { --wje-padding-start: 0; --wje-padding-end: 0; }
 [data-theme="idsk"] #example .pattern-summary-section .pattern-heading wje-button { --wje-padding-top: 10px; --wje-padding-bottom: 10px; }
 [data-theme="idsk"] #example :is(.pattern-heading, .pattern-navigation, .pattern-media, .pattern-accordions) wje-icon { --wje-icon-size: 24px; }

@@ -79,7 +79,7 @@
     border: 0;
     pointer-events: none;
 }
-[data-theme="idsk"] #example .pattern-field [slot="error"]:not(:empty) {
+[data-theme="idsk"] #example .pattern-field > :not(wje-textarea) [slot="error"]:not(:empty) {
     font-size: var(--wje-font-size);
     line-height: var(--wje-line-height-normal);
     margin-top: 5px;
@@ -91,8 +91,6 @@
 [data-theme="idsk"] #example[data-page="1.05"] .demo-form,
 [data-theme="idsk"] #example[data-page="1.07"] .demo-form { max-width: 400px; }
 [data-theme="idsk"] #example[data-page="1.06"] .demo-form { max-width: 740px; }
-[data-theme="idsk"] #example[data-page="1.06"] wje-textarea::part(input) { min-height: 96px; }
-[data-theme="idsk"] #example[data-page="1.06"] wje-textarea[disabled]::part(input) { color: var(--wje-border-color); }
 [data-theme="idsk"] #example[data-page="1.10"] .demo-form { max-width: 640px; }
 
 /* Attachments and accordion */
@@ -155,5 +153,4 @@
     #example .city-message, #example .city-announcement .city-message { grid-template-columns: minmax(0, 1fr); gap: 10px; }
     #example .city-announcement .city-message { grid-template-columns: 1fr auto; row-gap: 0; }
     #example .city-announcement .city-message > div { grid-column: 1 / -1; grid-row: 2; }
-    [data-theme="idsk"] #example[data-page="1.06"] wje-textarea::part(input) { min-height: 106px; }
 }
