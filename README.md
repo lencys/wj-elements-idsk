@@ -1,6 +1,6 @@
 # WJ Elements with an IDSK 3.2.0 theme
 
-[**Live demo**](https://lencys.github.io/wj-elements-idsk/) · [Download ZIP](https://github.com/lencys/wj-elements-idsk/archive/refs/heads/main.zip) · [Theme CSS](idsk.css) · [Mobile screenshot](docs/phone.png)
+[**Live demo**](https://lencys.github.io/wj-elements-idsk/) · [Download ZIP](https://github.com/lencys/wj-elements-idsk/archive/refs/heads/main.zip) · [Theme CSS](light.css) · [Mobile screenshot](docs/phone.png)
 
 Explore eight services in Lipový Brod, a fictional Slovak town. [Report a broken streetlight](https://lencys.github.io/wj-elements-idsk/#podnet) with a sample photo, then find your report in the list.
 
@@ -58,29 +58,38 @@ The [desktop menu](docs/menu.png) uses `wje-menu variant="megamenu"`. Each dropd
 
 ## How to reuse it
 
-[HTML](index.html) contains the content and the WJ components. [Page CSS](page.css) defines the common layout. [Theme CSS](idsk.css) maps colors, spacing and typography to custom properties. It also styles the surrounding HTML headings, links and navigation. [JavaScript](page.js) handles local search, menu state and fragment navigation. [report.js](report.js) handles a draft and its attachment. [reports.js](reports.js) renders the list and manages the filters.
+[HTML](index.html) contains the content and WJ components. Load the base stylesheet from WJ Elements first, then the local stylesheets in the order shown in the HTML. Keep the font files next to [fonts.css](assets/fonts.css) and set `<html data-theme="idsk">`.
 
-Load the linked WJ styles first, then [the font declarations](assets/fonts.css) and `idsk.css`. Keep the font files next to `fonts.css` and set `<html data-theme="idsk">`. To reuse a smaller piece in an existing project, copy just the variables that component consumes.
+- [light.css](light.css) adapts the WJ Elements 0.13.1 light theme. Edit colors, typography, spacing, responsive sizes and component defaults here. This local file replaces the CDN light theme.
+- [styles.css](styles.css) applies these tokens to the document, headings, links and page layout.
+- [custom.css](custom.css) sets scoped tokens for the town components and WJ variants. The CSS files in `examples/` handle individual layouts and interactions.
+
+Open [Štýly a ikony](index.html#styly) to inspect the seven color scales, token values, samples and icons. [The guide](examples/styles.js) reads CSS values from the page and the relevant components. Resize the window to see the responsive values change.
+
+For example, the primary button uses the theme color and a few host-specific settings.
 
 ```html
 <wje-button color="primary">Hľadať</wje-button>
 ```
 
 ```css
-:root[data-theme="idsk"] {
-    --page-primary: #126dff;
-    --wje-color-primary-9: var(--page-primary);
+/* light.css */
+:root {
+    --wje-color-primary-9: #126dff;
+    --wje-button-border-radius: var(--wje-border-radius-medium);
 }
 
+/* custom.css */
 [data-theme="idsk"] wje-button {
-    --wje-font-size: 1rem;
-    --wje-button-border-radius: 5px;
-    --wje-button-font-weight: 700;
+    --wje-font-size: var(--wje-font-size-medium);
+    --wje-button-font-weight: var(--wje-font-weight-bold);
     --wje-button-line-height: 24px;
-    --wje-padding-start: 12px;
-    --wje-padding-end: 12px;
+    --wje-padding-start: var(--wje-spacing-small);
+    --wje-padding-end: var(--wje-spacing-small);
 }
 ```
+
+[JavaScript](page.js) handles local search, menu state and fragment navigation. [report.js](report.js) handles a draft and its attachment. [reports.js](reports.js) renders the list and manages the filters.
 
 [The catalogue](examples/catalog.js) mounts one example at a time. Its plain scripts register examples for [controls](examples/controls.js), [other components](examples/components.js), [patterns](examples/patterns.js) and [templates](examples/templates.js). The corresponding CSS files sit next to the scripts. A fragment such as `#idsk-3-09` works from a ZIP and on GitHub Pages. Unknown fragments display a sample 404 view. A static host still determines the HTTP status.
 

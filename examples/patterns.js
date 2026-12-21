@@ -435,7 +435,7 @@
                         <wje-accordion-item>
                             <div slot="headline">
                                 <strong>Kde si vyzdvihnem doklad?</strong>
-                                <div class="demo-row city-tags"><wje-badge color="primary" data-tone="blue">Matrika</wje-badge><wje-badge color="success" data-tone="green">Osobne</wje-badge></div>
+                                <div class="demo-row city-tags"><wje-badge data-tone="blue">Matrika</wje-badge><wje-badge data-tone="green">Osobne</wje-badge></div>
                                 <p>Matričné doklady vydávame v pracovných dňoch okrem štvrtka. V stredu môžete prísť aj po práci.</p>
                             </div>
                             <wje-icon slot="toggle" name="chevron-down"></wje-icon>
@@ -448,7 +448,7 @@
                         <wje-accordion-item>
                             <div slot="headline">
                                 <strong>Ako si dohodnem termín sobáša?</strong>
-                                <div class="demo-row city-tags"><wje-badge color="primary" data-tone="blue">Sobáše</wje-badge><wje-badge color="warning" data-tone="yellow">Dohodnúť vopred</wje-badge></div>
+                                <div class="demo-row city-tags"><wje-badge data-tone="blue">Sobáše</wje-badge><wje-badge data-tone="blue">Dohodnúť vopred</wje-badge></div>
                                 <p>Pripravte si dva možné termíny a na matrike si overte, či je obradná sieň voľná.</p>
                             </div>
                             <wje-icon slot="toggle" name="chevron-down"></wje-icon>
@@ -542,7 +542,7 @@
                             ['IDSK 3.2.0 vo Figme', 'https://www.figma.com/community/file/1715011944034601606/idsk-3-2-0'],
                             ['Dokumentácia WJ Elements', 'https://elements.webjet.sk/'],
                             ['Zdrojový kód portálu', 'https://github.com/lencys/wj-elements-idsk'],
-                            ['Štýly témy v súbore idsk.css', 'https://github.com/lencys/wj-elements-idsk/blob/main/idsk.css']
+                            ['Štýly témy v súbore light.css', './light.css']
                         ].map(([label, href]) => `<li><a href="${href}">${label} <wje-icon name="external-link" aria-hidden="true"></wje-icon></a></li>`).join('')}
                     </ul>
                 </section>`

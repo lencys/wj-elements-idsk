@@ -95,27 +95,7 @@ const exampleView = document.querySelector('#example');
 
 function catalogPage(key) {
     if (Object.hasOwn(footerPages, key)) return { html: `<div class="demo-stack statement">${footerPages[key][1]}</div>` };
-    if (key === 'styly') return {
-        html: `<div class="demo-stack">
-            <h2>Typografia</h2>
-            <p class="lead">Source Sans 3. Písmo je uložené priamo v šablóne.</p>
-            <h3>Úradné hodiny mestského úradu</h3>
-            <p>V stredu vybavíte žiadosť do 17.00. <a href="#hodiny">Pozrieť všetky dni</a></p>
-            <h2>Farby a interakcie</h2>
-            <div class="demo-grid">${Object.entries({
-                top: 'Hlavička', link: 'Odkaz', primary: 'Primárna akcia', text: 'Text',
-                secondary: 'Hover', focus: 'Fokus', subtle: 'Podklad', border: 'Okraj'
-            }).map(([name,label]) => `<div class="demo-row"><span class="swatch" style="background:var(--page-${name})"></span>${label} <code>--page-${name}</code></div>`).join('')}</div>
-            <p>Prejdite myšou po tlačidle alebo použite kláves Tab. Téma IDSK pridáva sivý obrys pri prechode myšou a oranžový obrys pri ovládaní klávesnicou.</p>
-            <div><wje-button color="primary" href="#idsk-1-03">Vyskúšať tlačidlá</wje-button></div>
-            <h2>Mriežka, medzery a tiene</h2>
-            <p>Šírka obsahu je najviac 1 120 px. Rázcestníky oddeľuje 20 px, sekcie na veľkej obrazovke majú odsadenie 40 px. Tieň používa hlavička aj otvorené menu.</p>
-            <div class="demo-row"><a href="#idsk-2-14">Rázcestníková mriežka</a><a href="#idsk-1-01">Hlavička</a></div>
-            <h2>Identita mesta a ikony</h2>
-            <p>Lipový Brod má vlastný názov a symbol radnice. V ukážke používame ikony WJ Elements. Oficiálne logá a pôvodnú sadu ikon nájdete v <a href="https://www.figma.com/community/file/1715011944034601606/idsk-3-2-0">knižnici IDSK 3.2.0</a>.</p>
-            <div class="demo-grid city-icons">${[...new Set(['building-bank','menu-2','search','arrow-left','arrow-right','arrow-up','check','x','info-circle','alert-triangle','circle-check','circle-x','file','plus','trash','edit',...Array.from(document.querySelectorAll('#sluzby wje-icon'), i => i.getAttribute('name'))])].map(name => `<span class="demo-row"><wje-icon name="${name}"></wje-icon>${name}</span>`).join('')}</div>
-        </div>`
-    };
+    if (key === 'styly') return styleGuide();
 
     const overview = key === 'katalog';
     const differences = key === 'rozdiely';

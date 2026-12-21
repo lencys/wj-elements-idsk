@@ -289,9 +289,11 @@ let previousRoute;
 function showPage(event) {
     if (event?.oldURL) previousRoute = new URL(event.oldURL).hash || '#domov';
     const hash = location.hash || '#domov';
-    const target = document.getElementById(hash.slice(1));
+    const fragment = hash.slice(1);
+    const target = document.getElementById(fragment);
+    const styleAnchor = styleSections.some(section => fragment === 'styly-' + section.id);
+    const key = styleAnchor ? 'styly' : fragment;
     const service = target?.matches('#detail article') ? target : null;
-    const key = hash.slice(1);
     const serviceError = key === 'idsk-3-04-sluzba';
     document.body.toggleAttribute('data-service', serviceError || key === 'idsk-3-05');
     document.querySelector('#feedback').reset();
@@ -299,7 +301,7 @@ function showPage(event) {
     document.querySelector('footer .footer-columns')?.remove();
     const isExample = serviceError || Object.hasOwn(indexNames, key) || Object.hasOwn(exampleGroups, key) || exampleCodes.some(code => exampleLink(code) === hash);
     const view = service ? detail : target === report || target === reports ? target : isExample || !target ? exampleView : directory;
-    const active = view === exampleView && key.startsWith('idsk-') ? '#' + groupFor(key.slice(5)) : service ? '#sluzby' : hash;
+    const active = view === exampleView && key.startsWith('idsk-') ? '#' + groupFor(key.slice(5)) : service ? '#sluzby' : '#' + key;
     for (const page of [directory, detail, reports, report, exampleView]) page.hidden = page !== view;
     for (const part of document.querySelectorAll('.office, #otazky')) part.hidden = view !== directory && view !== detail;
     for (const article of detail.querySelectorAll('article')) article.hidden = article !== service;
@@ -310,7 +312,14 @@ function showPage(event) {
     const content = service || view;
     document.querySelector('.skip').href = view === directory ? '#obsah' : '#' + content.id;
     if (view === exampleView) {
-        showExample(isExample && !serviceError ? key : 'idsk-3-04');
+        if (!styleAnchor || !target) {
+            showExample(isExample && !serviceError ? key : 'idsk-3-04');
+        }
+        if (styleAnchor) {
+            const heading = document.getElementById(fragment);
+            heading.focus({ preventScroll: true });
+            heading.scrollIntoView();
+        }
         return;
     }
     exampleView.replaceChildren();
