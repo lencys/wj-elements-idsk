@@ -21,7 +21,6 @@
         <script defer src="../components/idsk-stepper/stepper.js"></script>
         <script defer src="../scripts/session.js"></script>
         <script defer src="../scripts/reservation.js"></script>
-        <script defer src="../scripts/sprievod.js"></script>
     </head>
     <body>
         <a class="skip" href="#obsah"><span>Preskočiť na hlavný obsah</span></a>
@@ -89,5 +88,29 @@
             </aside>
         </main>
         <idsk-footer></idsk-footer>
+
+        <script type="module">
+            await wjReady;
+
+            const { visit } = getReservation();
+            const root = document.querySelector('#example-body');
+            const field = root.querySelector('wje-input');
+            field.hidden = field.disabled = !visit.companion;
+            root.querySelector('idsk-notification-banner').hidden = !!visit.companion;
+            const guest = visit.companion ? field : null;
+            if (guest && visit.guest) guest.value = visit.guest;
+            root.querySelector('form').onsubmit = async event => {
+                event.preventDefault();
+                if (guest) {
+                    if (!guest.checkValidity() || !guest.value.trim()) {
+                        root.querySelector('[role="alert"]').hidden = false;
+                        guest.focus();
+                        return;
+                    }
+                    visit.guest = guest.value.trim();
+                }
+                if (await saveDemo('visit', visit, root)) location.assign('kontrola.html');
+            };
+        </script>
     </body>
 </html>

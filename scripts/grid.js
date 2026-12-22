@@ -1,5 +1,4 @@
-wjReady.then(() => {
-    const root = document.querySelector('#example-body');
+function setupGrid(root) {
     const [paging, rows] = root.querySelectorAll('wje-checkbox');
     const grid = root.querySelector('.pattern-grid');
     const cards = [...grid.children];
@@ -31,4 +30,4 @@ wjReady.then(() => {
     });
     pager.addEventListener('wje-pagination:page-change', update);
     update();
-});
+}

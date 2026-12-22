@@ -17,7 +17,6 @@
         <script defer src="../components/idsk-feedback-bar/feedback-bar.js"></script>
         <script defer src="../components/idsk-header/header.js"></script>
         <script defer src="../components/idsk-footer/footer.js"></script>
-        <script defer src="../scripts/portal.js"></script>
     </head>
     <body>
         <a class="skip" href="#obsah"><span>Preskočiť na hlavný obsah</span></a>
@@ -445,5 +444,24 @@
             </aside>
         </main>
         <idsk-footer></idsk-footer>
+
+        <script type="module">
+            await wjReady;
+
+            const root = document.querySelector('#example-body');
+            const services = root.querySelector('#portal-services');
+            const more = root.querySelector('[data-more]');
+            more.onclick = () => {
+                const expanded = !services.classList.toggle('compact');
+                more.setAttribute('aria-expanded', expanded);
+                more.textContent = expanded ? 'Zobraziť menej služieb' : 'Zobraziť viac služieb';
+            };
+            const toggle = root.querySelector('[data-simple]');
+            toggle.onclick = () => {
+                const on = root.querySelector('#portal-news').classList.toggle('simple-cards');
+                toggle.setAttribute('aria-pressed', on);
+                toggle.textContent = on ? 'Plné karty' : 'Zjednodušené karty';
+            };
+        </script>
     </body>
 </html>

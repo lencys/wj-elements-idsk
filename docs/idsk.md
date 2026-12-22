@@ -17,7 +17,7 @@ Katalóg má 32 komponentov, 16 vzorov a 10 šablón podľa [IDSK 3.2.0 vo Figme
 
 ## Úprava stránok
 
-V [priečinku so stránkami](../pages/) má každá ukážka vlastný HTML súbor. Texty, formuláre a odkazy upravíte priamo v ňom. Napríklad [kartička](../pages/karticka.html) používa iba komponenty. [Rezervácia](../pages/rezervacia.html) má aj [skript na kontrolu údajov](../scripts/rezervacia.js). Na pridanie stránky stačí vytvoriť HTML súbor a odkázať naň z [katalógu](../pages/katalog.html).
+V [priečinku so stránkami](../pages/) má každá ukážka vlastný HTML súbor. Texty, formuláre a odkazy upravíte priamo v ňom. Napríklad [kartička](../pages/karticka.html) používa iba komponenty. Na konci [rezervácie](../pages/rezervacia.html) nájdete kontrolu údajov priamo v bloku `<script type="module">`. Príkaz `await wjReady;` počká na vykreslenie komponentov. V [scripts/](../scripts/) sú len funkcie pre viaceré stránky. Na pridanie stránky stačí vytvoriť HTML súbor a odkázať naň z [katalógu](../pages/katalog.html).
 
 Pôvodné odkazy s fragmentom ako `#idsk-3-06` presmeruje [úvodná stránka](../index.html) na príslušný súbor. Údaje z rezervácie, podnety, prílohy a voľby cookies zostanú v `sessionStorage` do zatvorenia karty. Použite vymyslené údaje a malé súbory. Pri nedostatku miesta formulár zobrazí chybu.
 

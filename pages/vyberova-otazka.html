@@ -18,7 +18,6 @@
         <script defer src="../components/idsk-header/header.js"></script>
         <script defer src="../components/idsk-footer/footer.js"></script>
         <script defer src="../scripts/forms.js"></script>
-        <script defer src="../scripts/vyberova-otazka.js"></script>
     </head>
     <body>
         <a class="skip" href="#obsah"><span>Preskočiť na hlavný obsah</span></a>
@@ -108,5 +107,19 @@
             </aside>
         </main>
         <idsk-footer></idsk-footer>
+
+        <script type="module">
+            await wjReady;
+
+            const root = document.querySelector('#example-body');
+            previewForm(
+                root,
+                data =>
+                    ({
+                        desk: 'Príďte k okienku číslo 1 na prízemí radnice.',
+                        post: 'V ďalšom kroku skontrolujete ulicu, číslo domu a PSČ.'
+                    })[data.get('delivery')]
+            );
+        </script>
     </body>
 </html>

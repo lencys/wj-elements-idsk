@@ -19,7 +19,6 @@
         <script defer src="../components/idsk-footer/footer.js"></script>
         <script defer src="../components/idsk-error-summary/error-summary.js"></script>
         <script defer src="../scripts/forms.js"></script>
-        <script defer src="../scripts/chyby.js"></script>
     </head>
     <body>
         <a class="skip" href="#obsah"><span>Preskočiť na hlavný obsah</span></a>
@@ -86,5 +85,22 @@
             </aside>
         </main>
         <idsk-footer></idsk-footer>
+
+        <script type="module">
+            await wjReady;
+
+            const root = document.querySelector('#example-body');
+            const errors = root.querySelector('idsk-error-summary');
+            root.querySelector('form').addEventListener('reset', () => errors.show([]));
+            preview(root, () => {
+                const problems = [];
+                for (const field of root.querySelectorAll('[required]')) {
+                    if (field.checkValidity() && field.value.trim()) continue;
+                    problems.push([field, field.getAttribute('message-valuemissing')]);
+                }
+                errors.show(problems);
+                return problems.length ? '' : 'Všetky povinné polia sú vyplnené.';
+            });
+        </script>
     </body>
 </html>

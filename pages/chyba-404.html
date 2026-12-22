@@ -18,9 +18,8 @@
         <script defer src="../components/idsk-header/header.js"></script>
         <script defer src="../components/idsk-footer/footer.js"></script>
         <script defer src="../components/idsk-notification-banner/notification-banner.js"></script>
-        <script defer src="../scripts/session.js"></script>
         <script defer src="../scripts/reservation.js"></script>
-        <script defer src="../scripts/chyba-404.js"></script>
+        <script defer src="../scripts/not-found.js"></script>
     </head>
     <body>
         <a class="skip" href="#obsah"><span>Preskočiť na hlavný obsah</span></a>
@@ -88,5 +87,11 @@
             </aside>
         </main>
         <idsk-footer></idsk-footer>
+
+        <script type="module">
+            await wjReady;
+
+            setupNotFound(document.querySelector('#example-body'));
+        </script>
     </body>
 </html>

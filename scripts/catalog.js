@@ -1,7 +1,5 @@
-wjReady.then(() => {
-    const root = document.querySelector('#example-body');
+function setupCatalogSearch(root) {
     const field = root.querySelector('wje-input');
-    if (!field) return;
     field.addEventListener('wje-input:input', () => {
         const query = normalizeSearch(field.value.trim());
         let count = 0;
@@ -18,4 +16,4 @@ wjReady.then(() => {
             ? 'Počet nájdených ukážok: ' + count
             : 'Žiadna zhoda. Zadajte iný názov alebo číslo.';
     });
-});
+}

@@ -65,7 +65,7 @@ The [desktop menu](docs/menu.png) uses `wje-menu variant="megamenu"`. Each dropd
 - [element-controls.css](css/element-controls.css) applies the same WJ button and field rules to the document and to the IDSK components that use them.
 - [custom.css](css/custom.css) sets scoped tokens for WJ variants on the page. Each custom element loads its own layout and interaction styles inside its shadow root.
 
-Open [Štýly a ikony](pages/styly.html) to inspect the seven color scales, token values, samples and icons. [The guide](scripts/styles.js) reads CSS values from the page and the relevant components. Resize the window to see the responsive values change.
+Open [Štýly a ikony](pages/styly.html) to inspect the seven color scales, token values, samples and icons. The inline script reads CSS values from the page and the relevant components. Resize the window to see the responsive values change.
 
 For example, the primary button uses the theme color and a few host-specific settings.
 
@@ -105,9 +105,11 @@ Each file in [pages/](pages/) contains its own headings, text, controls and link
 <idsk-footer></idsk-footer>
 ```
 
-[The catalogue](pages/katalog.html) contains the links to the examples. [Its script](scripts/catalog.js) filters the list. [Old bookmarks](scripts/old-links.js) such as `#idsk-3-09` still work from the home page. The browser opens [the portal](pages/portal.html) directly.
+[The catalogue](pages/katalog.html) contains the links to the examples. [Its script](scripts/catalog.js) filters the list. Old bookmarks such as `#idsk-3-09` still work from the home page. The browser opens [the portal](pages/portal.html) directly.
 
-For interactive forms, see [the reservation](pages/rezervacia.html) and [its validation](scripts/rezervacia.js) or [the report](pages/podnet.html) and [its submit handler](scripts/podnet.js). Repeated rows such as attachments use HTML `<template>` elements.
+Each interactive page keeps its own code in a `<script type="module">` at the end of the HTML. The first line, `await wjReady;`, waits for WJ Elements and the initial IDSK render. See [reservation validation](pages/rezervacia.html) or [report submission](pages/podnet.html). Repeated rows such as attachments use HTML `<template>` elements.
+
+The [scripts folder](scripts/) contains only functions used by multiple pages. Pages load these helpers with `defer` and call them explicitly. The [home page](index.html) also handles old bookmarks in its head so redirects happen before the components load.
 
 ### Using the IDSK elements
 
@@ -173,7 +175,7 @@ Some components declare their own defaults on the host. Set the button padding o
 | [`wje-tab-group`](https://lencys.github.io/wj-elements-idsk/pages/zalozky.html) | Tabs for municipal services | When space runs out, the `more-trigger` slot displays **Ďalšie** and a down arrow on the menu button. |
 | [`wje-pagination`](https://lencys.github.io/wj-elements-idsk/pages/strankovanie.html) | Left and right arrows with two page numbers on each side of the current page | Use `previous-icon` and `next-icon` for the arrows. The template reduces `sibling-count` from 2 to 1 on mobile and keeps the first and last pages visible. |
 
-The [report list](pages/podnety.html) includes five sample records and a template for new entries. [The filters](scripts/podnety.js) operate on both. The page creates a local download link for each attachment.
+The [report list](pages/podnety.html) includes five sample records and a template for new entries. The inline filters operate on both. The page creates a local download link for each attachment.
 
 The header labels the demo. Long breadcrumbs wrap on mobile. The examples share one back-to-top button, one feedback bar and one footer.
 

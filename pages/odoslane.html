@@ -20,7 +20,6 @@
         <script defer src="../components/idsk-notification-banner/notification-banner.js"></script>
         <script defer src="../scripts/session.js"></script>
         <script defer src="../scripts/reservation.js"></script>
-        <script defer src="../scripts/odoslane.js"></script>
     </head>
     <body data-service>
         <a class="skip" href="#obsah"><span>Preskočiť na hlavný obsah</span></a>
@@ -136,5 +135,17 @@
             </aside>
         </main>
         <idsk-footer></idsk-footer>
+
+        <script type="module">
+            await wjReady;
+
+            const { visit, timeSlots, desks } = getReservation();
+            const root = document.querySelector('#example-body');
+            root.querySelector('[data-booking]').textContent = [
+                desks[visit.desk] || desks.registry,
+                timeSlots[visit.time] || timeSlots.morning
+            ].join(' · ');
+            root.querySelector('[data-restart]').onclick = restartReservation;
+        </script>
     </body>
 </html>

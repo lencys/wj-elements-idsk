@@ -18,7 +18,6 @@
         <script defer src="../components/idsk-header/header.js"></script>
         <script defer src="../components/idsk-footer/footer.js"></script>
         <script defer src="../components/idsk-title-fields/title-fields.js"></script>
-        <script defer src="../scripts/tituly.js"></script>
     </head>
     <body>
         <a class="skip" href="#obsah"><span>Preskočiť na hlavný obsah</span></a>
@@ -62,5 +61,23 @@
             </aside>
         </main>
         <idsk-footer></idsk-footer>
+
+        <script type="module">
+            await wjReady;
+
+            const root = document.querySelector('#example-body');
+            const form = root.querySelector('form');
+            const status = root.querySelector('[role="status"]');
+            const [before, after] = root.querySelectorAll('idsk-title-fields');
+            for (const event of ['change', 'wje-input:input']) {
+                form.addEventListener(event, () => (status.textContent = ''));
+            }
+            form.onsubmit = event => {
+                event.preventDefault();
+                const names = [...form.querySelectorAll('wje-input[name]')].map(field => field.value.trim());
+                const name = [...before.value, ...names].filter(Boolean).join(' ');
+                status.textContent = names.some(Boolean) ? [name, ...after.value].join(', ') : 'Zadajte meno.';
+            };
+        </script>
     </body>
 </html>

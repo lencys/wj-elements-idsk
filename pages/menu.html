@@ -17,7 +17,6 @@
         <script defer src="../components/idsk-feedback-bar/feedback-bar.js"></script>
         <script defer src="../components/idsk-header/header.js"></script>
         <script defer src="../components/idsk-footer/footer.js"></script>
-        <script defer src="../scripts/menu.js"></script>
     </head>
     <body>
         <a class="skip" href="#obsah"><span>Preskočiť na hlavný obsah</span></a>
@@ -60,5 +59,15 @@
             </aside>
         </main>
         <idsk-footer></idsk-footer>
+
+        <script type="module">
+            await wjReady;
+
+            const root = document.querySelector('#example-body');
+            for (const button of root.querySelectorAll('wje-button')) {
+                button.onclick = () =>
+                    document.querySelector('idsk-header').openMenu(button, button.hasAttribute('fill'));
+            }
+        </script>
     </body>
 </html>

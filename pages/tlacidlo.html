@@ -17,7 +17,6 @@
         <script defer src="../components/idsk-feedback-bar/feedback-bar.js"></script>
         <script defer src="../components/idsk-header/header.js"></script>
         <script defer src="../components/idsk-footer/footer.js"></script>
-        <script defer src="../scripts/tlacidlo.js"></script>
     </head>
     <body>
         <a class="skip" href="#obsah"><span>Preskočiť na hlavný obsah</span></a>
@@ -135,5 +134,26 @@
             </aside>
         </main>
         <idsk-footer></idsk-footer>
+
+        <script type="module">
+            await wjReady;
+
+            const root = document.querySelector('#example-body');
+            const panel = root.querySelector('.button-samples');
+            const buttons = panel.querySelectorAll('wje-button');
+            const size = root.querySelector('wje-select');
+            const disabled = root.querySelector('wje-checkbox');
+            size.addEventListener('wje-select:change', () => (panel.dataset.size = size.value[0] || 'large'));
+            disabled.addEventListener('wje-toggle:change', () => {
+                for (const button of buttons) button.toggleAttribute('disabled', disabled.checked);
+            });
+            for (const button of buttons) {
+                button.onclick = () => {
+                    const name = button.label || button.textContent.trim();
+                    root.querySelector('[role="status"]').textContent =
+                        'Vyskúšali ste tlačidlo „' + name + '“. V ukážke sa nič neuložilo ani neodstránilo.';
+                };
+            }
+        </script>
     </body>
 </html>

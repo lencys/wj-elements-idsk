@@ -18,7 +18,6 @@
         <script defer src="../components/idsk-header/header.js"></script>
         <script defer src="../components/idsk-footer/footer.js"></script>
         <script defer src="../scripts/forms.js"></script>
-        <script defer src="../scripts/radio.js"></script>
     </head>
     <body>
         <a class="skip" href="#obsah"><span>Preskočiť na hlavný obsah</span></a>
@@ -66,5 +65,18 @@
             </aside>
         </main>
         <idsk-footer></idsk-footer>
+
+        <script type="module">
+            await wjReady;
+
+            const root = document.querySelector('#example-body');
+            const directions = {
+                walk: 'Bezbariérový vstup nájdete z parku.',
+                bike: 'Stojany na bicykle sú pri hlavnom vchode.',
+                car: 'Krátkodobé parkovanie je za budovou úradu.'
+            };
+            const travel = root.querySelector('[name="travel"]');
+            preview(root, () => directions[travel.value] || 'Vyberte spôsob dopravy.');
+        </script>
     </body>
 </html>

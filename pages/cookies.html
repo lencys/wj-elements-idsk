@@ -18,7 +18,6 @@
         <script defer src="../components/idsk-header/header.js"></script>
         <script defer src="../components/idsk-footer/footer.js"></script>
         <script defer src="../scripts/session.js"></script>
-        <script defer src="../scripts/cookies.js"></script>
     </head>
     <body>
         <a class="skip" href="#obsah"><span>Preskočiť na hlavný obsah</span></a>
@@ -108,5 +107,20 @@
             </aside>
         </main>
         <idsk-footer></idsk-footer>
+
+        <script type="module">
+            await wjReady;
+
+            const root = document.querySelector('#example-body');
+            const idskCookies = readDemo('cookies') || { analytics: false, preferences: false };
+            const choices = root.querySelectorAll('wje-checkbox[name]');
+            for (const choice of choices) choice.checked = idskCookies[choice.getAttribute('name')];
+            root.querySelector('form').onsubmit = async event => {
+                event.preventDefault();
+                for (const choice of choices) idskCookies[choice.getAttribute('name')] = choice.checked;
+                if (await saveDemo('cookies', idskCookies, root))
+                    root.querySelector('[role="status"]').textContent = 'Nastavenia sme uložili pre túto ukážku.';
+            };
+        </script>
     </body>
 </html>

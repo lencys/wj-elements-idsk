@@ -194,5 +194,13 @@
             </aside>
         </main>
         <idsk-footer></idsk-footer>
+
+        <script type="module">
+            await wjReady;
+
+            const root = document.querySelector('#example-body');
+            setupPageRange(root.querySelector('wje-pagination'));
+            setupGrid(root);
+        </script>
     </body>
 </html>
