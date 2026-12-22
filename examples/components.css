@@ -147,61 +147,6 @@
 [data-theme="idsk"] #example .city-tags wje-button:not([disabled])::part(native):hover { box-shadow: 0 0 0 3px var(--wje-color-contrast-7); }
 #example .city-tags wje-icon { display: inline-flex; vertical-align: middle; margin-block: -1px; margin-right: 5px; }
 
-/* Form step navigation, shared by the reservation pages */
-#example .city-steps { display: block; }
-#example .city-steps wje-accordion-item::part(headline) { display: block; padding: 0; }
-#example .city-steps wje-accordion-item::part(toggle) { display: none; }
-#example .city-steps [slot="headline"] { display: flex; align-items: center; gap: var(--wje-spacing-large); padding-right: 20px; }
-#example .city-steps [slot="headline"] wje-icon { display: grid; place-items: center; width: 45px; height: 45px; }
-#example .city-steps [slot="headline"] wje-icon::part(svg) { width: var(--wje-icon-size); height: var(--wje-icon-size); }
-#example .city-steps .expanded [slot="headline"] wje-icon { transform: rotate(180deg); }
-#example .city-steps wje-progress-bar { flex: 1; min-width: 0; }
-#example .city-steps ol { margin: 5px 0 0; padding: 0; list-style: none; }
-#example .city-steps a { display: flex; align-items: center; position: relative; min-height: 48px; padding: 0 10px 0 57px; }
-#example .city-steps a span { display: grid; place-items: center; position: absolute; left: 10px; width: 32px; height: 32px; border-radius: 50%; }
-#example .city-steps a:focus-visible::after { inset: -2px; border-radius: 12px; }
-#example .city-steps li { padding: 0; break-inside: avoid; }
-@media (min-width: 960px) {
-    #example .city-steps ol:has(li:nth-child(6)) { columns: 2; column-gap: 40px; }
-}
-[data-theme="idsk"] #example .city-steps wje-accordion-item { margin: 0; }
-[data-theme="idsk"] #example .city-steps wje-accordion-item::part(native) { border: 0; }
-[data-theme="idsk"] #example .city-steps wje-accordion-item::part(headline) { border: 0; outline: 1px solid var(--wje-border-color); outline-offset: -1px; }
-[data-theme="idsk"] #example .city-steps [slot="headline"] { font: inherit; font-weight: var(--wje-font-weight-normal); letter-spacing: .5px; }
-[data-theme="idsk"] #example .city-steps .expanded [slot="headline"] wje-icon { background: var(--wje-color-primary-2); }
-[data-theme="idsk"] #example .city-steps [slot="headline"] wje-icon {
-    color: var(--wje-color-primary-10);
-    border: 2px solid currentColor;
-    border-radius: var(--wje-border-radius-medium);
-}
-[data-theme="idsk"] #example .city-steps wje-progress-bar {
-    padding: 2px;
-    border: 1px solid var(--wje-color-primary-10);
-    border-radius: var(--wje-border-radius-large);
-}
-[data-theme="idsk"] #example .city-steps nav {
-    padding: 8px 18px 18px;
-    color: var(--wje-color-primary-10);
-    background: var(--wje-color-primary-2);
-    border: 2px solid var(--wje-color-primary-10);
-    border-radius: 0 0 10px 10px;
-}
-[data-theme="idsk"] #example .city-steps a:hover { text-decoration: underline; }
-[data-theme="idsk"] #example .city-steps a { text-decoration: none; font-weight: var(--wje-font-weight-normal); color: var(--wje-color-contrast-11); font-size: var(--wje-font-size-medium); line-height: 1.5rem; border-radius: var(--wje-border-radius-large); }
-[data-theme="idsk"] #example .city-steps a span { background: var(--wje-color-primary-10); color: var(--wje-color-white); font-size: 1.1875rem; font-weight: var(--wje-font-weight-bold); }
-[data-theme="idsk"] #example .city-steps [aria-current] { color: var(--wje-color-white); background: var(--wje-color-primary-10); }
-[data-theme="idsk"] #example .city-steps [aria-current] span { background: var(--wje-color-white); color: var(--wje-color-primary-10); }
-[data-theme="idsk"] #example .city-steps li + li { position: relative; }
-[data-theme="idsk"] #example .city-steps li + li::before { content: ""; position: absolute; top: -8px; left: 25px; height: 16px; border-left: 2px solid var(--wje-color-primary-10); }
-[data-theme="idsk"] #example .city-steps li:last-child a { min-height: 58px; }
-[data-theme="idsk"] #example .city-steps li + li:last-child::before { top: 0; left: 10px; height: 0; width: 32px; border-left: none; border-top: 2px solid var(--wje-color-primary-10); }
-@media (min-width: 960px) {
-    [data-theme="idsk"] #example .city-steps ol:has(li:nth-child(6):last-child) li:nth-child(4)::before { content: none; }
-}
-@media (max-width: 760px) {
-    #example .city-steps [slot="headline"] { gap: 15px; }
-    #example .city-steps [slot="headline"] wje-icon { height: 37px; }
-}
 /* Website, file and broadcast links */
 #example .city-links section { display: grid; justify-items: start; gap: 12px; }
 #example .city-links a { font-weight: var(--wje-font-weight-normal); display: inline-flex; align-items: center; gap: 5px; }

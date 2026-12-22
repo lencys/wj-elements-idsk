@@ -4,11 +4,11 @@
     const desks = { registry: 'Matrika', taxes: 'Miestne dane', parking: 'Parkovanie' };
 
     function steps(number) {
-        return window.idskSteps(number, [
-            ['#idsk-3-06', 'Údaje o návšteve'],
-            ['#idsk-3-07', 'Sprievod na úrade'],
-            ['#idsk-3-08', 'Zhrnutie']
-        ]);
+        return `<idsk-stepper current="${number}">
+            <a href="#idsk-3-06">Údaje o návšteve</a>
+            <a href="#idsk-3-07">Sprievod na úrade</a>
+            <a href="#idsk-3-08">Zhrnutie</a>
+        </idsk-stepper>`;
     }
 
     function notice(title, message, type = 'info') {
@@ -186,7 +186,7 @@
         '3.06': {
             full: true,
             title: 'Rezervácia návštevy',
-            uses: 'idsk-error-summary, idsk-notification-banner, wje-accordion, wje-progress-bar, wje-radio-group, wje-divider, wje-input, wje-checkbox, wje-select, wje-textarea, wje-file-upload',
+            uses: 'idsk-error-summary, idsk-notification-banner, idsk-stepper, wje-radio-group, wje-divider, wje-input, wje-checkbox, wje-select, wje-textarea, wje-file-upload',
             html: `<form class="wrap demo-stack visit-form" autocomplete="off" novalidate>
                 ${steps(1)}
                 <div class="pattern-intro">
@@ -258,7 +258,7 @@
         '3.07': {
             full: true,
             title: 'Sprievod na úrade',
-            uses: 'wje-progress-bar, wje-accordion, wje-input, idsk-notification-banner, wje-button',
+            uses: 'idsk-stepper, wje-input, idsk-notification-banner, wje-button',
             html: () => `<form class="wrap demo-stack visit-form" autocomplete="off" novalidate>
                 ${steps(2)}
                 <div class="pattern-intro">
@@ -294,7 +294,7 @@
         '3.08': {
             full: true,
             title: 'Zhrnutie',
-            uses: 'wje-accordion, wje-progress-bar, wje-button, wje-icon',
+            uses: 'idsk-stepper, wje-button, wje-icon',
             html: `<form class="wrap demo-stack visit-form visit-summary">
                 ${steps(3)}
                 <div class="pattern-intro">

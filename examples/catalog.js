@@ -135,7 +135,7 @@ function catalogPage(key) {
                 <h2>Čo sa podarilo vyskladať</h2>
                 <p><a href="#idsk-1-10"><code>idsk-error-summary</code></a> prepojí chyby s poľami. <a href="#idsk-3-02"><code>idsk-title-fields</code></a> pridáva a odoberá riadky s titulmi pred menom a za ním.</p>
                 <p><a href="#idsk-1-13">Omrvinková navigácia</a> v téme IDSK zalamuje dlhé názvy aj na mobile.</p>
-                <p><a href="#idsk-1-14">Informačná lišta</a> používa trvalo otvorený <code>wje-toast</code>. <a href="#idsk-1-15">Spätná väzba</a> spája tlačidlá a textové pole v prvku <code>idsk-feedback-bar</code>. <a href="#idsk-1-26">Krokovník</a> spája ukazovateľ priebehu s akordeónom.</p>
+                <p><a href="#idsk-1-14">Informačná lišta</a> používa trvalo otvorený <code>wje-toast</code>. <a href="#idsk-1-15">Spätná väzba</a> spája tlačidlá a textové pole v prvku <code>idsk-feedback-bar</code>. <a href="#idsk-1-26">Krokovník</a> <code>idsk-stepper</code> vytvorí z odkazov na kroky akordeón s ukazovateľom priebehu.</p>
                 <p><a href="#idsk-1-24">Dialóg</a> používa slovenské tlačidlo v slote hlavičky. <a href="#idsk-1-20">Vysvetlivka</a> a <a href="#idsk-1-23">záložky</a> dopĺňajú obsluhu klávesnice cez udalosti.</p>
                 <p><a href="#idsk-1-28">Tabuľka</a> používa sémantické HTML s hlavičkami stĺpcov a riadkov. Rozloženie zabezpečuje CSS. Štátny znak a logo v päte pochádzajú z predlohy IDSK. Ide o neoficiálnu ukážku.</p>
             </section>` : ''}

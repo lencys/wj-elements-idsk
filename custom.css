@@ -573,20 +573,6 @@ nav > wje-menu {
     --wje-padding-bottom: 0;
     --wje-icon-size: 25px;
 }
-#example .city-steps [slot="headline"] wje-icon { --wje-icon-size: 24px; }
-[data-theme="idsk"] #example .city-steps wje-accordion-item {
-    --wje-accordion-background: var(--wje-color-white);
-    --wje-accordion-content-margin: 0;
-    --wje-accordion-border-radius: var(--wje-border-radius-large);
-    --wje-accordion-background-hover: var(--wje-color-white);
-    --wje-accordion-border-expanded: var(--wje-border-color);
-    --wje-accordion-border-hover: var(--wje-border-color);
-}
-[data-theme="idsk"] #example .city-steps wje-progress-bar {
-    --wje-progress-bar-background-color: var(--wje-color-white);
-    --wje-progress-bar-color: var(--wje-color-primary-10);
-}
-[data-theme="idsk"] #example .city-steps a span { --wje-icon-size: 24px; }
 #example .city-links wje-icon { --wje-icon-size: 25px; }
 [data-theme="idsk"] #example .office-hours wje-button {
     --wje-button-border-width: 0;

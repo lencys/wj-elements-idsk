@@ -25,7 +25,7 @@
 #example[data-page="3.02"] .demo-form { max-width: 740px; }
 #example[data-page="3.02"] wje-input { max-width: 400px; }
 #example .visit-form { padding-block: 40px; gap: var(--wje-spacing-2x-large); }
-#example .visit-form:not(.visit-summary) .city-steps { margin-bottom: var(--wje-spacing-large); }
+#example .visit-form:not(.visit-summary) idsk-stepper { margin-bottom: var(--wje-spacing-large); }
 #example .visit-form .lead { text-wrap: wrap; }
 #example .visit-form .mandatory { padding-block: 8px; }
 #example .visit-form .pattern-options > * + * { margin-top: 0; }
@@ -44,7 +44,7 @@
 #example .visit-summary .visit-secondary { gap: var(--wje-spacing-large); }
 @media (max-width: 729px) {
     #example .visit-form { padding-block: var(--wje-spacing-large); }
-    #example .visit-form:not(.visit-summary) .city-steps { margin-bottom: 0; }
+    #example .visit-form:not(.visit-summary) idsk-stepper { margin-bottom: 0; }
     [data-theme="idsk"] #example .visit-form .mandatory { font-size: .875rem; line-height: 1.25rem; }
     #example .visit-form .visit-actions { margin-top: 10px; }
     #example .visit-summary .visit-secondary { gap: 15px; }

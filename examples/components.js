@@ -71,35 +71,6 @@
         ['Kontakt', 'E-mail alebo telefón']
     ];
 
-    window.idskSteps = function (number, links, expanded = false, completed) {
-        return `
-            <wje-accordion class="city-steps">
-                <wje-accordion-item ${expanded ? 'class="expanded"' : ''}>
-                    <span slot="headline">
-                        <wje-icon name="chevron-down" aria-hidden="true"></wje-icon>
-                        <span>Krok ${number}/${links.length}</span>
-                        <wje-progress-bar aria-label="Priebeh formulára" stroke="10" linecap="round" progress="${Math.round(100 * number / links.length)}"></wje-progress-bar>
-                    </span>
-                    <nav slot="content" aria-label="Kroky formulára">
-                        <strong>Prejsť na krok:</strong>
-                        <ol>
-                            ${links.map(([href, label], index) => {
-                                const last = index === links.length - 1;
-                                const done = completed ? completed[index] : index + 1 < number;
-                                const mark = last ? 'list-details' : done ? 'check' : '';
-                                return `<li>
-                                    <a href="${href}" ${index + 1 === number ? 'aria-current="step"' : ''}>
-                                        <span aria-hidden="true">${mark ? `<wje-icon name="${mark}"></wje-icon>` : index + 1}</span>
-                                        ${label}
-                                    </a>
-                                </li>`;
-                            }).join('')}
-                        </ol>
-                    </nav>
-                </wje-accordion-item>
-            </wje-accordion>`;
-    };
-
     const chapterLinks = `<ul>${visits.map(([title], index) => `<li><a href="#visit-${index}">${title}</a></li>`).join('')}</ul>`;
 
     Object.assign(window.idskPages, {
@@ -488,10 +459,13 @@
             }
         },
         '1.26': {
-            uses: 'wje-accordion, wje-accordion-item, wje-progress-bar, wje-icon, wje-input, wje-button',
+            uses: 'idsk-stepper, wje-input, wje-button',
             html: `
                 <div class="demo-stack">
-                    <div data-steps></div>
+                    <idsk-stepper current="1" expanded>
+                        ${reportSteps.map(([title], index) => `<a href="#report-step-${index}">${title}</a>`).join('')}
+                        <a href="#report-summary">Zhrnutie</a>
+                    </idsk-stepper>
                     <h2 tabindex="-1"></h2>
                     <p>Údaje zostanú iba v tejto ukážke. Medzi krokmi sa môžete voľne presúvať.</p>
                     <div class="demo-form">
@@ -505,21 +479,21 @@
                     </div>
                 </div>`,
             setup(root) {
-                const steps = root.querySelector('[data-steps]');
+                const steps = root.querySelector('idsk-stepper');
                 const heading = root.querySelector('h2');
                 const fields = [...root.querySelectorAll('wje-input')];
                 const summary = root.querySelector('dl');
                 const prev = root.querySelector('[data-prev]');
                 const next = root.querySelector('[data-next]');
-                const links = reportSteps.map(([title], index) => ['#report-step-' + index, title]);
-                links.push(['#report-summary', 'Zhrnutie']);
+                const links = [...steps.querySelectorAll('a')];
                 let current = 0;
 
                 function show(index, first = false) {
                     current = index;
-                    const completed = fields.map(field => !!field.value.trim());
-                    steps.innerHTML = window.idskSteps(index + 1, links, first, completed);
-                    heading.textContent = links[index][1];
+                    steps.completed = fields.map(field => !!field.value.trim());
+                    steps.setAttribute('current', index + 1);
+                    if (!first) steps.removeAttribute('expanded');
+                    heading.textContent = links[index].textContent;
                     fields.forEach((field, i) => field.hidden = i !== index);
                     prev.hidden = index === 0;
                     next.hidden = index === fields.length;
@@ -540,7 +514,7 @@
                     const link = event.target.closest('a');
                     if (!link) return;
                     event.preventDefault();
-                    show(links.findIndex(([hash]) => hash === link.hash));
+                    show(links.indexOf(link));
                 });
                 next.addEventListener('click', () => show(current + 1));
                 prev.addEventListener('click', () => show(current - 1));

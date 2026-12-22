@@ -96,7 +96,19 @@ For example, the primary button uses the theme color and a few host-specific set
 
 ### Using the IDSK elements
 
-Load [idsk-elements.js](examples/idsk-elements.js) before the scripts for the [header bar](examples/header-bar.js), [feedback bar](examples/feedback.js) and [notification banner](examples/notification.js). It registers the error summary and title fields and resolves the local styles relative to the script URL. All five elements use open shadow roots and inherit the WJ tokens from the page.
+Load [idsk-elements.js](examples/idsk-elements.js) before the scripts for the [header bar](examples/header-bar.js), [feedback bar](examples/feedback.js), [notification banner](examples/notification.js) and [stepper](examples/stepper.js). It registers the error summary and title fields and resolves the local styles relative to the script URL. All six elements use open shadow roots and inherit the WJ tokens from the page.
+
+Give `idsk-stepper` one link per step, ending with the summary. Set `current` to the step number, starting at 1. Add `expanded` to open the list. The component renders the WJ accordion, progress bar and step markers in its shadow root. The links keep their native navigation and click handlers.
+
+```html
+<idsk-stepper current="2" expanded>
+    <a href="#idsk-3-06">Údaje o návšteve</a>
+    <a href="#idsk-3-07">Sprievod na úrade</a>
+    <a href="#idsk-3-08">Zhrnutie</a>
+</idsk-stepper>
+```
+
+By default, earlier steps are marked complete. For a form that allows skipping steps, set the element's `completed` property to an array of booleans in step order, as in the [six-step example](examples/components.js).
 
 Use the default slot of `idsk-notification-banner` for the heading, description and optional link or list. The component renders the persistent WJ toast and icon internally. Set `type` to `info`, `success`, `warning` or `error`.
 
