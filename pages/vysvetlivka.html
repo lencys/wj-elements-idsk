@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="sk-sk" data-theme="idsk">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Vysvetlivka | Lipový Brod | Ukážka WJ Elements</title>
+        <link rel="icon" href="data:,">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wj-elements@0.14.0/dist/styles.css">
+        <link rel="stylesheet" href="../css/light.css">
+        <link rel="stylesheet" href="../assets/fonts.css">
+        <link rel="stylesheet" href="../css/styles.css">
+        <link rel="stylesheet" href="../css/custom.css">
+
+        <script defer src="../components/wj.js"></script>
+        <script defer src="../components/base.js"></script>
+        <script defer src="../components/idsk-header-bar/header-bar.js"></script>
+        <script defer src="../components/idsk-feedback-bar/feedback-bar.js"></script>
+        <script defer src="../components/idsk-header/header.js"></script>
+        <script defer src="../components/idsk-footer/footer.js"></script>
+        <script defer src="../scripts/vysvetlivka.js"></script>
+    </head>
+    <body>
+        <a class="skip" href="#obsah"><span>Preskočiť na hlavný obsah</span></a>
+        <idsk-header active="komponenty.html"></idsk-header>
+        <main id="obsah" tabindex="-1">
+            <div id="example" data-page="1.20">
+                <div class="wrap example-heading">
+                    <wje-breadcrumbs aria-label="Poloha na stránke">
+                        <wje-breadcrumb href="../index.html">Domov</wje-breadcrumb>
+                        <wje-breadcrumb href="katalog.html">Ukážky IDSK</wje-breadcrumb>
+                        <wje-breadcrumb href="komponenty.html">Komponenty</wje-breadcrumb>
+                        <wje-breadcrumb aria-current="page">Vysvetlivka</wje-breadcrumb>
+                    </wje-breadcrumbs>
+                    <h1 tabindex="-1">Vysvetlivka</h1>
+                </div>
+                <div id="example-body" class="wrap">
+                    <div class="demo-stack parking-tips">
+                        <h2>Parkovacie karty</h2>
+                        <p>Vyberte si kartu podľa toho, kde bývate a pre koho chcete parkovanie vybaviť.</p>
+
+                        <div>
+                            <strong>Rezidentská karta</strong>
+                            <wje-popup manual placement="bottom" offset="6">
+                                <wje-button
+                                    slot="anchor"
+                                    fill="link"
+                                    color="primary"
+                                    label="Vysvetlenie – Rezidentská karta"
+                                    aria-expanded="false"
+                                    aria-controls="tip-0"
+                                >
+                                    <wje-icon slot="icon-only" name="info-circle" aria-hidden="true"></wje-icon>
+                                </wje-button>
+                                <span slot="arrow"></span>
+                                <p id="tip-0" role="tooltip">Pre obyvateľov s trvalým pobytom v parkovacej zóne.</p>
+                            </wje-popup>
+                        </div>
+                        <div>
+                            <strong>Návštevnícka karta</strong>
+                            <wje-popup manual placement="top" offset="6">
+                                <wje-button
+                                    slot="anchor"
+                                    fill="link"
+                                    color="primary"
+                                    label="Vysvetlenie – Návštevnícka karta"
+                                    aria-expanded="false"
+                                    aria-controls="tip-1"
+                                >
+                                    <wje-icon slot="icon-only" name="info-circle" aria-hidden="true"></wje-icon>
+                                </wje-button>
+                                <span slot="arrow"></span>
+                                <p id="tip-1" role="tooltip">Umožní vašej návšteve zaparkovať v zóne pri vašom dome.</p>
+                            </wje-popup>
+                        </div>
+                        <div>
+                            <strong>Abonentská karta</strong>
+                            <wje-popup manual placement="left" offset="6">
+                                <wje-button
+                                    slot="anchor"
+                                    fill="link"
+                                    color="primary"
+                                    label="Vysvetlenie – Abonentská karta"
+                                    aria-expanded="false"
+                                    aria-controls="tip-2"
+                                >
+                                    <wje-icon slot="icon-only" name="info-circle" aria-hidden="true"></wje-icon>
+                                </wje-button>
+                                <span slot="arrow"></span>
+                                <p id="tip-2" role="tooltip">
+                                    Pre ľudí, ktorí majú v zóne prevádzku alebo tam pracujú.
+                                </p>
+                            </wje-popup>
+                        </div>
+                        <div>
+                            <strong>Karta opatrovateľa</strong>
+                            <wje-popup manual placement="right" offset="6">
+                                <wje-button
+                                    slot="anchor"
+                                    fill="link"
+                                    color="primary"
+                                    label="Vysvetlenie – Karta opatrovateľa"
+                                    aria-expanded="false"
+                                    aria-controls="tip-3"
+                                >
+                                    <wje-icon slot="icon-only" name="info-circle" aria-hidden="true"></wje-icon>
+                                </wje-button>
+                                <span slot="arrow"></span>
+                                <p id="tip-3" role="tooltip">
+                                    Pre ľudí, ktorí pravidelne dochádzajú za osobou odkázanou na pomoc.
+                                </p>
+                            </wje-popup>
+                        </div>
+                        <div>
+                            <strong>Sezónna karta (pripravujeme)</strong>
+                            <wje-button
+                                disabled
+                                fill="link"
+                                color="primary"
+                                label="Vysvetlenie k sezónnej karte zatiaľ nie je dostupné"
+                            >
+                                <wje-icon slot="icon-only" name="info-circle" aria-hidden="true"></wje-icon>
+                            </wje-button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <aside id="example-notes" class="wrap" aria-label="Technické údaje ukážky">
+                <strong>1.20 · Vysvetlivka</strong>
+                <span>wje-popup, wje-button, wje-icon</span>
+                <a href="komponenty.html">Komponenty</a>
+                <a href="oddelovac.html">Ďalej · Oddeľovač</a>
+            </aside>
+        </main>
+        <idsk-footer></idsk-footer>
+    </body>
+</html>

@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="sk-sk" data-theme="idsk">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Šablóny stránok | Lipový Brod | Ukážka WJ Elements</title>
+        <link rel="icon" href="data:,">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wj-elements@0.14.0/dist/styles.css">
+        <link rel="stylesheet" href="../css/light.css">
+        <link rel="stylesheet" href="../assets/fonts.css">
+        <link rel="stylesheet" href="../css/styles.css">
+        <link rel="stylesheet" href="../css/custom.css">
+
+        <script defer src="../components/wj.js"></script>
+        <script defer src="../components/base.js"></script>
+        <script defer src="../components/idsk-header-bar/header-bar.js"></script>
+        <script defer src="../components/idsk-feedback-bar/feedback-bar.js"></script>
+        <script defer src="../components/idsk-header/header.js"></script>
+        <script defer src="../components/idsk-footer/footer.js"></script>
+        <script defer src="../scripts/catalog.js"></script>
+    </head>
+    <body>
+        <a class="skip" href="#obsah"><span>Preskočiť na hlavný obsah</span></a>
+        <idsk-header active="sablony.html"></idsk-header>
+        <main id="obsah" tabindex="-1">
+            <div id="example" data-page="sablony">
+                <div class="wrap example-heading">
+                    <wje-breadcrumbs aria-label="Poloha na stránke">
+                        <wje-breadcrumb href="../index.html">Domov</wje-breadcrumb>
+                        <wje-breadcrumb href="katalog.html">Ukážky IDSK</wje-breadcrumb>
+                        <wje-breadcrumb aria-current="page">Šablóny stránok</wje-breadcrumb>
+                    </wje-breadcrumbs>
+                    <h1 tabindex="-1">Šablóny stránok</h1>
+                </div>
+                <div id="example-body" class="wrap">
+                    <div class="demo-stack">
+                        <div class="demo-row">
+                            <a href="../index.html">Úvod so službami</a>
+                            <a href="matrika.html">Podstránka služby</a>
+                            <a href="podnet.html">Podnet s prílohou</a>
+                            <a href="podnety.html">Zoznam podnetov</a>
+                        </div>
+
+                        <p class="lead">Mestský portál, elektronická služba, vyhlásenie a chybová stránka.</p>
+                        <div class="demo-row catalog-tools">
+                            <wje-input
+                                variant="standard"
+                                label="Vyhľadať ukážku"
+                                placeholder="Napríklad akordeón alebo 1.12"
+                                autocomplete="off"
+                            ></wje-input>
+                            <a href="styly.html">Štýly a ikony</a>
+                            <a href="rozdiely.html">Rozdiely oproti IDSK</a>
+                        </div>
+                        <p role="status" hidden></p>
+                        <section class="catalog-list">
+                            <ul>
+                                <li>
+                                    <a href="menu.html">
+                                        <span>3.01</span>
+                                        Bočné menu hlavičky
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="tituly.html">
+                                        <span>3.02</span>
+                                        Pridávanie a odoberanie polí
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="cookies.html">
+                                        <span>3.03</span>
+                                        Nastavenia cookies
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="chyba-404.html">
+                                        <span>3.04</span>
+                                        Chyba 404
+                                    </a>
+                                    <a href="chyba-sluzby.html">Chyba 404 v službe</a>
+                                </li>
+                                <li>
+                                    <a href="odoslane.html">
+                                        <span>3.05</span>
+                                        Úspešné odoslanie
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="rezervacia.html">
+                                        <span>3.06</span>
+                                        Formulárová strana
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="sprievod.html">
+                                        <span>3.07</span>
+                                        Dynamický krok bez obsahu
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="kontrola.html">
+                                        <span>3.08</span>
+                                        Zhrnutie
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="portal.html">
+                                        <span>3.09</span>
+                                        Domovská stránka
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="pristupnost.html">
+                                        <span>3.10</span>
+                                        Vyhlásenie o prístupnosti
+                                    </a>
+                                </li>
+                            </ul>
+                        </section>
+                    </div>
+                </div>
+            </div>
+        </main>
+        <idsk-footer></idsk-footer>
+    </body>
+</html>

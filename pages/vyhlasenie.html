@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="sk-sk" data-theme="idsk">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Vyhlásenie | Lipový Brod | Ukážka WJ Elements</title>
+        <link rel="icon" href="data:,">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wj-elements@0.14.0/dist/styles.css">
+        <link rel="stylesheet" href="../css/light.css">
+        <link rel="stylesheet" href="../assets/fonts.css">
+        <link rel="stylesheet" href="../css/styles.css">
+        <link rel="stylesheet" href="../css/custom.css">
+
+        <script defer src="../components/wj.js"></script>
+        <script defer src="../components/base.js"></script>
+        <script defer src="../components/idsk-header-bar/header-bar.js"></script>
+        <script defer src="../components/idsk-feedback-bar/feedback-bar.js"></script>
+        <script defer src="../components/idsk-header/header.js"></script>
+        <script defer src="../components/idsk-footer/footer.js"></script>
+        <script defer src="../scripts/forms.js"></script>
+        <script defer src="../scripts/vyhlasenie.js"></script>
+    </head>
+    <body>
+        <a class="skip" href="#obsah"><span>Preskočiť na hlavný obsah</span></a>
+        <idsk-header active="vzory.html"></idsk-header>
+        <main id="obsah" tabindex="-1">
+            <div id="example" data-page="2.16">
+                <div class="wrap example-heading">
+                    <wje-breadcrumbs aria-label="Poloha na stránke">
+                        <wje-breadcrumb href="../index.html">Domov</wje-breadcrumb>
+                        <wje-breadcrumb href="katalog.html">Ukážky IDSK</wje-breadcrumb>
+                        <wje-breadcrumb href="vzory.html">Vzory</wje-breadcrumb>
+                        <wje-breadcrumb aria-current="page">Vyhlásenie</wje-breadcrumb>
+                    </wje-breadcrumbs>
+                    <h1 tabindex="-1">Vyhlásenie</h1>
+                </div>
+                <div id="example-body" class="wrap">
+                    <form class="demo-form pattern-form" autocomplete="off" novalidate>
+                        <div class="pattern-group">
+                            <wje-checkbox
+                                name="confirmed"
+                                value="yes"
+                                required
+                                message-valuemissing="Pred potvrdením označte, že ste skontrolovali údaje."
+                            >
+                                <span>
+                                    Skontroloval som údaje o poškodení lavičky a potvrdzujem ich správnosť. Rozumiem, že
+                                    v tejto ukážke sa podnet mestu neodošle.
+                                </span>
+                                <span class="pattern-required" aria-hidden="true">*</span>
+                                <div slot="error" role="alert"></div>
+                            </wje-checkbox>
+                            <p role="alert" hidden tabindex="-1"></p>
+                        </div>
+                        <div class="demo-row">
+                            <wje-button type="submit" color="primary">Potvrdiť vyhlásenie</wje-button>
+                            <wje-button type="reset" fill="link" color="primary">Vymazať</wje-button>
+                        </div>
+                        <p class="pattern-result" role="status" hidden></p>
+                    </form>
+                </div>
+            </div>
+            <aside id="example-notes" class="wrap" aria-label="Technické údaje ukážky">
+                <strong>2.16 · Vyhlásenie</strong>
+                <span>wje-checkbox, wje-button</span>
+                <a href="vzory.html">Vzory</a>
+                <a href="katalog.html">Všetky ukážky</a>
+            </aside>
+        </main>
+        <idsk-footer></idsk-footer>
+    </body>
+</html>

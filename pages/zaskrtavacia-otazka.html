@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="sk-sk" data-theme="idsk">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Zaškrtávacia otázka | Lipový Brod | Ukážka WJ Elements</title>
+        <link rel="icon" href="data:,">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wj-elements@0.14.0/dist/styles.css">
+        <link rel="stylesheet" href="../css/light.css">
+        <link rel="stylesheet" href="../assets/fonts.css">
+        <link rel="stylesheet" href="../css/styles.css">
+        <link rel="stylesheet" href="../css/custom.css">
+
+        <script defer src="../components/wj.js"></script>
+        <script defer src="../components/base.js"></script>
+        <script defer src="../components/idsk-header-bar/header-bar.js"></script>
+        <script defer src="../components/idsk-feedback-bar/feedback-bar.js"></script>
+        <script defer src="../components/idsk-header/header.js"></script>
+        <script defer src="../components/idsk-footer/footer.js"></script>
+        <script defer src="../scripts/forms.js"></script>
+        <script defer src="../scripts/zaskrtavacia-otazka.js"></script>
+    </head>
+    <body>
+        <a class="skip" href="#obsah"><span>Preskočiť na hlavný obsah</span></a>
+        <idsk-header active="vzory.html"></idsk-header>
+        <main id="obsah" tabindex="-1">
+            <div id="example" data-page="2.05">
+                <div class="wrap example-heading">
+                    <wje-breadcrumbs aria-label="Poloha na stránke">
+                        <wje-breadcrumb href="../index.html">Domov</wje-breadcrumb>
+                        <wje-breadcrumb href="katalog.html">Ukážky IDSK</wje-breadcrumb>
+                        <wje-breadcrumb href="vzory.html">Vzory</wje-breadcrumb>
+                        <wje-breadcrumb aria-current="page">Zaškrtávacia otázka</wje-breadcrumb>
+                    </wje-breadcrumbs>
+                    <h1 tabindex="-1">Zaškrtávacia otázka</h1>
+                </div>
+                <div id="example-body" class="wrap">
+                    <form class="demo-form pattern-form" autocomplete="off" novalidate>
+                        <div class="pattern-group">
+                            <div class="pattern-intro">
+                                <h2 id="waste">
+                                    Ktoré termíny odvozu vás zaujímajú?
+                                    <span class="pattern-required" aria-hidden="true">*</span>
+                                    <wje-tooltip
+                                        placement="bottom"
+                                        offset="8"
+                                        content="Termíny platia pre Lipovú ulicu."
+                                    >
+                                        <wje-icon
+                                            slot="anchor"
+                                            name="info-circle"
+                                            tabindex="0"
+                                            aria-label="Termíny platia pre Lipovú ulicu."
+                                        ></wje-icon>
+                                    </wje-tooltip>
+                                </h2>
+                                <p id="waste-hint">Môžete vybrať viac možností.</p>
+                            </div>
+                            <div
+                                class="pattern-group"
+                                role="group"
+                                aria-labelledby="waste"
+                                aria-describedby="waste-hint"
+                                data-error="Vyberte aspoň jeden druh odpadu."
+                            >
+                                <wje-checkbox name="waste" value="Papier v pondelok">
+                                    Papier
+                                    <wje-tooltip
+                                        placement="bottom"
+                                        offset="8"
+                                        content="Modrá nádoba na papier a kartón."
+                                    >
+                                        <wje-icon
+                                            slot="anchor"
+                                            name="info-circle"
+                                            tabindex="0"
+                                            aria-label="Modrá nádoba na papier a kartón."
+                                        ></wje-icon>
+                                    </wje-tooltip>
+                                </wje-checkbox>
+                                <wje-checkbox name="waste" value="Plasty v stredu">
+                                    Plasty a kovy
+                                    <wje-tooltip
+                                        placement="bottom"
+                                        offset="8"
+                                        content="Žltá nádoba na obaly a plechovky."
+                                    >
+                                        <wje-icon
+                                            slot="anchor"
+                                            name="info-circle"
+                                            tabindex="0"
+                                            aria-label="Žltá nádoba na obaly a plechovky."
+                                        ></wje-icon>
+                                    </wje-tooltip>
+                                </wje-checkbox>
+                            </div>
+                            <p role="alert" hidden tabindex="-1"></p>
+                        </div>
+                        <div class="demo-row">
+                            <wje-button type="submit" color="primary">Zobraziť termíny</wje-button>
+                            <wje-button type="reset" fill="link" color="primary">Vymazať</wje-button>
+                        </div>
+                        <p class="pattern-result" role="status" hidden></p>
+                    </form>
+                </div>
+            </div>
+            <aside id="example-notes" class="wrap" aria-label="Technické údaje ukážky">
+                <strong>2.05 · Zaškrtávacia otázka</strong>
+                <span>wje-checkbox, wje-tooltip, wje-icon, wje-button</span>
+                <a href="vzory.html">Vzory</a>
+                <a href="skupina-poli.html">Ďalej · Skupina vstupných polí</a>
+            </aside>
+        </main>
+        <idsk-footer></idsk-footer>
+    </body>
+</html>

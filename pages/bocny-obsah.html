@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="sk-sk" data-theme="idsk">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Bočný obsah | Lipový Brod | Ukážka WJ Elements</title>
+        <link rel="icon" href="data:,">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wj-elements@0.14.0/dist/styles.css">
+        <link rel="stylesheet" href="../css/light.css">
+        <link rel="stylesheet" href="../assets/fonts.css">
+        <link rel="stylesheet" href="../css/styles.css">
+        <link rel="stylesheet" href="../css/custom.css">
+
+        <script defer src="../components/wj.js"></script>
+        <script defer src="../components/base.js"></script>
+        <script defer src="../components/idsk-header-bar/header-bar.js"></script>
+        <script defer src="../components/idsk-feedback-bar/feedback-bar.js"></script>
+        <script defer src="../components/idsk-header/header.js"></script>
+        <script defer src="../components/idsk-footer/footer.js"></script>
+        <script defer src="../scripts/bocny-obsah.js"></script>
+    </head>
+    <body>
+        <a class="skip" href="#obsah"><span>Preskočiť na hlavný obsah</span></a>
+        <idsk-header active="komponenty.html"></idsk-header>
+        <main id="obsah" tabindex="-1">
+            <div id="example" data-page="1.32">
+                <div class="wrap example-heading">
+                    <wje-breadcrumbs aria-label="Poloha na stránke">
+                        <wje-breadcrumb href="../index.html">Domov</wje-breadcrumb>
+                        <wje-breadcrumb href="katalog.html">Ukážky IDSK</wje-breadcrumb>
+                        <wje-breadcrumb href="komponenty.html">Komponenty</wje-breadcrumb>
+                        <wje-breadcrumb aria-current="page">Bočný obsah</wje-breadcrumb>
+                    </wje-breadcrumbs>
+                    <h1 tabindex="-1">Bočný obsah</h1>
+                </div>
+                <div id="example-body" class="wrap">
+                    <div class="city-contents">
+                        <div class="contents-side">
+                            <nav aria-label="Obsah stránky">
+                                <h2>Obsah stránky</h2>
+                                <ul>
+                                    <li><a href="#visit-0">Pred návštevou</a></li>
+                                    <li><a href="#visit-1">Kedy prísť</a></li>
+                                    <li><a href="#visit-2">Ako sa k nám dostanete</a></li>
+                                </ul>
+                            </nav>
+                            <wje-accordion>
+                                <wje-accordion-item>
+                                    <span slot="headline">
+                                        <strong>Obsah stránky</strong>
+                                        <span>Pred návštevou</span>
+                                    </span>
+                                    <wje-icon slot="toggle" aria-hidden="true" name="chevron-down"></wje-icon>
+                                    <nav slot="content" aria-label="Obsah stránky">
+                                        <ul>
+                                            <li><a href="#visit-0">Pred návštevou</a></li>
+                                            <li><a href="#visit-1">Kedy prísť</a></li>
+                                            <li><a href="#visit-2">Ako sa k nám dostanete</a></li>
+                                        </ul>
+                                    </nav>
+                                </wje-accordion-item>
+                            </wje-accordion>
+                        </div>
+                        <div class="demo-stack">
+                            <section class="demo-stack">
+                                <h2 id="visit-0" tabindex="-1">Pred návštevou</h2>
+                                <p>
+                                    Vyberte si službu a pozrite si zoznam dokladov. Na bežné vybavenie si nemusíte
+                                    rezervovať termín.
+                                </p>
+                                <a href="../index.html#sluzby">Vybrať službu</a>
+                            </section>
+                            <wje-divider></wje-divider>
+                            <section class="demo-stack">
+                                <h2 id="visit-1" tabindex="-1">Kedy prísť</h2>
+                                <p>V stredu je úrad otvorený až do 17.00. Vo štvrtok je nestránkový deň.</p>
+                                <a href="../index.html#hodiny">Úradné hodiny</a>
+                            </section>
+                            <wje-divider></wje-divider>
+                            <section class="demo-stack">
+                                <h2 id="visit-2" tabindex="-1">Ako sa k nám dostanete</h2>
+                                <p>
+                                    Radnicu nájdete na Lipovom námestí 1. Bezbariérový vchod je zo strany parku.
+                                    Informačný pult je na prízemí oproti hlavnému vchodu.
+                                </p>
+                                <a href="../index.html#kontakt">Kontakt na úrad</a>
+                            </section>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <aside id="example-notes" class="wrap" aria-label="Technické údaje ukážky">
+                <strong>1.32 · Bočný obsah</strong>
+                <span>HTML nav, wje-accordion, wje-accordion-item, wje-divider</span>
+                <a href="komponenty.html">Komponenty</a>
+                <a href="katalog.html">Všetky ukážky</a>
+            </aside>
+        </main>
+        <idsk-footer></idsk-footer>
+    </body>
+</html>

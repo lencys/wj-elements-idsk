@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="sk-sk" data-theme="idsk">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Zhrnutie | Lipový Brod | Ukážka WJ Elements</title>
+        <link rel="icon" href="data:,">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wj-elements@0.14.0/dist/styles.css">
+        <link rel="stylesheet" href="../css/light.css">
+        <link rel="stylesheet" href="../assets/fonts.css">
+        <link rel="stylesheet" href="../css/styles.css">
+        <link rel="stylesheet" href="../css/custom.css">
+
+        <script defer src="../components/wj.js"></script>
+        <script defer src="../components/base.js"></script>
+        <script defer src="../components/idsk-header-bar/header-bar.js"></script>
+        <script defer src="../components/idsk-feedback-bar/feedback-bar.js"></script>
+        <script defer src="../components/idsk-header/header.js"></script>
+        <script defer src="../components/idsk-footer/footer.js"></script>
+        <script defer src="../components/idsk-stepper/stepper.js"></script>
+        <script defer src="../scripts/session.js"></script>
+        <script defer src="../scripts/reservation.js"></script>
+        <script defer src="../scripts/kontrola.js"></script>
+    </head>
+    <body>
+        <a class="skip" href="#obsah"><span>Preskočiť na hlavný obsah</span></a>
+        <idsk-header active="sablony.html"></idsk-header>
+        <main id="obsah" tabindex="-1">
+            <div id="example" data-page="3.08" class="template">
+                <div id="example-body">
+                    <form class="wrap demo-stack visit-form visit-summary">
+                        <idsk-stepper current="3">
+                            <a href="rezervacia.html">Údaje o návšteve</a>
+                            <a href="sprievod.html">Sprievod na úrade</a>
+                            <a href="kontrola.html">Zhrnutie</a>
+                        </idsk-stepper>
+                        <div class="pattern-intro">
+                            <h1 tabindex="-1">Zhrnutie</h1>
+                            <p class="lead">
+                                Skontrolujte údaje pred odoslaním.
+                                <span data-preview hidden>
+                                    Ukážka s
+                                    <a href="rezervacia.html">možnosťou úprav</a>
+                                    .
+                                </span>
+                            </p>
+                        </div>
+                        <section>
+                            <div class="pattern-heading">
+                                <h2>Údaje o návšteve</h2>
+                                <a href="rezervacia.html" aria-label="Upraviť návštevu">Upraviť</a>
+                            </div>
+                            <dl class="pattern-summary">
+                                <dt>Oddelenie</dt>
+                                <dd data-value="desk"></dd>
+                                <dt>Termín</dt>
+                                <dd data-value="time"></dd>
+                                <dt>Meno a priezvisko</dt>
+                                <dd data-value="person"></dd>
+                                <dt>Bezbariérový vstup</dt>
+                                <dd data-value="access"></dd>
+                                <dt>Poznámka</dt>
+                                <dd data-value="note"></dd>
+                            </dl>
+                        </section>
+                        <section>
+                            <div class="pattern-heading">
+                                <h2>Sprievod</h2>
+                                <a href="sprievod.html" aria-label="Upraviť sprievod">Upraviť</a>
+                            </div>
+                            <dl class="pattern-summary">
+                                <dt>Sprevádzajúca osoba</dt>
+                                <dd data-value="guest"></dd>
+                            </dl>
+                        </section>
+                        <section>
+                            <div class="pattern-heading">
+                                <h2>Prílohy</h2>
+                                <a href="rezervacia.html" aria-label="Upraviť prílohy">Upraviť</a>
+                            </div>
+                            <dl class="pattern-summary">
+                                <dt>Fotografia</dt>
+                                <dd data-photo>
+                                    <span>Bez prílohy</span>
+                                    <a download="lipovy-brod.webp" href="../assets/lipovy-brod.webp" hidden>
+                                        <wje-icon name="download"></wje-icon>
+                                        <span>lipovy-brod.webp</span>
+                                    </a>
+                                </dd>
+                            </dl>
+                        </section>
+                        <p class="errors" role="alert" hidden tabindex="-1"></p>
+                        <div class="demo-row visit-actions">
+                            <div class="pattern-navigation">
+                                <wje-button color="primary" fill="outline" href="sprievod.html">
+                                    <wje-icon name="arrow-left" slot="start"></wje-icon>
+                                    Späť
+                                </wje-button>
+                                <wje-button color="primary" type="submit">
+                                    Odoslať
+                                    <wje-icon name="send" slot="end"></wje-icon>
+                                </wje-button>
+                            </div>
+                            <div class="demo-row visit-secondary">
+                                <wje-button color="primary" type="button" fill="outline" data-save>
+                                    <wje-icon name="device-floppy" slot="start"></wje-icon>
+                                    Uložiť rozpracované
+                                </wje-button>
+                                <wje-button color="danger" type="button" fill="outline" data-cancel>
+                                    <wje-icon slot="start" name="trash"></wje-icon>
+                                    Zahodiť
+                                </wje-button>
+                            </div>
+                        </div>
+                        <p role="status" hidden></p>
+                    </form>
+                    <p role="alert" tabindex="-1" hidden data-storage-error>
+                        Údaje sa do tejto karty nepodarilo uložiť. Povoľte úložisko prehliadača alebo skúste menšiu
+                        prílohu.
+                    </p>
+                </div>
+            </div>
+            <aside id="example-notes" class="wrap" aria-label="Technické údaje ukážky">
+                <strong>3.08 · Zhrnutie</strong>
+                <span>idsk-stepper, wje-button, wje-icon</span>
+                <a href="sablony.html">Šablóny stránok</a>
+                <a href="portal.html">Ďalej · Domovská stránka</a>
+            </aside>
+        </main>
+        <idsk-footer></idsk-footer>
+    </body>
+</html>

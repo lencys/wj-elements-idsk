@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="sk-sk" data-theme="idsk">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Nastavenia cookies | Lipový Brod | Ukážka WJ Elements</title>
+        <link rel="icon" href="data:,">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wj-elements@0.14.0/dist/styles.css">
+        <link rel="stylesheet" href="../css/light.css">
+        <link rel="stylesheet" href="../assets/fonts.css">
+        <link rel="stylesheet" href="../css/styles.css">
+        <link rel="stylesheet" href="../css/custom.css">
+
+        <script defer src="../components/wj.js"></script>
+        <script defer src="../components/base.js"></script>
+        <script defer src="../components/idsk-header-bar/header-bar.js"></script>
+        <script defer src="../components/idsk-feedback-bar/feedback-bar.js"></script>
+        <script defer src="../components/idsk-header/header.js"></script>
+        <script defer src="../components/idsk-footer/footer.js"></script>
+        <script defer src="../scripts/session.js"></script>
+        <script defer src="../scripts/cookies.js"></script>
+    </head>
+    <body>
+        <a class="skip" href="#obsah"><span>Preskočiť na hlavný obsah</span></a>
+        <idsk-header active="sablony.html"></idsk-header>
+        <main id="obsah" tabindex="-1">
+            <div id="example" data-page="3.03" class="template">
+                <div class="wrap example-heading">
+                    <wje-breadcrumbs aria-label="Poloha na stránke">
+                        <wje-breadcrumb href="../index.html">Domov</wje-breadcrumb>
+                        <wje-breadcrumb href="katalog.html">Ukážky IDSK</wje-breadcrumb>
+                        <wje-breadcrumb href="sablony.html">Šablóny stránok</wje-breadcrumb>
+                        <wje-breadcrumb aria-current="page">Nastavenia cookies</wje-breadcrumb>
+                    </wje-breadcrumbs>
+                    <h1 tabindex="-1">Nastavenia cookies</h1>
+                </div>
+                <div id="example-body" class="wrap">
+                    <form class="demo-form">
+                        <p class="lead">
+                            Vyberte, ktoré súbory cookies môže mestský portál používať. V tejto ukážke sa voľba uchová
+                            iba do zatvorenia karty. Do prehliadača neukladáme žiadne cookies a návštevnosť nemeriame.
+                        </p>
+                        <p class="mandatory">
+                            Povinné polia sú označené hviezdičkou (
+                            <strong>*</strong>
+                            )
+                        </p>
+                        <section>
+                            <h2>
+                                Nevyhnutné súbory cookies
+                                <span class="required-mark">*</span>
+                            </h2>
+                            <p id="necessary-help">
+                                Tieto súbory umožňujú základné fungovanie portálu. Napríklad pri rezervácii termínu si
+                                vďaka nim portál zapamätá, ktoré oddelenie ste si vybrali v prvom kroku. Počas vypĺňania
+                                žiadosti tak nemusíte svoju voľbu opakovať.
+                            </p>
+                            <wje-checkbox checked disabled aria-describedby="necessary-help">
+                                Prijať zber nevyhnutných súborov cookies
+                            </wje-checkbox>
+                        </section>
+                        <section>
+                            <h2>
+                                Analytické súbory cookies
+                                <small>(nepovinné)</small>
+                            </h2>
+                            <p id="analytics-help">
+                                Pomáhajú nám zistiť, ktoré služby návštevníci hľadajú najčastejšie a kde pri vybavovaní
+                                žiadosti narazia na problém. Môžeme napríklad sledovať, koľko ľudí otvorí formulár na
+                                nahlásenie poruchy a koľkým sa ho podarí dokončiť. Ak veľa návštevníkov skončí pri
+                                pridávaní prílohy, vieme, že treba spresniť pokyny na nahratie súboru.
+                            </p>
+                            <wje-checkbox name="analytics" aria-describedby="analytics-help">
+                                Prijať zber analytických súborov cookies
+                            </wje-checkbox>
+                        </section>
+                        <section>
+                            <h2>
+                                Preferenčné súbory cookies
+                                <small>(nepovinné)</small>
+                            </h2>
+                            <p id="preferences-help">
+                                Umožňujú zapamätať si jazyk portálu alebo zvolený spôsob zobrazenia aktualít. Ak si
+                                napríklad na mobile vyberiete zjednodušené karty bez obrázkov, pri ďalšej návšteve sa
+                                môžu zobraziť rovnako. Bez týchto súborov si nastavenia vyberiete pri každej návšteve.
+                            </p>
+                            <wje-checkbox name="preferences" aria-describedby="preferences-help">
+                                Prijať zber preferenčných súborov cookies
+                            </wje-checkbox>
+                        </section>
+                        <wje-button type="submit" color="primary">
+                            <wje-icon name="device-floppy" slot="start"></wje-icon>
+                            Uložiť nastavenia
+                        </wje-button>
+                        <p role="status"></p>
+                    </form>
+                    <p role="alert" tabindex="-1" hidden data-storage-error>
+                        Údaje sa do tejto karty nepodarilo uložiť. Povoľte úložisko prehliadača alebo skúste menšiu
+                        prílohu.
+                    </p>
+                </div>
+            </div>
+            <aside id="example-notes" class="wrap" aria-label="Technické údaje ukážky">
+                <strong>3.03 · Nastavenia cookies</strong>
+                <span>wje-checkbox, wje-button</span>
+                <a href="sablony.html">Šablóny stránok</a>
+                <a href="chyba-404.html">Ďalej · Chyba 404</a>
+            </aside>
+        </main>
+        <idsk-footer></idsk-footer>
+    </body>
+</html>

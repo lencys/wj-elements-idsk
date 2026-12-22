@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="sk-sk" data-theme="idsk">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Navigácia formulárovými krokmi | Lipový Brod | Ukážka WJ Elements</title>
+        <link rel="icon" href="data:,">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wj-elements@0.14.0/dist/styles.css">
+        <link rel="stylesheet" href="../css/light.css">
+        <link rel="stylesheet" href="../assets/fonts.css">
+        <link rel="stylesheet" href="../css/styles.css">
+        <link rel="stylesheet" href="../css/custom.css">
+
+        <script defer src="../components/wj.js"></script>
+        <script defer src="../components/base.js"></script>
+        <script defer src="../components/idsk-header-bar/header-bar.js"></script>
+        <script defer src="../components/idsk-feedback-bar/feedback-bar.js"></script>
+        <script defer src="../components/idsk-header/header.js"></script>
+        <script defer src="../components/idsk-footer/footer.js"></script>
+        <script defer src="../scripts/kroky.js"></script>
+    </head>
+    <body>
+        <a class="skip" href="#obsah"><span>Preskočiť na hlavný obsah</span></a>
+        <idsk-header active="vzory.html"></idsk-header>
+        <main id="obsah" tabindex="-1">
+            <div id="example" data-page="2.03">
+                <div class="wrap example-heading">
+                    <wje-breadcrumbs aria-label="Poloha na stránke">
+                        <wje-breadcrumb href="../index.html">Domov</wje-breadcrumb>
+                        <wje-breadcrumb href="katalog.html">Ukážky IDSK</wje-breadcrumb>
+                        <wje-breadcrumb href="vzory.html">Vzory</wje-breadcrumb>
+                        <wje-breadcrumb aria-current="page">Navigácia formulárovými krokmi</wje-breadcrumb>
+                    </wje-breadcrumbs>
+                    <h1 tabindex="-1">Navigácia formulárovými krokmi</h1>
+                </div>
+                <div id="example-body" class="wrap">
+                    <div class="demo-form pattern-form">
+                        <section class="pattern-group">
+                            <h2 tabindex="-1">Návšteva klientskeho centra</h2>
+                            <p>Vyskúšajte si výber termínu. Ukážka nevytvára skutočnú rezerváciu.</p>
+                            <wje-radio-group name="service" label="Čo potrebujete vybaviť?" value="Trvalý pobyt">
+                                <wje-radio value="Trvalý pobyt">Trvalý pobyt</wje-radio>
+                                <wje-radio value="Parkovanie">Parkovanie</wje-radio>
+                                <wje-radio value="Matrika">Matrika</wje-radio>
+                            </wje-radio-group>
+                        </section>
+                        <section class="pattern-group" hidden>
+                            <h2 tabindex="-1">Výber termínu</h2>
+                            <wje-radio-group name="time" label="Kedy vám vyhovuje návšteva?" value="pondelok o 9.00">
+                                <wje-radio value="pondelok o 9.00">Pondelok o 9.00</wje-radio>
+                                <wje-radio value="streda o 15.30">Streda o 15.30</wje-radio>
+                                <wje-radio value="piatok o 10.00">Piatok o 10.00</wje-radio>
+                            </wje-radio-group>
+                        </section>
+                        <section class="pattern-group" hidden>
+                            <h2 tabindex="-1">Skontrolujte výber</h2>
+                            <dl class="pattern-summary">
+                                <dt>Služba</dt>
+                                <dd></dd>
+                                <dt>Termín</dt>
+                                <dd></dd>
+                            </dl>
+                        </section>
+                        <div class="pattern-navigation">
+                            <wje-button color="primary" fill="outline">
+                                <wje-icon slot="start" name="arrow-left"></wje-icon>
+                                Späť
+                            </wje-button>
+                            <wje-button color="primary">
+                                Pokračovať
+                                <wje-icon slot="end" name="arrow-right"></wje-icon>
+                            </wje-button>
+                            <wje-button color="primary" hidden>
+                                Odoslať
+                                <wje-icon slot="end" name="send"></wje-icon>
+                            </wje-button>
+                        </div>
+                        <p class="pattern-result" role="status" hidden></p>
+                    </div>
+                </div>
+            </div>
+            <aside id="example-notes" class="wrap" aria-label="Technické údaje ukážky">
+                <strong>2.03 · Navigácia formulárovými krokmi</strong>
+                <span>wje-radio-group, wje-radio, wje-button, wje-icon</span>
+                <a href="vzory.html">Vzory</a>
+                <a href="vyberova-otazka.html">Ďalej · Výberová otázka</a>
+            </aside>
+        </main>
+        <idsk-footer></idsk-footer>
+    </body>
+</html>

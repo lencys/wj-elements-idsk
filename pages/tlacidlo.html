@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="sk-sk" data-theme="idsk">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Tlačidlo | Lipový Brod | Ukážka WJ Elements</title>
+        <link rel="icon" href="data:,">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wj-elements@0.14.0/dist/styles.css">
+        <link rel="stylesheet" href="../css/light.css">
+        <link rel="stylesheet" href="../assets/fonts.css">
+        <link rel="stylesheet" href="../css/styles.css">
+        <link rel="stylesheet" href="../css/custom.css">
+
+        <script defer src="../components/wj.js"></script>
+        <script defer src="../components/base.js"></script>
+        <script defer src="../components/idsk-header-bar/header-bar.js"></script>
+        <script defer src="../components/idsk-feedback-bar/feedback-bar.js"></script>
+        <script defer src="../components/idsk-header/header.js"></script>
+        <script defer src="../components/idsk-footer/footer.js"></script>
+        <script defer src="../scripts/tlacidlo.js"></script>
+    </head>
+    <body>
+        <a class="skip" href="#obsah"><span>Preskočiť na hlavný obsah</span></a>
+        <idsk-header active="komponenty.html"></idsk-header>
+        <main id="obsah" tabindex="-1">
+            <div id="example" data-page="1.03">
+                <div class="wrap example-heading">
+                    <wje-breadcrumbs aria-label="Poloha na stránke">
+                        <wje-breadcrumb href="../index.html">Domov</wje-breadcrumb>
+                        <wje-breadcrumb href="katalog.html">Ukážky IDSK</wje-breadcrumb>
+                        <wje-breadcrumb href="komponenty.html">Komponenty</wje-breadcrumb>
+                        <wje-breadcrumb aria-current="page">Tlačidlo</wje-breadcrumb>
+                    </wje-breadcrumbs>
+                    <h1 tabindex="-1">Tlačidlo</h1>
+                </div>
+                <div id="example-body" class="wrap">
+                    <div class="demo-stack">
+                        <div class="demo-row">
+                            <wje-select variant="standard" label="Veľkosť tlačidiel" placeholder="Veľká">
+                                <wje-option value="large">Veľká</wje-option>
+                                <wje-option value="medium">Stredná</wje-option>
+                                <wje-option value="small">Malá</wje-option>
+                            </wje-select>
+                            <wje-checkbox>Zakázať akcie</wje-checkbox>
+                        </div>
+                        <div class="button-samples demo-stack" data-size="large">
+                            <section data-tone="primary">
+                                <h2>Podnet pre mesto</h2>
+                                <div class="demo-row">
+                                    <wje-button type="button" color="primary">
+                                        <wje-icon slot="start" name="check"></wje-icon>
+                                        Pridať podnet
+                                    </wje-button>
+                                    <wje-button type="button" color="primary" fill="outline">
+                                        Uložiť koncept
+                                        <wje-icon slot="end" name="arrow-right"></wje-icon>
+                                    </wje-button>
+                                    <wje-button type="button" color="primary" fill="link">Späť</wje-button>
+                                    <wje-button type="button" color="primary" fill="link" data-compact>
+                                        Pomoc
+                                    </wje-button>
+                                </div>
+                            </section>
+                            <section data-tone="success">
+                                <h2>Potvrdenie</h2>
+                                <div class="demo-row">
+                                    <wje-button type="button" color="success">
+                                        <wje-icon slot="start" name="check"></wje-icon>
+                                        Potvrdiť termín
+                                    </wje-button>
+                                    <wje-button type="button" color="success" fill="outline">
+                                        Schváliť zmenu
+                                        <wje-icon slot="end" name="arrow-right"></wje-icon>
+                                    </wje-button>
+                                    <wje-button type="button" color="success" fill="link">Súhlasím</wje-button>
+                                    <wje-button type="button" color="success" fill="link" data-compact>
+                                        Prijať
+                                    </wje-button>
+                                </div>
+                            </section>
+                            <section data-tone="danger">
+                                <h2>Odstránenie</h2>
+                                <div class="demo-row">
+                                    <wje-button type="button" color="danger" fill="outline">
+                                        Odstrániť prílohu
+                                        <wje-icon slot="end" name="arrow-right"></wje-icon>
+                                    </wje-button>
+                                    <wje-button type="button" color="danger" fill="link">Zrušiť termín</wje-button>
+                                    <wje-button type="button" color="danger" fill="link" data-compact>
+                                        Vymazať
+                                    </wje-button>
+                                </div>
+                            </section>
+                            <section data-tone="white">
+                                <h2>Na tmavom pozadí</h2>
+                                <div class="demo-row">
+                                    <wje-button type="button" color="primary" fill="link">Kontakt</wje-button>
+                                    <wje-button type="button" color="primary" fill="link" data-compact>
+                                        Úradné hodiny
+                                    </wje-button>
+                                </div>
+                            </section>
+                            <section>
+                                <h2>Iba s ikonou</h2>
+                                <div class="demo-row button-icons">
+                                    <wje-button type="button" color="primary" label="Vyhľadať">
+                                        <wje-icon slot="icon-only" name="search"></wje-icon>
+                                    </wje-button>
+                                    <wje-button type="button" color="primary" fill="outline" label="Upraviť">
+                                        <wje-icon slot="icon-only" name="pencil"></wje-icon>
+                                    </wje-button>
+                                    <wje-button type="button" color="success" fill="outline" label="Potvrdiť">
+                                        <wje-icon slot="icon-only" name="check"></wje-icon>
+                                    </wje-button>
+                                    <wje-button type="button" color="danger" fill="link" label="Odstrániť">
+                                        <wje-icon slot="icon-only" name="trash"></wje-icon>
+                                    </wje-button>
+                                    <wje-button type="button" color="primary" fill="link" label="Zavrieť">
+                                        <wje-icon slot="icon-only" name="x"></wje-icon>
+                                    </wje-button>
+                                </div>
+                            </section>
+                        </div>
+                        <p role="status">
+                            Podržte tlačidlo a pozrite si jeho aktívny stav. V ukážke sa nič neuloží ani neodstráni.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <aside id="example-notes" class="wrap" aria-label="Technické údaje ukážky">
+                <strong>1.03 · Tlačidlo</strong>
+                <span>wje-button, wje-icon, wje-select, wje-option, wje-checkbox</span>
+                <a href="komponenty.html">Komponenty</a>
+                <a href="cookie-lista.html">Ďalej · Oznámenie o používaní cookies</a>
+            </aside>
+        </main>
+        <idsk-footer></idsk-footer>
+    </body>
+</html>

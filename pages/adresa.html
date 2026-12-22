@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="sk-sk" data-theme="idsk">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Adresa | Lipový Brod | Ukážka WJ Elements</title>
+        <link rel="icon" href="data:,">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wj-elements@0.14.0/dist/styles.css">
+        <link rel="stylesheet" href="../css/light.css">
+        <link rel="stylesheet" href="../assets/fonts.css">
+        <link rel="stylesheet" href="../css/styles.css">
+        <link rel="stylesheet" href="../css/custom.css">
+
+        <script defer src="../components/wj.js"></script>
+        <script defer src="../components/base.js"></script>
+        <script defer src="../components/idsk-header-bar/header-bar.js"></script>
+        <script defer src="../components/idsk-feedback-bar/feedback-bar.js"></script>
+        <script defer src="../components/idsk-header/header.js"></script>
+        <script defer src="../components/idsk-footer/footer.js"></script>
+        <script defer src="../scripts/forms.js"></script>
+        <script defer src="../scripts/adresa.js"></script>
+    </head>
+    <body>
+        <a class="skip" href="#obsah"><span>Preskočiť na hlavný obsah</span></a>
+        <idsk-header active="vzory.html"></idsk-header>
+        <main id="obsah" tabindex="-1">
+            <div id="example" data-page="2.07">
+                <div class="wrap example-heading">
+                    <wje-breadcrumbs aria-label="Poloha na stránke">
+                        <wje-breadcrumb href="../index.html">Domov</wje-breadcrumb>
+                        <wje-breadcrumb href="katalog.html">Ukážky IDSK</wje-breadcrumb>
+                        <wje-breadcrumb href="vzory.html">Vzory</wje-breadcrumb>
+                        <wje-breadcrumb aria-current="page">Adresa</wje-breadcrumb>
+                    </wje-breadcrumbs>
+                    <h1 tabindex="-1">Adresa</h1>
+                </div>
+                <div id="example-body" class="wrap">
+                    <form class="demo-form pattern-form" autocomplete="off" novalidate>
+                        <div class="pattern-group">
+                            <h2>Adresa</h2>
+                            <wje-checkbox name="withoutStreet" value="yes">
+                                Moja adresa neobsahuje názov ulice
+                            </wje-checkbox>
+                            <wje-select
+                                name="country"
+                                variant="standard"
+                                label="Krajina"
+                                placeholder="Vyberte možnosť"
+                                required
+                                message-valuemissing="Vyberte krajinu."
+                            >
+                                <wje-icon slot="status-icon" name="alert-triangle" filled aria-hidden="true"></wje-icon>
+                                <wje-option value="Slovensko">Slovensko</wje-option>
+                            </wje-select>
+                            <wje-select
+                                name="town"
+                                variant="standard"
+                                label="Obec"
+                                placeholder="Vyberte možnosť"
+                                required
+                                message-valuemissing="Vyberte obec."
+                            >
+                                <wje-icon slot="status-icon" name="alert-triangle" filled aria-hidden="true"></wje-icon>
+                                <wje-option value="brod">Lipový Brod</wje-option>
+                                <wje-option value="luka">Dolná Lúka</wje-option>
+                                <wje-option value="haj">Zelený Háj</wje-option>
+                            </wje-select>
+                            <wje-input
+                                name="street"
+                                variant="standard"
+                                label="Ulica"
+                                required
+                                placeholder="Napr. Hlavná"
+                                message-valuemissing="Doplňte ulicu."
+                            ></wje-input>
+                            <div class="pattern-pair">
+                                <div class="pattern-field">
+                                    <label for="building-number">
+                                        Súpisné číslo
+                                        <small>(nepovinné)</small>
+                                        <span class="pattern-required" aria-hidden="true" hidden>*</span>
+                                    </label>
+                                    <wje-input
+                                        id="building-number"
+                                        name="number"
+                                        variant="standard"
+                                        aria-label="Súpisné číslo"
+                                        placeholder="Napr. 45"
+                                        message-valuemissing="Doplňte súpisné číslo."
+                                    ></wje-input>
+                                </div>
+                                <wje-input
+                                    name="house"
+                                    variant="standard"
+                                    label="Orientačné číslo"
+                                    required
+                                    placeholder="Napr. 12"
+                                    message-valuemissing="Doplňte orientačné číslo."
+                                ></wje-input>
+                            </div>
+                            <wje-input
+                                name="postcode"
+                                variant="standard"
+                                label="PSČ"
+                                required
+                                placeholder="Napr. 901 11"
+                                maxlength="6"
+                                pattern="[0-9]{3} ?[0-9]{2}"
+                                message="Zadajte päť číslic PSČ, napríklad 123 45."
+                            ></wje-input>
+                            <p role="alert" hidden tabindex="-1"></p>
+                        </div>
+                        <div class="demo-row">
+                            <wje-button type="submit" color="primary">Skontrolovať adresu</wje-button>
+                            <wje-button type="reset" fill="link" color="primary">Vymazať</wje-button>
+                        </div>
+                        <p class="pattern-result" role="status" hidden></p>
+                    </form>
+                </div>
+            </div>
+            <aside id="example-notes" class="wrap" aria-label="Technické údaje ukážky">
+                <strong>2.07 · Adresa</strong>
+                <span>wje-checkbox, wje-select, wje-option, wje-input, wje-icon, wje-button</span>
+                <a href="vzory.html">Vzory</a>
+                <a href="kontaktne-informacie.html">Ďalej · Kontaktné informácie</a>
+            </aside>
+        </main>
+        <idsk-footer></idsk-footer>
+    </body>
+</html>

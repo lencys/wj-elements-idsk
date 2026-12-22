@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="sk-sk" data-theme="idsk">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Päta | Lipový Brod | Ukážka WJ Elements</title>
+        <link rel="icon" href="data:,">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wj-elements@0.14.0/dist/styles.css">
+        <link rel="stylesheet" href="../css/light.css">
+        <link rel="stylesheet" href="../assets/fonts.css">
+        <link rel="stylesheet" href="../css/styles.css">
+        <link rel="stylesheet" href="../css/custom.css">
+
+        <script defer src="../components/wj.js"></script>
+        <script defer src="../components/base.js"></script>
+        <script defer src="../components/idsk-header-bar/header-bar.js"></script>
+        <script defer src="../components/idsk-feedback-bar/feedback-bar.js"></script>
+        <script defer src="../components/idsk-header/header.js"></script>
+        <script defer src="../components/idsk-footer/footer.js"></script>
+        <script defer src="../scripts/pata.js"></script>
+    </head>
+    <body>
+        <a class="skip" href="#obsah"><span>Preskočiť na hlavný obsah</span></a>
+        <idsk-header active="komponenty.html"></idsk-header>
+        <main id="obsah" tabindex="-1">
+            <div id="example" data-page="1.02">
+                <div class="wrap example-heading">
+                    <wje-breadcrumbs aria-label="Poloha na stránke">
+                        <wje-breadcrumb href="../index.html">Domov</wje-breadcrumb>
+                        <wje-breadcrumb href="katalog.html">Ukážky IDSK</wje-breadcrumb>
+                        <wje-breadcrumb href="komponenty.html">Komponenty</wje-breadcrumb>
+                        <wje-breadcrumb aria-current="page">Päta</wje-breadcrumb>
+                    </wje-breadcrumbs>
+                    <h1 tabindex="-1">Päta</h1>
+                </div>
+                <div id="example-body" class="wrap">
+                    <div class="demo-stack">
+                        <div class="demo-row">
+                            <wje-button color="primary" type="button">
+                                <wje-icon slot="start" name="arrow-down"></wje-icon>
+                                Prejsť na pätu stránky
+                            </wje-button>
+                            <wje-select variant="standard" label="Navigácia v päte" placeholder="Zjednodušená">
+                                <wje-option value="0">Bez navigácie</wje-option>
+                                <wje-option value="1">Zjednodušená</wje-option>
+                                <wje-option value="2">Dva stĺpce</wje-option>
+                                <wje-option value="3">Tri stĺpce</wje-option>
+                                <wje-option value="4">Štyri stĺpce</wje-option>
+                            </wje-select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <aside id="example-notes" class="wrap" aria-label="Technické údaje ukážky">
+                <strong>1.02 · Päta</strong>
+                <span>wje-select, wje-option, wje-button, wje-icon</span>
+                <a href="komponenty.html">Komponenty</a>
+                <a href="tlacidlo.html">Ďalej · Tlačidlo</a>
+            </aside>
+        </main>
+        <idsk-footer columns="1"></idsk-footer>
+    </body>
+</html>

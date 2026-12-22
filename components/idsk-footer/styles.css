@@ -1,0 +1,53 @@
+@import "../base.css";
+@import "../identity.css";
+:host footer nav a { color: var(--wje-color-black); font-weight: var(--wje-font-weight-normal); }
+:host footer p { font: inherit; letter-spacing: inherit; }
+:host footer .footer-columns h2 {
+    font: var(--wje-font-weight-bold) var(--wje-font-size-large)/1.625rem var(--wje-font-family);
+    box-shadow: inset 0 -1px var(--wje-color-contrast-7);
+    padding-bottom: 10px;
+}
+
+@media (max-width: 760px) {
+    :host footer { font-size: .875rem; line-height: 1.25rem; }
+    :host footer .footer-columns h2 { font-size: 1.1875rem; line-height: 1.5rem; }
+}
+footer {
+    padding-block: 29px 30px;
+    border-top: 1px solid var(--wje-border-color);
+    background: var(--wje-color-contrast-2);
+}
+footer nav { display: flex; flex-wrap: wrap; gap: 10px 25px; }
+footer a { color: inherit; width: fit-content; }
+.footer-identity { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--wje-spacing-large); margin-top: 40px; }
+.footer-identity p + p { margin-top: 10px; }
+.footer-identity .city-logo { margin-right: 0; min-height: 66px; align-self: start; }
+.footer-columns {
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    gap: 30px;
+    box-shadow: inset 0 -1px var(--wje-color-contrast-7);
+    padding-bottom: var(--wje-spacing-large);
+    margin-bottom: var(--wje-spacing-large);
+}
+.footer-columns > div { display: grid; align-content: start; gap: 10px; }
+.footer-columns a + a { margin-top: 10px; }
+@media (max-width: 760px) {
+    footer nav, .footer-identity { flex-direction: column; align-items: start; }
+    footer nav { row-gap: 25px; }
+    .footer-columns { grid-auto-flow: row; }
+}
+.back-row { display: flex; justify-content: end; padding-top: 5px; }
+
+:host #back-top::part(native) { letter-spacing: .5px; }
+:host #back-top {
+    --wje-color-primary-9: var(--wje-color-primary-10);
+    --wje-icon-size: 25px;
+    --wje-button-border-radius: var(--wje-border-radius-large) var(--wje-border-radius-large) 0 0;
+    --wje-button-border-width: 0;
+    --wje-padding-start: 10px;
+    --wje-padding-end: 15px;
+}
+:host #back-top::part(native) { min-height: 45px; min-width: 127px; gap: 5px; }
+:host #back-top::part(native):hover { text-decoration: none; box-shadow: 0 0 0 3px var(--wje-color-contrast-7); }

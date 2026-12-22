@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="sk-sk" data-theme="idsk">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Paginácia | Lipový Brod | Ukážka WJ Elements</title>
+        <link rel="icon" href="data:,">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wj-elements@0.14.0/dist/styles.css">
+        <link rel="stylesheet" href="../css/light.css">
+        <link rel="stylesheet" href="../assets/fonts.css">
+        <link rel="stylesheet" href="../css/styles.css">
+        <link rel="stylesheet" href="../css/custom.css">
+
+        <script defer src="../components/wj.js"></script>
+        <script defer src="../components/base.js"></script>
+        <script defer src="../components/idsk-header-bar/header-bar.js"></script>
+        <script defer src="../components/idsk-feedback-bar/feedback-bar.js"></script>
+        <script defer src="../components/idsk-header/header.js"></script>
+        <script defer src="../components/idsk-footer/footer.js"></script>
+        <script defer src="../scripts/page-range.js"></script>
+        <script defer src="../scripts/strankovanie.js"></script>
+    </head>
+    <body>
+        <a class="skip" href="#obsah"><span>Preskočiť na hlavný obsah</span></a>
+        <idsk-header active="komponenty.html"></idsk-header>
+        <main id="obsah" tabindex="-1">
+            <div id="example" data-page="1.29">
+                <div class="wrap example-heading">
+                    <wje-breadcrumbs aria-label="Poloha na stránke">
+                        <wje-breadcrumb href="../index.html">Domov</wje-breadcrumb>
+                        <wje-breadcrumb href="katalog.html">Ukážky IDSK</wje-breadcrumb>
+                        <wje-breadcrumb href="komponenty.html">Komponenty</wje-breadcrumb>
+                        <wje-breadcrumb aria-current="page">Paginácia</wje-breadcrumb>
+                    </wje-breadcrumbs>
+                    <h1 tabindex="-1">Paginácia</h1>
+                </div>
+                <div id="example-body" class="wrap">
+                    <div class="demo-stack collection-dates">
+                        <h2 tabindex="-1">Odvoz odpadu v roku 2027</h2>
+                        <p role="status"></p>
+                        <template>
+                            <li><strong></strong></li>
+                        </template>
+                        <ul data-results></ul>
+                        <div class="page-controls">
+                            <wje-pagination total-items="120" page-size="10" aria-label="Stránkovanie">
+                                <wje-icon slot="previous-icon" name="arrow-left" aria-hidden="true"></wje-icon>
+                                <wje-icon slot="next-icon" name="arrow-right" aria-hidden="true"></wje-icon>
+                            </wje-pagination>
+                            <form novalidate>
+                                <label for="jump-page">Vybrať stranu</label>
+                                <wje-input
+                                    variant="standard"
+                                    id="jump-page"
+                                    aria-label="Vybrať stranu"
+                                    inputmode="numeric"
+                                    placeholder="Napr. 7"
+                                >
+                                    <wje-icon
+                                        slot="end"
+                                        name="alert-triangle"
+                                        filled
+                                        aria-hidden="true"
+                                        hidden
+                                    ></wje-icon></wje-input>
+                                <wje-button type="submit" color="primary" fill="outline">Prejsť</wje-button>
+                            </form>
+                            <div>
+                                <label for="collection-count">Zobrazené položky</label>
+                                <wje-select
+                                    variant="standard"
+                                    id="collection-count"
+                                    aria-label="Zobrazené položky"
+                                    value="10"
+                                >
+                                    <wje-option value="5">5</wje-option>
+                                    <wje-option value="10">10</wje-option>
+                                    <wje-option value="20">20</wje-option>
+                                    <wje-option value="30">30</wje-option>
+                                </wje-select>
+                            </div>
+                        </div>
+                        <p role="alert" id="page-error" hidden></p>
+                    </div>
+                </div>
+            </div>
+            <aside id="example-notes" class="wrap" aria-label="Technické údaje ukážky">
+                <strong>1.29 · Paginácia</strong>
+                <span>wje-pagination, wje-input, wje-button, wje-select, wje-option, wje-icon</span>
+                <a href="komponenty.html">Komponenty</a>
+                <a href="spat-hore.html">Ďalej · Tlačidlo Späť hore</a>
+            </aside>
+        </main>
+        <idsk-footer></idsk-footer>
+    </body>
+</html>

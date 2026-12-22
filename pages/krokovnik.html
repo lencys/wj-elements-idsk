@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="sk-sk" data-theme="idsk">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Krokovník | Lipový Brod | Ukážka WJ Elements</title>
+        <link rel="icon" href="data:,">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wj-elements@0.14.0/dist/styles.css">
+        <link rel="stylesheet" href="../css/light.css">
+        <link rel="stylesheet" href="../assets/fonts.css">
+        <link rel="stylesheet" href="../css/styles.css">
+        <link rel="stylesheet" href="../css/custom.css">
+
+        <script defer src="../components/wj.js"></script>
+        <script defer src="../components/base.js"></script>
+        <script defer src="../components/idsk-header-bar/header-bar.js"></script>
+        <script defer src="../components/idsk-feedback-bar/feedback-bar.js"></script>
+        <script defer src="../components/idsk-header/header.js"></script>
+        <script defer src="../components/idsk-footer/footer.js"></script>
+        <script defer src="../components/idsk-stepper/stepper.js"></script>
+        <script defer src="../scripts/krokovnik.js"></script>
+    </head>
+    <body>
+        <a class="skip" href="#obsah"><span>Preskočiť na hlavný obsah</span></a>
+        <idsk-header active="komponenty.html"></idsk-header>
+        <main id="obsah" tabindex="-1">
+            <div id="example" data-page="1.26">
+                <div class="wrap example-heading">
+                    <wje-breadcrumbs aria-label="Poloha na stránke">
+                        <wje-breadcrumb href="../index.html">Domov</wje-breadcrumb>
+                        <wje-breadcrumb href="katalog.html">Ukážky IDSK</wje-breadcrumb>
+                        <wje-breadcrumb href="komponenty.html">Komponenty</wje-breadcrumb>
+                        <wje-breadcrumb aria-current="page">Krokovník</wje-breadcrumb>
+                    </wje-breadcrumbs>
+                    <h1 tabindex="-1">Krokovník</h1>
+                </div>
+                <div id="example-body" class="wrap">
+                    <div class="demo-stack">
+                        <idsk-stepper current="1" expanded>
+                            <a href="#report-step-0">Miesto podnetu</a>
+                            <a href="#report-step-1">Predmet podnetu</a>
+                            <a href="#report-step-2">Opis situácie</a>
+                            <a href="#report-step-3">Čas zistenia</a>
+                            <a href="#report-step-4">Kontakt</a>
+                            <a href="#report-summary">Zhrnutie</a>
+                        </idsk-stepper>
+                        <h2 tabindex="-1"></h2>
+                        <p>Údaje zostanú iba v tejto ukážke. Medzi krokmi sa môžete voľne presúvať.</p>
+                        <div class="demo-form">
+                            <wje-input
+                                id="report-step-0"
+                                variant="standard"
+                                label="Ulica a číslo domu"
+                                hidden
+                            ></wje-input>
+                            <wje-input id="report-step-1" variant="standard" label="Čo sa stalo?" hidden></wje-input>
+                            <wje-input id="report-step-2" variant="standard" label="Podrobnosti" hidden></wje-input>
+                            <wje-input
+                                id="report-step-3"
+                                variant="standard"
+                                label="Kedy ste si problém všimli?"
+                                hidden
+                            ></wje-input>
+                            <wje-input
+                                id="report-step-4"
+                                variant="standard"
+                                label="E-mail alebo telefón"
+                                hidden
+                            ></wje-input>
+                            <dl id="report-summary" hidden>
+                                <dt>Ulica a číslo domu</dt>
+                                <dd></dd>
+                                <dt>Čo sa stalo?</dt>
+                                <dd></dd>
+                                <dt>Podrobnosti</dt>
+                                <dd></dd>
+                                <dt>Kedy ste si problém všimli?</dt>
+                                <dd></dd>
+                                <dt>E-mail alebo telefón</dt>
+                                <dd></dd>
+                            </dl>
+                        </div>
+                        <div class="demo-row">
+                            <wje-button color="primary" fill="outline" data-prev>Späť</wje-button>
+                            <wje-button color="primary" data-next>Pokračovať</wje-button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <aside id="example-notes" class="wrap" aria-label="Technické údaje ukážky">
+                <strong>1.26 · Krokovník</strong>
+                <span>idsk-stepper, wje-input, wje-button</span>
+                <a href="komponenty.html">Komponenty</a>
+                <a href="odkaz.html">Ďalej · Odkaz</a>
+            </aside>
+        </main>
+        <idsk-footer></idsk-footer>
+    </body>
+</html>

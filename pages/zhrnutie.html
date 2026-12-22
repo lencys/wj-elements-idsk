@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="sk-sk" data-theme="idsk">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Sekcia zhrnutie | Lipový Brod | Ukážka WJ Elements</title>
+        <link rel="icon" href="data:,">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wj-elements@0.14.0/dist/styles.css">
+        <link rel="stylesheet" href="../css/light.css">
+        <link rel="stylesheet" href="../assets/fonts.css">
+        <link rel="stylesheet" href="../css/styles.css">
+        <link rel="stylesheet" href="../css/custom.css">
+
+        <script defer src="../components/wj.js"></script>
+        <script defer src="../components/base.js"></script>
+        <script defer src="../components/idsk-header-bar/header-bar.js"></script>
+        <script defer src="../components/idsk-feedback-bar/feedback-bar.js"></script>
+        <script defer src="../components/idsk-header/header.js"></script>
+        <script defer src="../components/idsk-footer/footer.js"></script>
+        <script defer src="../scripts/zhrnutie.js"></script>
+    </head>
+    <body>
+        <a class="skip" href="#obsah"><span>Preskočiť na hlavný obsah</span></a>
+        <idsk-header active="vzory.html"></idsk-header>
+        <main id="obsah" tabindex="-1">
+            <div id="example" data-page="2.15">
+                <div class="wrap example-heading">
+                    <wje-breadcrumbs aria-label="Poloha na stránke">
+                        <wje-breadcrumb href="../index.html">Domov</wje-breadcrumb>
+                        <wje-breadcrumb href="katalog.html">Ukážky IDSK</wje-breadcrumb>
+                        <wje-breadcrumb href="vzory.html">Vzory</wje-breadcrumb>
+                        <wje-breadcrumb aria-current="page">Sekcia zhrnutie</wje-breadcrumb>
+                    </wje-breadcrumbs>
+                    <h1 tabindex="-1">Sekcia zhrnutie</h1>
+                </div>
+                <div id="example-body" class="wrap">
+                    <section class="pattern-section pattern-summary-section">
+                        <div class="pattern-intro">
+                            <h2>Zhrnutie</h2>
+                            <p class="lead">Skontrolujte údaje a prílohy vzorového podnetu o poškodenej lavičke.</p>
+                        </div>
+                        <div>
+                            <div data-summary>
+                                <div class="pattern-heading">
+                                    <h3>Kontaktné údaje</h3>
+                                    <wje-button fill="link" color="primary" label="Upraviť kontakt">Upraviť</wje-button>
+                                </div>
+                                <dl class="pattern-summary">
+                                    <dt>Meno a priezvisko</dt>
+                                    <dd>Jana Lipová</dd>
+                                    <dt>Telefón</dt>
+                                    <dd>+421 900 000 000</dd>
+                                    <dt>E-mail</dt>
+                                    <dd>jana@example.org</dd>
+                                </dl>
+                            </div>
+                            <form class="demo-form pattern-form" autocomplete="off" novalidate hidden>
+                                <h3>Upraviť kontakt</h3>
+                                <wje-input
+                                    name="person"
+                                    label="Meno a priezvisko"
+                                    variant="standard"
+                                    required
+                                    message="Vyplňte meno a priezvisko."
+                                ></wje-input>
+
+                                <div class="pattern-field">
+                                    <div class="pattern-caption">
+                                        <label for="field-phone">
+                                            Telefónne číslo
+                                            <span class="pattern-required" aria-hidden="true">*</span>
+                                        </label>
+                                    </div>
+                                    <p id="hint-phone">Zadajte vo formáte +421 XXX XXX XXX.</p>
+                                    <wje-input
+                                        id="field-phone"
+                                        name="phone"
+                                        type="tel"
+                                        variant="standard"
+                                        aria-label="Telefónne číslo"
+                                        aria-describedby="hint-phone"
+                                        required
+                                        pattern="[+]421( ?[0-9]{3}){3}"
+                                        placeholder="Napr. +421 900 000 000"
+                                        message="Zadajte predvoľbu +421 a deväť číslic telefónneho čísla."
+                                    ></wje-input>
+                                </div>
+                                <div class="pattern-field">
+                                    <div class="pattern-caption">
+                                        <label for="field-email">
+                                            E-mail
+                                            <span class="pattern-required" aria-hidden="true">*</span>
+                                        </label>
+                                    </div>
+                                    <p id="hint-email">Zadajte vo formáte meno@example.org.</p>
+                                    <wje-input
+                                        id="field-email"
+                                        name="email"
+                                        type="email"
+                                        variant="standard"
+                                        aria-label="E-mail"
+                                        aria-describedby="hint-email"
+                                        required
+                                        placeholder="Napr. jana@example.org"
+                                        message="Uveďte e-mail v tvare jana@example.org."
+                                    ></wje-input>
+                                </div>
+                                <div class="demo-row">
+                                    <wje-button type="submit" color="primary">Uložiť kontakt</wje-button>
+                                    <wje-button type="button" fill="link" color="primary">Zrušiť</wje-button>
+                                </div>
+                                <p role="alert" hidden></p>
+                            </form>
+                        </div>
+                        <wje-divider></wje-divider>
+                        <div>
+                            <div data-summary>
+                                <div class="pattern-heading">
+                                    <h3>Prílohy</h3>
+                                    <wje-button fill="link" color="primary" label="Upraviť prílohy">Upraviť</wje-button>
+                                </div>
+                                <dl class="pattern-summary">
+                                    <dt>Miesto podnetu</dt>
+                                    <dd>
+                                        <a href="../assets/park.svg" download>
+                                            <wje-icon name="download" aria-hidden="true"></wje-icon>
+                                            Park (SVG, 9 kB)
+                                        </a>
+                                    </dd>
+                                    <dt>Budova úradu</dt>
+                                    <dd>
+                                        <a href="../assets/radnica.svg" download>
+                                            <wje-icon name="download" aria-hidden="true"></wje-icon>
+                                            Radnica (SVG, 9 kB)
+                                        </a>
+                                    </dd>
+                                    <dt>Okolie mosta</dt>
+                                    <dd>
+                                        <a href="../assets/lipovy-brod.webp" download>
+                                            <wje-icon name="download" aria-hidden="true"></wje-icon>
+                                            Most (WebP, 370 kB)
+                                        </a>
+                                    </dd>
+                                </dl>
+                                <p hidden>Bez prílohy</p>
+                            </div>
+                            <form class="demo-form pattern-form" hidden>
+                                <h3>Vyberte prílohy podnetu</h3>
+                                <wje-checkbox name="file" value="park.svg" checked>
+                                    Miesto podnetu · Park (SVG, 9 kB)
+                                </wje-checkbox>
+                                <wje-checkbox name="file" value="radnica.svg" checked>
+                                    Budova úradu · Radnica (SVG, 9 kB)
+                                </wje-checkbox>
+                                <wje-checkbox name="file" value="lipovy-brod.webp" checked>
+                                    Okolie mosta · Most (WebP, 370 kB)
+                                </wje-checkbox>
+                                <div class="demo-row">
+                                    <wje-button type="submit" color="primary">Uložiť prílohy</wje-button>
+                                    <wje-button type="button" fill="link" color="primary">Zrušiť</wje-button>
+                                </div>
+                            </form>
+                        </div>
+                        <p role="status" hidden></p>
+                    </section>
+                </div>
+            </div>
+            <aside id="example-notes" class="wrap" aria-label="Technické údaje ukážky">
+                <strong>2.15 · Sekcia zhrnutie</strong>
+                <span>wje-divider, wje-input, wje-checkbox, wje-button, wje-icon</span>
+                <a href="vzory.html">Vzory</a>
+                <a href="vyhlasenie.html">Ďalej · Vyhlásenie</a>
+            </aside>
+        </main>
+        <idsk-footer></idsk-footer>
+    </body>
+</html>

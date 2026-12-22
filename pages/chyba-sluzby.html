@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="sk-sk" data-theme="idsk">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Chyba 404 | Lipový Brod | Ukážka WJ Elements</title>
+        <link rel="icon" href="data:,">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wj-elements@0.14.0/dist/styles.css">
+        <link rel="stylesheet" href="../css/light.css">
+        <link rel="stylesheet" href="../assets/fonts.css">
+        <link rel="stylesheet" href="../css/styles.css">
+        <link rel="stylesheet" href="../css/custom.css">
+
+        <script defer src="../components/wj.js"></script>
+        <script defer src="../components/base.js"></script>
+        <script defer src="../components/idsk-header-bar/header-bar.js"></script>
+        <script defer src="../components/idsk-feedback-bar/feedback-bar.js"></script>
+        <script defer src="../components/idsk-header/header.js"></script>
+        <script defer src="../components/idsk-footer/footer.js"></script>
+        <script defer src="../components/idsk-notification-banner/notification-banner.js"></script>
+        <script defer src="../scripts/session.js"></script>
+        <script defer src="../scripts/reservation.js"></script>
+        <script defer src="../scripts/chyba-404.js"></script>
+    </head>
+    <body data-service>
+        <a class="skip" href="#obsah"><span>Preskočiť na hlavný obsah</span></a>
+        <idsk-header active="sablony.html" service></idsk-header>
+        <main id="obsah" tabindex="-1">
+            <div id="example" data-page="3.04" class="template">
+                <div id="example-body">
+                    <section class="wrap visit-result">
+                        <wje-icon class="result-icon" name="x" aria-hidden="true"></wje-icon>
+                        <h1 tabindex="-1">
+                            Stránka sa nenašla
+                            <span>(Chyba 404)</span>
+                        </h1>
+                        <p class="lead">
+                            Stránka, ktorú hľadáte, neexistuje, bola presunutá alebo ste zadali
+                            <span class="portal-tip">nesprávnu adresu.</span>
+                            <span class="service-tip">nesprávne údaje.</span>
+                        </p>
+                        <idsk-notification-banner type="info">
+                            <h2>Odporúčané akcie</h2>
+                            <ul>
+                                <li class="portal-tip">Skontrolujte, či je adresa stránky napísaná správne.</li>
+                                <li class="portal-tip">Vráťte sa na predošlú stránku odkiaľ ste prišli.</li>
+                                <li class="portal-tip">Prejdite na domovskú stránku.</li>
+                                <li class="portal-tip">Použite vyhľadávanie.</li>
+                                <li class="service-tip">Vráťte sa na predošlý krok odkiaľ ste prišli.</li>
+                                <li class="service-tip">Začnite službu odznova.</li>
+                                <li>Ak ste sa sem dostali cez odkaz v službe, oznámte nám chybu.</li>
+                            </ul>
+                        </idsk-notification-banner>
+                        <div class="demo-row result-actions">
+                            <wje-button class="portal-tip" color="primary" data-back>
+                                <wje-icon name="arrow-left" slot="start"></wje-icon>
+                                Späť na predošlú stránku
+                            </wje-button>
+                            <wje-button class="portal-tip" color="primary" fill="outline" href="portal.html">
+                                <wje-icon name="home" filled slot="start"></wje-icon>
+                                Prejsť na domovskú stránku
+                            </wje-button>
+                            <wje-button class="portal-tip" color="primary" fill="outline" href="../index.html#hladat">
+                                <wje-icon name="search" slot="start"></wje-icon>
+                                Použiť vyhľadávanie
+                            </wje-button>
+                            <wje-button class="service-tip" color="primary" href="sprievod.html">
+                                <wje-icon name="arrow-left" slot="start"></wje-icon>
+                                Späť na predošlý krok
+                            </wje-button>
+                            <wje-button class="service-tip" color="primary" fill="outline" data-restart>
+                                <wje-icon name="refresh" slot="start"></wje-icon>
+                                Začať odznova
+                            </wje-button>
+                            <wje-button color="danger" fill="link" data-report-problem>
+                                <wje-icon slot="start" name="bug" filled></wje-icon>
+                                Nahlásiť problém
+                            </wje-button>
+                        </div>
+                    </section>
+                </div>
+            </div>
+            <aside id="example-notes" class="wrap" aria-label="Technické údaje ukážky">
+                <strong>3.04 · Chyba 404</strong>
+                <span>idsk-notification-banner, wje-icon, wje-button</span>
+                <a href="sablony.html">Šablóny stránok</a>
+                <a href="odoslane.html">Ďalej · Úspešné odoslanie</a>
+            </aside>
+        </main>
+        <idsk-footer></idsk-footer>
+    </body>
+</html>

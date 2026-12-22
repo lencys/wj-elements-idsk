@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="sk-sk" data-theme="idsk">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Oznámenie o používaní cookies | Lipový Brod | Ukážka WJ Elements</title>
+        <link rel="icon" href="data:,">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wj-elements@0.14.0/dist/styles.css">
+        <link rel="stylesheet" href="../css/light.css">
+        <link rel="stylesheet" href="../assets/fonts.css">
+        <link rel="stylesheet" href="../css/styles.css">
+        <link rel="stylesheet" href="../css/custom.css">
+
+        <script defer src="../components/wj.js"></script>
+        <script defer src="../components/base.js"></script>
+        <script defer src="../components/idsk-header-bar/header-bar.js"></script>
+        <script defer src="../components/idsk-feedback-bar/feedback-bar.js"></script>
+        <script defer src="../components/idsk-header/header.js"></script>
+        <script defer src="../components/idsk-footer/footer.js"></script>
+        <script defer src="../scripts/session.js"></script>
+        <script defer src="../scripts/cookie-lista.js"></script>
+    </head>
+    <body>
+        <a class="skip" href="#obsah"><span>Preskočiť na hlavný obsah</span></a>
+        <idsk-header active="komponenty.html"></idsk-header>
+        <main id="obsah" tabindex="-1">
+            <div id="example" data-page="1.04">
+                <div class="wrap example-heading">
+                    <wje-breadcrumbs aria-label="Poloha na stránke">
+                        <wje-breadcrumb href="../index.html">Domov</wje-breadcrumb>
+                        <wje-breadcrumb href="katalog.html">Ukážky IDSK</wje-breadcrumb>
+                        <wje-breadcrumb href="komponenty.html">Komponenty</wje-breadcrumb>
+                        <wje-breadcrumb aria-current="page">Oznámenie o používaní cookies</wje-breadcrumb>
+                    </wje-breadcrumbs>
+                    <h1 tabindex="-1">Oznámenie o používaní cookies</h1>
+                </div>
+                <div id="example-body" class="wrap">
+                    <div class="demo-stack">
+                        <wje-card class="cookie-card">
+                            <wje-card-content>
+                                <section class="cookie-notice" aria-label="Nastavenia cookies">
+                                    <h2 tabindex="-1">Cookies na stránke Lipového Brodu</h2>
+                                    <wje-button
+                                        type="button"
+                                        color="primary"
+                                        fill="link"
+                                        data-close
+                                        label="Zavrieť oznámenie"
+                                    >
+                                        <wje-icon name="x"></wje-icon>
+                                    </wje-button>
+                                    <div data-consent>
+                                        <p class="lead">
+                                            Nevyhnutné cookies zabezpečujú fungovanie stránky. S vaším súhlasom môžeme
+                                            merať návštevnosť a pamätať si vaše nastavenia.
+                                        </p>
+                                        <p>
+                                            Prečítajte si,
+                                            <a href="cookies.html">ako používame cookies</a>
+                                            .
+                                        </p>
+                                        <div class="cookie-actions">
+                                            <wje-button color="primary" fill="outline" data-cookies="all">
+                                                Prijať všetky cookies
+                                            </wje-button>
+                                            <wje-button color="primary" fill="outline" data-cookies="required">
+                                                Odmietnuť všetky cookies
+                                            </wje-button>
+                                            <a href="cookies.html">Nastavenia cookies</a>
+                                        </div>
+                                    </div>
+                                    <div data-message hidden>
+                                        <p role="status" class="lead"></p>
+                                        <a href="cookies.html">Nastavenia cookies</a>
+                                        <div class="cookie-actions">
+                                            <wje-button type="button" color="primary" fill="outline" data-close>
+                                                Skryť správu
+                                            </wje-button>
+                                        </div>
+                                    </div>
+                                </section>
+                            </wje-card-content>
+                        </wje-card>
+                        <p>Voľba platí len v tejto ukážke. Do zariadenia sa neuložia žiadne cookies.</p>
+                        <div class="demo-row">
+                            <wje-button color="primary" fill="outline" data-open>Lišta s prekrytím stránky</wje-button>
+                            <wje-button color="primary" fill="link" data-essential>Len nevyhnutné cookies</wje-button>
+                            <wje-button color="primary" fill="link" data-repeat hidden>
+                                Zobraziť oznámenie znova
+                            </wje-button>
+                        </div>
+                    </div>
+                    <wje-sliding-container
+                        class="city-cookies"
+                        direction="bottom"
+                        scope="viewport"
+                        max-height="85vh"
+                        animation-duration="180"
+                        hide-button
+                        backdrop
+                        backdrop-dismiss
+                        role="dialog"
+                        aria-modal="true"
+                        aria-label="Súbory cookies"
+                    >
+                        <section class="cookie-notice" aria-label="Nastavenia cookies">
+                            <h2 tabindex="-1">Cookies na stránke Lipového Brodu</h2>
+                            <wje-button type="button" color="primary" fill="link" data-close label="Zavrieť oznámenie">
+                                <wje-icon name="x"></wje-icon>
+                            </wje-button>
+                            <div data-consent>
+                                <p class="lead">
+                                    Nevyhnutné cookies zabezpečujú fungovanie stránky. S vaším súhlasom môžeme merať
+                                    návštevnosť a pamätať si vaše nastavenia.
+                                </p>
+                                <p>
+                                    Prečítajte si,
+                                    <a href="cookies.html">ako používame cookies</a>
+                                    .
+                                </p>
+                                <div class="cookie-actions">
+                                    <wje-button color="primary" fill="outline" data-cookies="all">
+                                        Prijať všetky cookies
+                                    </wje-button>
+                                    <wje-button color="primary" fill="outline" data-cookies="required">
+                                        Odmietnuť všetky cookies
+                                    </wje-button>
+                                    <a href="cookies.html">Nastavenia cookies</a>
+                                </div>
+                            </div>
+                            <div data-message hidden>
+                                <p role="status" class="lead"></p>
+                                <a href="cookies.html">Nastavenia cookies</a>
+                                <div class="cookie-actions">
+                                    <wje-button type="button" color="primary" fill="outline" data-close>
+                                        Skryť správu
+                                    </wje-button>
+                                </div>
+                            </div>
+                        </section>
+                    </wje-sliding-container>
+                    <p role="alert" tabindex="-1" hidden data-storage-error>
+                        Údaje sa do tejto karty nepodarilo uložiť. Povoľte úložisko prehliadača alebo skúste menšiu
+                        prílohu.
+                    </p>
+                </div>
+            </div>
+            <aside id="example-notes" class="wrap" aria-label="Technické údaje ukážky">
+                <strong>1.04 · Oznámenie o používaní cookies</strong>
+                <span>wje-card, wje-card-content, wje-button, wje-icon, wje-sliding-container</span>
+                <a href="komponenty.html">Komponenty</a>
+                <a href="textove-pole.html">Ďalej · Textové pole</a>
+            </aside>
+        </main>
+        <idsk-footer></idsk-footer>
+    </body>
+</html>

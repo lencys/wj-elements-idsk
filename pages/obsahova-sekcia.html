@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="sk-sk" data-theme="idsk">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Obsahová sekcia | Lipový Brod | Ukážka WJ Elements</title>
+        <link rel="icon" href="data:,">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wj-elements@0.14.0/dist/styles.css">
+        <link rel="stylesheet" href="../css/light.css">
+        <link rel="stylesheet" href="../assets/fonts.css">
+        <link rel="stylesheet" href="../css/styles.css">
+        <link rel="stylesheet" href="../css/custom.css">
+
+        <script defer src="../components/wj.js"></script>
+        <script defer src="../components/base.js"></script>
+        <script defer src="../components/idsk-header-bar/header-bar.js"></script>
+        <script defer src="../components/idsk-feedback-bar/feedback-bar.js"></script>
+        <script defer src="../components/idsk-header/header.js"></script>
+        <script defer src="../components/idsk-footer/footer.js"></script>
+        <script defer src="../scripts/obsahova-sekcia.js"></script>
+    </head>
+    <body>
+        <a class="skip" href="#obsah"><span>Preskočiť na hlavný obsah</span></a>
+        <idsk-header active="vzory.html"></idsk-header>
+        <main id="obsah" tabindex="-1">
+            <div id="example" data-page="2.11">
+                <div class="wrap example-heading">
+                    <wje-breadcrumbs aria-label="Poloha na stránke">
+                        <wje-breadcrumb href="../index.html">Domov</wje-breadcrumb>
+                        <wje-breadcrumb href="katalog.html">Ukážky IDSK</wje-breadcrumb>
+                        <wje-breadcrumb href="vzory.html">Vzory</wje-breadcrumb>
+                        <wje-breadcrumb aria-current="page">Obsahová sekcia</wje-breadcrumb>
+                    </wje-breadcrumbs>
+                    <h1 tabindex="-1">Obsahová sekcia</h1>
+                </div>
+                <div id="example-body" class="wrap">
+                    <wje-checkbox class="pattern-desktop">Vymeniť strany obrázkov</wje-checkbox>
+                    <section class="pattern-section pattern-media">
+                        <div>
+                            <h2>Pešo na radnicu</h2>
+                            <p class="lead">
+                                Chodník na kamennom moste je počas opravy uzavretý. Od stanice prejdite cez lávku pri
+                                knižnici.
+                            </p>
+                            <p>
+                                Za lávkou odbočte do parku. Hlavná cesta medzi lipami vás privedie k bezbariérovému
+                                vchodu do radnice.
+                            </p>
+                            <div class="demo-row"><a href="../index.html#kontakt">Adresa a kontakt na úrad</a></div>
+                        </div>
+                        <wje-img
+                            no-lazy
+                            src="../assets/park.svg"
+                            alt="Chodník popri rieke s výhľadom na most"
+                        ></wje-img>
+                    </section>
+                    <section class="pattern-section pattern-media">
+                        <wje-img
+                            no-lazy
+                            src="../assets/radnica.svg"
+                            alt="Radnica s hodinami na Lipovom námestí"
+                        ></wje-img>
+                        <div>
+                            <h2>Prichádzate autom?</h2>
+                            <p class="lead">
+                                Parkovisko za radnicou je prístupné z Lipovej ulice. Na vjazde odbočte vpravo za
+                                knižnicou.
+                            </p>
+                            <p>
+                                Miesta pre ľudí so zdravotným znevýhodnením sú pri bočnom vstupe. Výťah nájdete za
+                                informačným pultom.
+                            </p>
+                            <div class="demo-row">
+                                <wje-button color="primary" fill="outline" href="parkovanie.html">
+                                    <wje-icon slot="start" name="car"></wje-icon>
+                                    Parkovanie
+                                </wje-button>
+                                <wje-button color="primary" fill="link" href="../index.html#hodiny">
+                                    <wje-icon slot="start" name="clock"></wje-icon>
+                                    Hodiny
+                                </wje-button>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+            <aside id="example-notes" class="wrap" aria-label="Technické údaje ukážky">
+                <strong>2.11 · Obsahová sekcia</strong>
+                <span>wje-img, wje-button, wje-icon, wje-checkbox</span>
+                <a href="vzory.html">Vzory</a>
+                <a href="odkazova-sekcia.html">Ďalej · Odkazová sekcia</a>
+            </aside>
+        </main>
+        <idsk-footer></idsk-footer>
+    </body>
+</html>

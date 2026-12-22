@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="sk-sk" data-theme="idsk">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Prepínacie pole | Lipový Brod | Ukážka WJ Elements</title>
+        <link rel="icon" href="data:,">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wj-elements@0.14.0/dist/styles.css">
+        <link rel="stylesheet" href="../css/light.css">
+        <link rel="stylesheet" href="../assets/fonts.css">
+        <link rel="stylesheet" href="../css/styles.css">
+        <link rel="stylesheet" href="../css/custom.css">
+
+        <script defer src="../components/wj.js"></script>
+        <script defer src="../components/base.js"></script>
+        <script defer src="../components/idsk-header-bar/header-bar.js"></script>
+        <script defer src="../components/idsk-feedback-bar/feedback-bar.js"></script>
+        <script defer src="../components/idsk-header/header.js"></script>
+        <script defer src="../components/idsk-footer/footer.js"></script>
+        <script defer src="../scripts/forms.js"></script>
+        <script defer src="../scripts/radio.js"></script>
+    </head>
+    <body>
+        <a class="skip" href="#obsah"><span>Preskočiť na hlavný obsah</span></a>
+        <idsk-header active="komponenty.html"></idsk-header>
+        <main id="obsah" tabindex="-1">
+            <div id="example" data-page="1.09">
+                <div class="wrap example-heading">
+                    <wje-breadcrumbs aria-label="Poloha na stránke">
+                        <wje-breadcrumb href="../index.html">Domov</wje-breadcrumb>
+                        <wje-breadcrumb href="katalog.html">Ukážky IDSK</wje-breadcrumb>
+                        <wje-breadcrumb href="komponenty.html">Komponenty</wje-breadcrumb>
+                        <wje-breadcrumb aria-current="page">Prepínacie pole</wje-breadcrumb>
+                    </wje-breadcrumbs>
+                    <h1 tabindex="-1">Prepínacie pole</h1>
+                </div>
+                <div id="example-body" class="wrap">
+                    <form class="demo-form">
+                        <wje-radio-group class="city-choices" name="travel" label="Ako prídete na úrad?">
+                            <wje-radio value="walk" aria-describedby="walk-hint">Pešo</wje-radio>
+                            <p id="walk-hint">Prístup z námestia aj z parku</p>
+                            <wje-radio value="bike" aria-describedby="bike-hint">Na bicykli</wje-radio>
+                            <p id="bike-hint">Krytý stojan pri budove</p>
+                            <wje-radio value="car" aria-describedby="car-hint">Autom</wje-radio>
+                            <p id="car-hint">Krátkodobé parkovanie</p>
+                            <wje-radio value="bus" disabled aria-describedby="bus-hint">Mestským autobusom</wje-radio>
+                            <p id="bus-hint">Zastávka je dočasne uzavretá.</p>
+                        </wje-radio-group>
+
+                        <div class="demo-row">
+                            <wje-button type="submit" color="primary">Zobraziť náhľad</wje-button>
+                            <wje-button type="reset" color="primary" fill="link">Vymazať</wje-button>
+                        </div>
+                        <p role="status" hidden></p>
+                        <wje-radio-group label="Cieľ cesty" value="office">
+                            <wje-radio value="office" disabled>Mestský úrad</wje-radio>
+                        </wje-radio-group>
+                    </form>
+                </div>
+            </div>
+            <aside id="example-notes" class="wrap" aria-label="Technické údaje ukážky">
+                <strong>1.09 · Prepínacie pole</strong>
+                <span>wje-radio-group, wje-radio, wje-button</span>
+                <a href="komponenty.html">Komponenty</a>
+                <a href="chyby.html">Ďalej · Prehľad s chybovými hláseniami</a>
+            </aside>
+        </main>
+        <idsk-footer></idsk-footer>
+    </body>
+</html>

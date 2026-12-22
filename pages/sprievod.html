@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="sk-sk" data-theme="idsk">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Sprievod na úrade | Lipový Brod | Ukážka WJ Elements</title>
+        <link rel="icon" href="data:,">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wj-elements@0.14.0/dist/styles.css">
+        <link rel="stylesheet" href="../css/light.css">
+        <link rel="stylesheet" href="../assets/fonts.css">
+        <link rel="stylesheet" href="../css/styles.css">
+        <link rel="stylesheet" href="../css/custom.css">
+
+        <script defer src="../components/wj.js"></script>
+        <script defer src="../components/base.js"></script>
+        <script defer src="../components/idsk-header-bar/header-bar.js"></script>
+        <script defer src="../components/idsk-feedback-bar/feedback-bar.js"></script>
+        <script defer src="../components/idsk-header/header.js"></script>
+        <script defer src="../components/idsk-footer/footer.js"></script>
+        <script defer src="../components/idsk-notification-banner/notification-banner.js"></script>
+        <script defer src="../components/idsk-stepper/stepper.js"></script>
+        <script defer src="../scripts/session.js"></script>
+        <script defer src="../scripts/reservation.js"></script>
+        <script defer src="../scripts/sprievod.js"></script>
+    </head>
+    <body>
+        <a class="skip" href="#obsah"><span>Preskočiť na hlavný obsah</span></a>
+        <idsk-header active="sablony.html"></idsk-header>
+        <main id="obsah" tabindex="-1">
+            <div id="example" data-page="3.07" class="template">
+                <div id="example-body">
+                    <form class="wrap demo-stack visit-form" autocomplete="off" novalidate>
+                        <idsk-stepper current="2">
+                            <a href="rezervacia.html">Údaje o návšteve</a>
+                            <a href="sprievod.html">Sprievod na úrade</a>
+                            <a href="kontrola.html">Zhrnutie</a>
+                        </idsk-stepper>
+                        <div class="pattern-intro">
+                            <h1 tabindex="-1">Sprievod na úrade</h1>
+                            <p class="lead">
+                                Ak prídete s ďalšou osobou, rezervujeme miesto aj pre ňu. Do rezervácie stačí doplniť
+                                jej meno. Ak prídete sami, môžete prejsť rovno na kontrolu údajov.
+                            </p>
+                        </div>
+                        <p class="mandatory">
+                            Povinné polia sú označené hviezdičkou (
+                            <strong>*</strong>
+                            )
+                        </p>
+                        <wje-input
+                            name="guest"
+                            label="Meno sprevádzajúcej osoby"
+                            variant="standard"
+                            maxlength="80"
+                            required
+                            hidden
+                            message-valuemissing="Zadajte meno sprevádzajúcej osoby."
+                        ></wje-input>
+                        <idsk-notification-banner type="warning">
+                            <h2>Doplňte údaje v predchádzajúcich krokoch</h2>
+                            <p>
+                                Pole na zadanie mena sa zobrazí po výbere možnosti „Prídem so sprievodom“ v
+                                predchádzajúcom kroku. Výber môžete zmeniť tlačidlom Späť.
+                            </p>
+                        </idsk-notification-banner>
+                        <div class="pattern-navigation visit-actions">
+                            <wje-button color="primary" fill="outline" href="rezervacia.html">
+                                <wje-icon name="arrow-left" slot="start"></wje-icon>
+                                Späť
+                            </wje-button>
+                            <wje-button color="primary" type="submit">
+                                Pokračovať
+                                <wje-icon name="arrow-right" slot="end"></wje-icon>
+                            </wje-button>
+                        </div>
+                        <p role="alert" hidden>Zadajte meno sprevádzajúcej osoby.</p>
+                    </form>
+                    <p role="alert" tabindex="-1" hidden data-storage-error>
+                        Údaje sa do tejto karty nepodarilo uložiť. Povoľte úložisko prehliadača alebo skúste menšiu
+                        prílohu.
+                    </p>
+                </div>
+            </div>
+            <aside id="example-notes" class="wrap" aria-label="Technické údaje ukážky">
+                <strong>3.07 · Dynamický krok bez obsahu</strong>
+                <span>idsk-stepper, wje-input, idsk-notification-banner, wje-button</span>
+                <a href="sablony.html">Šablóny stránok</a>
+                <a href="kontrola.html">Ďalej · Zhrnutie</a>
+            </aside>
+        </main>
+        <idsk-footer></idsk-footer>
+    </body>
+</html>

@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="sk-sk" data-theme="idsk">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Skupina vstupných polí | Lipový Brod | Ukážka WJ Elements</title>
+        <link rel="icon" href="data:,">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wj-elements@0.14.0/dist/styles.css">
+        <link rel="stylesheet" href="../css/light.css">
+        <link rel="stylesheet" href="../assets/fonts.css">
+        <link rel="stylesheet" href="../css/styles.css">
+        <link rel="stylesheet" href="../css/custom.css">
+
+        <script defer src="../components/wj.js"></script>
+        <script defer src="../components/base.js"></script>
+        <script defer src="../components/idsk-header-bar/header-bar.js"></script>
+        <script defer src="../components/idsk-feedback-bar/feedback-bar.js"></script>
+        <script defer src="../components/idsk-header/header.js"></script>
+        <script defer src="../components/idsk-footer/footer.js"></script>
+        <script defer src="../scripts/forms.js"></script>
+        <script defer src="../scripts/skupina-poli.js"></script>
+    </head>
+    <body>
+        <a class="skip" href="#obsah"><span>Preskočiť na hlavný obsah</span></a>
+        <idsk-header active="vzory.html"></idsk-header>
+        <main id="obsah" tabindex="-1">
+            <div id="example" data-page="2.06">
+                <div class="wrap example-heading">
+                    <wje-breadcrumbs aria-label="Poloha na stránke">
+                        <wje-breadcrumb href="../index.html">Domov</wje-breadcrumb>
+                        <wje-breadcrumb href="katalog.html">Ukážky IDSK</wje-breadcrumb>
+                        <wje-breadcrumb href="vzory.html">Vzory</wje-breadcrumb>
+                        <wje-breadcrumb aria-current="page">Skupina vstupných polí</wje-breadcrumb>
+                    </wje-breadcrumbs>
+                    <h1 tabindex="-1">Skupina vstupných polí</h1>
+                </div>
+                <div id="example-body" class="wrap">
+                    <form class="demo-form pattern-form" autocomplete="off" novalidate>
+                        <div class="pattern-group">
+                            <div class="pattern-intro">
+                                <h2>
+                                    Podnet pre mesto
+                                    <wje-tooltip
+                                        placement="bottom"
+                                        offset="8"
+                                        content="V tejto ukážke sa nič neodosiela."
+                                    >
+                                        <wje-icon
+                                            slot="anchor"
+                                            name="info-circle"
+                                            tabindex="0"
+                                            aria-label="V tejto ukážke sa nič neodosiela."
+                                        ></wje-icon>
+                                    </wje-tooltip>
+                                </h2>
+                                <p>Popíšte, čo treba vo vašom okolí opraviť.</p>
+                            </div>
+                            <div class="pattern-field">
+                                <div class="pattern-caption">
+                                    <label for="field-place">
+                                        Miesto
+                                        <span class="pattern-required" aria-hidden="true">*</span>
+                                    </label>
+                                    <wje-tooltip placement="bottom" offset="8" content="Presnú adresu nemusíte poznať.">
+                                        <wje-icon
+                                            slot="anchor"
+                                            name="info-circle"
+                                            tabindex="0"
+                                            aria-label="Presnú adresu nemusíte poznať."
+                                        ></wje-icon>
+                                    </wje-tooltip>
+                                </div>
+                                <p id="hint-place">Uveďte ulicu alebo orientačný bod.</p>
+                                <wje-input
+                                    id="field-place"
+                                    name="place"
+                                    variant="standard"
+                                    aria-label="Miesto"
+                                    aria-describedby="hint-place"
+                                    required
+                                    placeholder="Napr. pri knižnici"
+                                    message-valuemissing="Uveďte miesto podnetu."
+                                ></wje-input>
+                                <p>Pomôže aj číslo najbližšieho domu.</p>
+                            </div>
+                            <div class="pattern-field">
+                                <div class="pattern-caption">
+                                    <label for="field-issue">
+                                        Opis poruchy
+                                        <span class="pattern-required" aria-hidden="true">*</span>
+                                    </label>
+                                    <wje-tooltip
+                                        placement="bottom"
+                                        offset="8"
+                                        content="Stačí stručná veta o poškodení."
+                                    >
+                                        <wje-icon
+                                            slot="anchor"
+                                            name="info-circle"
+                                            tabindex="0"
+                                            aria-label="Stačí stručná veta o poškodení."
+                                        ></wje-icon>
+                                    </wje-tooltip>
+                                </div>
+                                <p id="hint-issue">Čo ste si na mieste všimli?</p>
+                                <wje-textarea
+                                    id="field-issue"
+                                    name="issue"
+                                    variant="standard"
+                                    aria-label="Opis poruchy"
+                                    aria-describedby="hint-issue issue-note"
+                                    rows="2"
+                                    maxlength="100"
+                                    counter
+                                    required
+                                    message-valuemissing="Popíšte poruchu."
+                                ></wje-textarea>
+                                <p id="issue-note">Do opisu nevkladajte osobné údaje.</p>
+                            </div>
+                            <div class="pattern-field">
+                                <div class="pattern-caption">
+                                    <label for="field-area">
+                                        Oblasť
+                                        <span class="pattern-required" aria-hidden="true">*</span>
+                                    </label>
+                                    <wje-tooltip
+                                        placement="bottom"
+                                        offset="8"
+                                        content="Podľa oblasti určíme oddelenie."
+                                    >
+                                        <wje-icon
+                                            slot="anchor"
+                                            name="info-circle"
+                                            tabindex="0"
+                                            aria-label="Podľa oblasti určíme oddelenie."
+                                        ></wje-icon>
+                                    </wje-tooltip>
+                                </div>
+                                <p id="hint-area">Vyberte, čoho sa podnet týka.</p>
+                                <wje-select
+                                    id="field-area"
+                                    name="area"
+                                    variant="standard"
+                                    aria-label="Oblasť"
+                                    aria-describedby="hint-area"
+                                    required
+                                    placeholder="Vyberte možnosť"
+                                    message-valuemissing="Vyberte oblasť podnetu."
+                                >
+                                    <wje-icon
+                                        slot="status-icon"
+                                        name="alert-triangle"
+                                        filled
+                                        aria-hidden="true"
+                                    ></wje-icon>
+                                    <wje-option value="Osvetlenie">Osvetlenie</wje-option>
+                                    <wje-option value="Chodníky">Chodníky</wje-option>
+                                    <wje-option value="Zeleň">Zeleň</wje-option>
+                                    <wje-option value="Iné">Iné</wje-option>
+                                </wje-select>
+                                <p>Ak si nie ste istí, vyberte možnosť Iné.</p>
+                            </div>
+                            <p role="alert" hidden tabindex="-1"></p>
+                        </div>
+                        <div class="demo-row">
+                            <wje-button type="submit" color="primary">Skontrolovať podnet</wje-button>
+                            <wje-button type="reset" fill="link" color="primary">Vymazať</wje-button>
+                        </div>
+                        <p class="pattern-result" role="status" hidden></p>
+                    </form>
+                </div>
+            </div>
+            <aside id="example-notes" class="wrap" aria-label="Technické údaje ukážky">
+                <strong>2.06 · Skupina vstupných polí</strong>
+                <span>wje-input, wje-textarea, wje-select, wje-option, wje-tooltip, wje-icon, wje-button</span>
+                <a href="vzory.html">Vzory</a>
+                <a href="adresa.html">Ďalej · Adresa</a>
+            </aside>
+        </main>
+        <idsk-footer></idsk-footer>
+    </body>
+</html>

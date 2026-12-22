@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="sk-sk" data-theme="idsk">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Akordeónový zoznam | Lipový Brod | Ukážka WJ Elements</title>
+        <link rel="icon" href="data:,">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wj-elements@0.14.0/dist/styles.css">
+        <link rel="stylesheet" href="../css/light.css">
+        <link rel="stylesheet" href="../assets/fonts.css">
+        <link rel="stylesheet" href="../css/styles.css">
+        <link rel="stylesheet" href="../css/custom.css">
+
+        <script defer src="../components/wj.js"></script>
+        <script defer src="../components/base.js"></script>
+        <script defer src="../components/idsk-header-bar/header-bar.js"></script>
+        <script defer src="../components/idsk-feedback-bar/feedback-bar.js"></script>
+        <script defer src="../components/idsk-header/header.js"></script>
+        <script defer src="../components/idsk-footer/footer.js"></script>
+        <script defer src="../scripts/akordeonovy-zoznam.js"></script>
+    </head>
+    <body>
+        <a class="skip" href="#obsah"><span>Preskočiť na hlavný obsah</span></a>
+        <idsk-header active="vzory.html"></idsk-header>
+        <main id="obsah" tabindex="-1">
+            <div id="example" data-page="2.09">
+                <div class="wrap example-heading">
+                    <wje-breadcrumbs aria-label="Poloha na stránke">
+                        <wje-breadcrumb href="../index.html">Domov</wje-breadcrumb>
+                        <wje-breadcrumb href="katalog.html">Ukážky IDSK</wje-breadcrumb>
+                        <wje-breadcrumb href="vzory.html">Vzory</wje-breadcrumb>
+                        <wje-breadcrumb aria-current="page">Akordeónový zoznam</wje-breadcrumb>
+                    </wje-breadcrumbs>
+                    <h1 tabindex="-1">Akordeónový zoznam</h1>
+                </div>
+                <div id="example-body" class="wrap">
+                    <section class="pattern-group pattern-accordions">
+                        <div class="pattern-heading">
+                            <div class="pattern-intro">
+                                <h2>Pred návštevou matriky</h2>
+                                <p>Zistite, kam prísť po doklad a ako si dohodnúť termín obradu.</p>
+                            </div>
+                            <wje-button
+                                fill="link"
+                                color="primary"
+                                aria-controls="office-questions"
+                                aria-expanded="false"
+                            >
+                                <span>Otvoriť všetko</span>
+                                <wje-icon slot="end" name="selector"></wje-icon>
+                            </wje-button>
+                        </div>
+                        <wje-accordion id="office-questions" multiple>
+                            <wje-accordion-item>
+                                <div slot="headline">
+                                    <strong>Kde si vyzdvihnem doklad?</strong>
+                                    <div class="demo-row city-tags">
+                                        <wje-badge data-tone="blue">Matrika</wje-badge>
+                                        <wje-badge data-tone="green">Osobne</wje-badge>
+                                    </div>
+                                    <p>
+                                        Matričné doklady vydávame v pracovných dňoch okrem štvrtka. V stredu môžete
+                                        prísť aj po práci.
+                                    </p>
+                                </div>
+                                <wje-icon slot="toggle" name="chevron-down"></wje-icon>
+                                <div slot="content">
+                                    <p>
+                                        Príďte na prvé poschodie radnice do miestnosti číslo 12. Výťah nájdete za
+                                        informačným pultom.
+                                    </p>
+                                    <p>
+                                        V stredu je matrika otvorená do 17.00. Pri preberaní dokladu predložte občiansky
+                                        preukaz.
+                                    </p>
+                                    <a href="../index.html#hodiny">Úradné hodiny</a>
+                                </div>
+                            </wje-accordion-item>
+                            <wje-accordion-item>
+                                <div slot="headline">
+                                    <strong>Ako si dohodnem termín sobáša?</strong>
+                                    <div class="demo-row city-tags">
+                                        <wje-badge data-tone="blue">Sobáše</wje-badge>
+                                        <wje-badge data-tone="blue">Dohodnúť vopred</wje-badge>
+                                    </div>
+                                    <p>
+                                        Pripravte si dva možné termíny a na matrike si overte, či je obradná sieň voľná.
+                                    </p>
+                                </div>
+                                <wje-icon slot="toggle" name="chevron-down"></wje-icon>
+                                <div slot="content">
+                                    <p>
+                                        Pri prvej návšteve sa dohodnete na mieste obradu a dostanete zoznam potrebných
+                                        dokladov.
+                                    </p>
+                                    <p>Ak chcete mať obrad mimo radnice, prineste aj adresu vybraného miesta.</p>
+                                    <a href="matrika.html">Služby matriky</a>
+                                </div>
+                            </wje-accordion-item>
+                        </wje-accordion>
+                    </section>
+                </div>
+            </div>
+            <aside id="example-notes" class="wrap" aria-label="Technické údaje ukážky">
+                <strong>2.09 · Akordeónový zoznam</strong>
+                <span>wje-accordion, wje-accordion-item, wje-badge, wje-button, wje-icon</span>
+                <a href="vzory.html">Vzory</a>
+                <a href="hlavna-sekcia.html">Ďalej · Hlavná sekcia</a>
+            </aside>
+        </main>
+        <idsk-footer></idsk-footer>
+    </body>
+</html>

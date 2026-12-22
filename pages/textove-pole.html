@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="sk-sk" data-theme="idsk">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Textové pole | Lipový Brod | Ukážka WJ Elements</title>
+        <link rel="icon" href="data:,">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wj-elements@0.14.0/dist/styles.css">
+        <link rel="stylesheet" href="../css/light.css">
+        <link rel="stylesheet" href="../assets/fonts.css">
+        <link rel="stylesheet" href="../css/styles.css">
+        <link rel="stylesheet" href="../css/custom.css">
+
+        <script defer src="../components/wj.js"></script>
+        <script defer src="../components/base.js"></script>
+        <script defer src="../components/idsk-header-bar/header-bar.js"></script>
+        <script defer src="../components/idsk-feedback-bar/feedback-bar.js"></script>
+        <script defer src="../components/idsk-header/header.js"></script>
+        <script defer src="../components/idsk-footer/footer.js"></script>
+        <script defer src="../scripts/forms.js"></script>
+        <script defer src="../scripts/textove-pole.js"></script>
+    </head>
+    <body>
+        <a class="skip" href="#obsah"><span>Preskočiť na hlavný obsah</span></a>
+        <idsk-header active="komponenty.html"></idsk-header>
+        <main id="obsah" tabindex="-1">
+            <div id="example" data-page="1.05">
+                <div class="wrap example-heading">
+                    <wje-breadcrumbs aria-label="Poloha na stránke">
+                        <wje-breadcrumb href="../index.html">Domov</wje-breadcrumb>
+                        <wje-breadcrumb href="katalog.html">Ukážky IDSK</wje-breadcrumb>
+                        <wje-breadcrumb href="komponenty.html">Komponenty</wje-breadcrumb>
+                        <wje-breadcrumb aria-current="page">Textové pole</wje-breadcrumb>
+                    </wje-breadcrumbs>
+                    <h1 tabindex="-1">Textové pole</h1>
+                </div>
+                <div id="example-body" class="wrap">
+                    <form class="demo-form pattern-form" autocomplete="off" novalidate>
+                        <h2>Miesto poruchy</h2>
+                        <div class="pattern-field">
+                            <div class="pattern-caption">
+                                <label for="field-street">
+                                    Adresa
+                                    <span class="pattern-required" aria-hidden="true">*</span>
+                                </label>
+                                <wje-tooltip
+                                    placement="bottom"
+                                    offset="8"
+                                    content="Stačí adresa domu najbližšie k poruche."
+                                >
+                                    <wje-icon
+                                        slot="anchor"
+                                        name="info-circle"
+                                        tabindex="0"
+                                        aria-label="Stačí adresa domu najbližšie k poruche."
+                                    ></wje-icon>
+                                </wje-tooltip>
+                            </div>
+                            <p id="hint-street">Uveďte ulicu a číslo domu.</p>
+                            <wje-input
+                                id="field-street"
+                                variant="standard"
+                                name="street"
+                                aria-label="Adresa"
+                                placeholder="Napr. Lipová 12"
+                                required
+                                aria-describedby="hint-street street-note"
+                                message-valuemissing="Uveďte ulicu a číslo domu."
+                            >
+                                <wje-icon slot="end" name="alert-triangle" aria-hidden="true"></wje-icon></wje-input>
+                            <p id="street-note">Mesto už máte predvyplnené.</p>
+                        </div>
+                        <wje-input variant="standard" label="Mesto" value="Lipový Brod" disabled></wje-input>
+
+                        <div class="demo-row">
+                            <wje-button type="submit" color="primary">Zobraziť náhľad</wje-button>
+                            <wje-button type="reset" color="primary" fill="link">Vymazať</wje-button>
+                        </div>
+                        <p role="status" hidden></p>
+                    </form>
+                </div>
+            </div>
+            <aside id="example-notes" class="wrap" aria-label="Technické údaje ukážky">
+                <strong>1.05 · Textové pole</strong>
+                <span>wje-input, wje-tooltip, wje-icon, wje-button</span>
+                <a href="komponenty.html">Komponenty</a>
+                <a href="viacriadkove-pole.html">Ďalej · Viacriadkové textové pole</a>
+            </aside>
+        </main>
+        <idsk-footer></idsk-footer>
+    </body>
+</html>

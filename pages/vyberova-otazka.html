@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="sk-sk" data-theme="idsk">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Výberová otázka | Lipový Brod | Ukážka WJ Elements</title>
+        <link rel="icon" href="data:,">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wj-elements@0.14.0/dist/styles.css">
+        <link rel="stylesheet" href="../css/light.css">
+        <link rel="stylesheet" href="../assets/fonts.css">
+        <link rel="stylesheet" href="../css/styles.css">
+        <link rel="stylesheet" href="../css/custom.css">
+
+        <script defer src="../components/wj.js"></script>
+        <script defer src="../components/base.js"></script>
+        <script defer src="../components/idsk-header-bar/header-bar.js"></script>
+        <script defer src="../components/idsk-feedback-bar/feedback-bar.js"></script>
+        <script defer src="../components/idsk-header/header.js"></script>
+        <script defer src="../components/idsk-footer/footer.js"></script>
+        <script defer src="../scripts/forms.js"></script>
+        <script defer src="../scripts/vyberova-otazka.js"></script>
+    </head>
+    <body>
+        <a class="skip" href="#obsah"><span>Preskočiť na hlavný obsah</span></a>
+        <idsk-header active="vzory.html"></idsk-header>
+        <main id="obsah" tabindex="-1">
+            <div id="example" data-page="2.04">
+                <div class="wrap example-heading">
+                    <wje-breadcrumbs aria-label="Poloha na stránke">
+                        <wje-breadcrumb href="../index.html">Domov</wje-breadcrumb>
+                        <wje-breadcrumb href="katalog.html">Ukážky IDSK</wje-breadcrumb>
+                        <wje-breadcrumb href="vzory.html">Vzory</wje-breadcrumb>
+                        <wje-breadcrumb aria-current="page">Výberová otázka</wje-breadcrumb>
+                    </wje-breadcrumbs>
+                    <h1 tabindex="-1">Výberová otázka</h1>
+                </div>
+                <div id="example-body" class="wrap">
+                    <form class="demo-form pattern-form" autocomplete="off" novalidate>
+                        <div class="pattern-group">
+                            <div class="pattern-intro">
+                                <h2 id="method">
+                                    Ako si prevezmete potvrdenie?
+                                    <span class="pattern-required" aria-hidden="true">*</span>
+                                    <wje-tooltip
+                                        placement="bottom"
+                                        offset="8"
+                                        content="Potvrdenie o trvalom pobyte vydáva ohlasovňa."
+                                    >
+                                        <wje-icon
+                                            slot="anchor"
+                                            name="info-circle"
+                                            tabindex="0"
+                                            aria-label="Potvrdenie o trvalom pobyte vydáva ohlasovňa."
+                                        ></wje-icon>
+                                    </wje-tooltip>
+                                </h2>
+                                <p id="method-hint">Vyberte jeden spôsob prevzatia.</p>
+                            </div>
+                            <wje-radio-group
+                                aria-labelledby="method"
+                                aria-describedby="method-hint"
+                                name="delivery"
+                                required
+                                message-valuemissing="Vyberte jeden spôsob prevzatia."
+                            >
+                                <wje-radio value="desk">
+                                    Osobne
+                                    <wje-tooltip
+                                        placement="bottom"
+                                        offset="8"
+                                        content="Vyzdvihnutie na prízemí radnice."
+                                    >
+                                        <wje-icon
+                                            slot="anchor"
+                                            name="info-circle"
+                                            tabindex="0"
+                                            aria-label="Vyzdvihnutie na prízemí radnice."
+                                        ></wje-icon>
+                                    </wje-tooltip>
+                                </wje-radio>
+                                <wje-radio value="post">
+                                    Poštou
+                                    <wje-tooltip placement="bottom" offset="8" content="List pošleme na adresu pobytu.">
+                                        <wje-icon
+                                            slot="anchor"
+                                            name="info-circle"
+                                            tabindex="0"
+                                            aria-label="List pošleme na adresu pobytu."
+                                        ></wje-icon>
+                                    </wje-tooltip>
+                                </wje-radio>
+                            </wje-radio-group>
+                            <p role="alert" hidden tabindex="-1"></p>
+                        </div>
+                        <div class="demo-row">
+                            <wje-button type="submit" color="primary">Zobraziť ďalší krok</wje-button>
+                            <wje-button type="reset" fill="link" color="primary">Vymazať</wje-button>
+                        </div>
+                        <p class="pattern-result" role="status" hidden></p>
+                    </form>
+                </div>
+            </div>
+            <aside id="example-notes" class="wrap" aria-label="Technické údaje ukážky">
+                <strong>2.04 · Výberová otázka</strong>
+                <span>wje-radio-group, wje-radio, wje-tooltip, wje-icon, wje-button</span>
+                <a href="vzory.html">Vzory</a>
+                <a href="zaskrtavacia-otazka.html">Ďalej · Zaškrtávacia otázka</a>
+            </aside>
+        </main>
+        <idsk-footer></idsk-footer>
+    </body>
+</html>

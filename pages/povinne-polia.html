@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="sk-sk" data-theme="idsk">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Vysvetlivka označenia povinných polí | Lipový Brod | Ukážka WJ Elements</title>
+        <link rel="icon" href="data:,">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wj-elements@0.14.0/dist/styles.css">
+        <link rel="stylesheet" href="../css/light.css">
+        <link rel="stylesheet" href="../assets/fonts.css">
+        <link rel="stylesheet" href="../css/styles.css">
+        <link rel="stylesheet" href="../css/custom.css">
+
+        <script defer src="../components/wj.js"></script>
+        <script defer src="../components/base.js"></script>
+        <script defer src="../components/idsk-header-bar/header-bar.js"></script>
+        <script defer src="../components/idsk-feedback-bar/feedback-bar.js"></script>
+        <script defer src="../components/idsk-header/header.js"></script>
+        <script defer src="../components/idsk-footer/footer.js"></script>
+        <script defer src="../scripts/povinne-polia.js"></script>
+    </head>
+    <body>
+        <a class="skip" href="#obsah"><span>Preskočiť na hlavný obsah</span></a>
+        <idsk-header active="komponenty.html"></idsk-header>
+        <main id="obsah" tabindex="-1">
+            <div id="example" data-page="1.22">
+                <div class="wrap example-heading">
+                    <wje-breadcrumbs aria-label="Poloha na stránke">
+                        <wje-breadcrumb href="../index.html">Domov</wje-breadcrumb>
+                        <wje-breadcrumb href="katalog.html">Ukážky IDSK</wje-breadcrumb>
+                        <wje-breadcrumb href="komponenty.html">Komponenty</wje-breadcrumb>
+                        <wje-breadcrumb aria-current="page">Vysvetlivka označenia povinných polí</wje-breadcrumb>
+                    </wje-breadcrumbs>
+                    <h1 tabindex="-1">Vysvetlivka označenia povinných polí</h1>
+                </div>
+                <div id="example-body" class="wrap">
+                    <div class="demo-stack">
+                        <wje-toggle color="primary">Slovné označenie povinných polí</wje-toggle>
+                        <form class="demo-form" novalidate>
+                            <h2>Kontakt k podnetu</h2>
+                            <p class="required-legend" aria-hidden="true">
+                                Povinné polia sú označené hviezdičkou (
+                                <span>*</span>
+                                ).
+                            </p>
+                            <wje-input
+                                variant="standard"
+                                name="email"
+                                type="email"
+                                label="E-mail"
+                                required
+                                message-valuemissing="Zadajte e-mail."
+                                message-typemismatch="Zadajte platnú e-mailovú adresu."
+                            ></wje-input>
+                            <wje-input
+                                variant="standard"
+                                name="phone"
+                                type="tel"
+                                label="Telefón (nepovinné)"
+                            ></wje-input>
+                            <h3>Miesto podania</h3>
+                            <wje-input
+                                variant="standard"
+                                name="town"
+                                label="Mesto"
+                                value="Lipový Brod"
+                                required
+                                disabled
+                            ></wje-input>
+                            <wje-input
+                                variant="standard"
+                                name="district"
+                                label="Mestská časť (nepovinné)"
+                                value="Centrum"
+                                disabled
+                            ></wje-input>
+                            <div><wje-button type="submit" color="primary">Skontrolovať údaje</wje-button></div>
+                            <p role="status"></p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <aside id="example-notes" class="wrap" aria-label="Technické údaje ukážky">
+                <strong>1.22 · Vysvetlivka označenia povinných polí</strong>
+                <span>wje-input, wje-button, wje-toggle</span>
+                <a href="komponenty.html">Komponenty</a>
+                <a href="zalozky.html">Ďalej · Záložky</a>
+            </aside>
+        </main>
+        <idsk-footer></idsk-footer>
+    </body>
+</html>

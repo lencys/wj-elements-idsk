@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="sk-sk" data-theme="idsk">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Štítok a odznak | Lipový Brod | Ukážka WJ Elements</title>
+        <link rel="icon" href="data:,">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wj-elements@0.14.0/dist/styles.css">
+        <link rel="stylesheet" href="../css/light.css">
+        <link rel="stylesheet" href="../assets/fonts.css">
+        <link rel="stylesheet" href="../css/styles.css">
+        <link rel="stylesheet" href="../css/custom.css">
+
+        <script defer src="../components/wj.js"></script>
+        <script defer src="../components/base.js"></script>
+        <script defer src="../components/idsk-header-bar/header-bar.js"></script>
+        <script defer src="../components/idsk-feedback-bar/feedback-bar.js"></script>
+        <script defer src="../components/idsk-header/header.js"></script>
+        <script defer src="../components/idsk-footer/footer.js"></script>
+        <script defer src="../scripts/stitky.js"></script>
+    </head>
+    <body>
+        <a class="skip" href="#obsah"><span>Preskočiť na hlavný obsah</span></a>
+        <idsk-header active="komponenty.html"></idsk-header>
+        <main id="obsah" tabindex="-1">
+            <div id="example" data-page="1.25">
+                <div class="wrap example-heading">
+                    <wje-breadcrumbs aria-label="Poloha na stránke">
+                        <wje-breadcrumb href="../index.html">Domov</wje-breadcrumb>
+                        <wje-breadcrumb href="katalog.html">Ukážky IDSK</wje-breadcrumb>
+                        <wje-breadcrumb href="komponenty.html">Komponenty</wje-breadcrumb>
+                        <wje-breadcrumb aria-current="page">Štítok a odznak</wje-breadcrumb>
+                    </wje-breadcrumbs>
+                    <h1 tabindex="-1">Štítok a odznak</h1>
+                </div>
+                <div id="example-body" class="wrap">
+                    <div class="demo-stack city-tags">
+                        <h2>Filtrovať služby podľa témy</h2>
+                        <wje-select label="Veľkosť štítkov a odznakov" variant="standard" value="m">
+                            <wje-option value="s">Malá (S)</wje-option>
+                            <wje-option value="m">Stredná (M)</wje-option>
+                            <wje-option value="l">Veľká (L)</wje-option>
+                        </wje-select>
+                        <div class="demo-row" role="group" aria-label="Témy služieb">
+                            <wje-button fill="link" toggle="off" label="Bývanie" data-tone="blue">
+                                <span slot="toggle">
+                                    <wje-icon name="check"></wje-icon>
+                                    Bývanie
+                                </span>
+                                <span slot="toggle">
+                                    <wje-icon name="circle"></wje-icon>
+                                    Bývanie
+                                </span>
+                            </wje-button>
+                            <wje-button fill="link" toggle="off" label="Doprava" data-tone="white">
+                                <span slot="toggle">
+                                    <wje-icon name="check"></wje-icon>
+                                    Doprava
+                                </span>
+                                <span slot="toggle">
+                                    <wje-icon name="circle"></wje-icon>
+                                    Doprava
+                                </span>
+                            </wje-button>
+                            <wje-button fill="link" toggle="off" label="Odpad" data-tone="green">
+                                <span slot="toggle">
+                                    <wje-icon name="check"></wje-icon>
+                                    Odpad
+                                </span>
+                                <span slot="toggle">
+                                    <wje-icon name="circle"></wje-icon>
+                                    Odpad
+                                </span>
+                            </wje-button>
+                            <wje-button fill="link" toggle="off" label="Rodina" data-tone="orange">
+                                <span slot="toggle">
+                                    <wje-icon name="check"></wje-icon>
+                                    Rodina
+                                </span>
+                                <span slot="toggle">
+                                    <wje-icon name="circle"></wje-icon>
+                                    Rodina
+                                </span>
+                            </wje-button>
+                            <wje-button fill="link" toggle="off" label="Dane" data-tone="red">
+                                <span slot="toggle">
+                                    <wje-icon name="check"></wje-icon>
+                                    Dane
+                                </span>
+                                <span slot="toggle">
+                                    <wje-icon name="circle"></wje-icon>
+                                    Dane
+                                </span>
+                            </wje-button>
+                            <wje-button fill="link" toggle="off" label="Výstavba" data-tone="pink">
+                                <span slot="toggle">
+                                    <wje-icon name="check"></wje-icon>
+                                    Výstavba
+                                </span>
+                                <span slot="toggle">
+                                    <wje-icon name="circle"></wje-icon>
+                                    Výstavba
+                                </span>
+                            </wje-button>
+                            <wje-button fill="link" toggle="off" label="Školstvo" data-tone="purple">
+                                <span slot="toggle">
+                                    <wje-icon name="check"></wje-icon>
+                                    Školstvo
+                                </span>
+                                <span slot="toggle">
+                                    <wje-icon name="circle"></wje-icon>
+                                    Školstvo
+                                </span>
+                            </wje-button>
+                            <wje-button fill="link" toggle="off" label="Seniori" data-tone="teal">
+                                <span slot="toggle">
+                                    <wje-icon name="check"></wje-icon>
+                                    Seniori
+                                </span>
+                                <span slot="toggle">
+                                    <wje-icon name="circle"></wje-icon>
+                                    Seniori
+                                </span>
+                            </wje-button>
+                            <wje-button fill="link" toggle="off" label="Podnety" data-tone="olive">
+                                <span slot="toggle">
+                                    <wje-icon name="check"></wje-icon>
+                                    Podnety
+                                </span>
+                                <span slot="toggle">
+                                    <wje-icon name="circle"></wje-icon>
+                                    Podnety
+                                </span>
+                            </wje-button>
+                            <wje-button fill="link" toggle="off" label="Archív" data-tone="disabled" disabled>
+                                <span slot="toggle">
+                                    <wje-icon name="check"></wje-icon>
+                                    Archív
+                                </span>
+                                <span slot="toggle">
+                                    <wje-icon name="circle"></wje-icon>
+                                    Archív
+                                </span>
+                            </wje-button>
+                        </div>
+                        <div class="demo-row">
+                            <p role="status">Zobrazené služby – 9</p>
+                            <wje-badge data-tone="disabled">Archív nedostupný</wje-badge>
+                        </div>
+                        <div class="demo-stack">
+                            <article class="demo-row">
+                                <h3><a href="pobyt.html">Trvalý pobyt</a></h3>
+                                <wje-badge data-tone="blue">Bývanie</wje-badge>
+                            </article>
+                            <article class="demo-row">
+                                <h3><a href="parkovanie.html">Parkovanie</a></h3>
+                                <wje-badge data-tone="white">Doprava</wje-badge>
+                            </article>
+                            <article class="demo-row">
+                                <h3><a href="odpad.html">Odvoz odpadu</a></h3>
+                                <wje-badge data-tone="green">Odpad</wje-badge>
+                            </article>
+                            <article class="demo-row">
+                                <h3><a href="matrika.html">Matrika</a></h3>
+                                <wje-badge data-tone="orange">Rodina</wje-badge>
+                            </article>
+                            <article class="demo-row">
+                                <h3><a href="dane.html">Miestne dane</a></h3>
+                                <wje-badge data-tone="red">Dane</wje-badge>
+                            </article>
+                            <article class="demo-row">
+                                <h3><a href="stavby.html">Stavby a úpravy</a></h3>
+                                <wje-badge data-tone="pink">Výstavba</wje-badge>
+                            </article>
+                            <article class="demo-row">
+                                <h3><a href="skolky.html">Materské školy</a></h3>
+                                <wje-badge data-tone="purple">Školstvo</wje-badge>
+                            </article>
+                            <article class="demo-row">
+                                <h3><a href="pomoc.html">Pomoc seniorom</a></h3>
+                                <wje-badge data-tone="teal">Seniori</wje-badge>
+                            </article>
+                            <article class="demo-row">
+                                <h3><a href="podnety.html">Podnety obyvateľov</a></h3>
+                                <wje-badge data-tone="olive">Podnety</wje-badge>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <aside id="example-notes" class="wrap" aria-label="Technické údaje ukážky">
+                <strong>1.25 · Štítok a odznak</strong>
+                <span>wje-button, wje-badge, wje-icon, wje-select, wje-option</span>
+                <a href="komponenty.html">Komponenty</a>
+                <a href="krokovnik.html">Ďalej · Krokovník</a>
+            </aside>
+        </main>
+        <idsk-footer></idsk-footer>
+    </body>
+</html>

@@ -1,529 +1,250 @@
 <!doctype html>
 <html lang="sk-sk" data-theme="idsk">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Služby pre občanov | Lipový Brod | Ukážka WJ Elements</title>
-    <meta name="description" content="Neoficiálna ukážka témy podľa IDSK 3.2.0 na komponentoch WJ Elements. Vyhľadajte službu, pridajte podnet s fotografiou alebo si prezrite podnety vo fiktívnom meste Lipový Brod.">
-    <link rel="icon" href="data:,">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wj-elements@0.14.0/dist/styles.css">
-    <link rel="stylesheet" href="./light.css?v=20261222-5">
-    <link rel="stylesheet" href="./assets/fonts.css?v=20261221">
-    <link rel="stylesheet" href="./styles.css?v=20261222-1">
-    <link rel="stylesheet" href="./examples/element-controls.css?v=20261222-5">
-    <link rel="stylesheet" href="./custom.css?v=20261222-5">
-    <link rel="stylesheet" href="./examples/catalog.css?v=20261221-4">
-    <link rel="stylesheet" href="./examples/controls.css?v=20261222-5">
-    <link rel="stylesheet" href="./examples/components.css?v=20261222-5">
-    <link rel="stylesheet" href="./examples/patterns.css?v=20261222-1">
-    <link rel="stylesheet" href="./examples/templates.css?v=20261222-3">
-    <link rel="stylesheet" href="./examples/header.css?v=20261222-2">
-    <script>window.translations = new Map([["sk-sk", {}]]);</script>
-    <script type="module">
-        import { Localizer } from 'https://cdn.jsdelivr.net/npm/wj-elements@0.14.0/dist/wje-master.js';
-
-        Localizer.registerTranslation({
-            code: 'sk-sk',
-            'wj.stepper.button.previous': 'Späť',
-            'wj.stepper.button.next': 'Ďalej',
-            'wj.stepper.button.finish': 'Potvrdiť',
-            'wj.pagination.prev': 'Predchádzajúca strana',
-            'wj.pagination.next': 'Nasledujúca strana',
-            'wj.pagination.itemsPerPage': 'Zobrazené položky',
-            'wj.pagination.of': 'z',
-            'wj.file.upload.error.file.too.large': 'Vyberte fotografiu s veľkosťou najviac 5 MB.',
-            'wj.file.upload.error.max.files': 'Vybrali ste priveľa súborov. Skontrolujte uvedený limit.',
-            'wj.file.upload.error.invalid.type': 'Vyberte fotografiu vo formáte JPG alebo PNG.'
-        });
-    </script>
-    <script defer src="./examples/idsk-elements.js?v=20261222-5"></script>
-    <script defer src="./examples/stepper.js?v=20261222-4"></script>
-    <script defer src="./examples/header-bar.js?v=20261222-2"></script>
-    <script defer src="./examples/notification.js?v=20261222-2"></script>
-    <script defer src="./examples/feedback.js?v=20261222-2"></script>
-    <script defer src="./reports.js?v=20261221"></script>
-    <script defer src="./report.js?v=20261222-5"></script>
-    <script defer src="./examples/catalog.js?v=20261222-5"></script>
-    <script defer src="./examples/styles.js?v=20261222-5"></script>
-    <script defer src="./examples/controls.js?v=20261222-5"></script>
-    <script defer src="./examples/components.js?v=20261222-5"></script>
-    <script defer src="./examples/patterns.js?v=20261222-5"></script>
-    <script defer src="./examples/templates.js?v=20261222-5"></script>
-    <script defer src="./page.js?v=20261222-2"></script>
-</head>
-<body id="domov">
-    <a class="skip" href="#obsah"><span>Preskočiť na hlavný obsah</span></a>
-    <header>
-        <idsk-header-bar></idsk-header-bar>
-        <div class="wrap city-head">
-            <a class="city-logo" href="#domov">
-                <img src="./assets/state-sign.svg" width="33" height="41" alt="">
-                <span>Lipový Brod<small>Mestský úrad</small></span>
-                <span>Rezervácia<small>Lipový Brod</small></span>
-            </a>
-            <div class="city-tools">
-                <form role="search" aria-label="Vyhľadávanie v hlavičke">
-                    <wje-input variant="standard" aria-label="Názov služby" placeholder="Napr. parkovanie" hidden></wje-input>
-                    <wje-button type="submit" fill="link" color="primary" label="Vyhľadať službu" aria-expanded="false" aria-controls="suggestions">
-                        <wje-icon name="search"></wje-icon>
-                    </wje-button>
-                    <wje-menu id="suggestions" aria-label="Návrhy služieb"></wje-menu>
-                </form>
-                <wje-button data-member fill="link" color="primary" label="Moje podnety" href="#podnety"><wje-icon name="mail" filled></wje-icon></wje-button>
-                <wje-button data-member fill="link" color="primary" label="Oznamy" href="#oznamy"><wje-icon name="bell" filled></wje-icon></wje-button>
-                <wje-button fill="link" color="primary" label="Časté otázky" href="#otazky"><wje-icon name="help-circle"></wje-icon></wje-button>
-                <wje-dropdown placement="bottom-start" offset="5">
-                    <wje-button slot="trigger" color="primary" fill="link">Navigácia<wje-icon slot="end" name="chevron-down"></wje-icon></wje-button>
-                    <wje-menu active aria-label="Navigácia služby">
-                        <wje-menu-item href="#domov">Domov</wje-menu-item>
-                        <wje-menu-item href="#sluzby">Služby</wje-menu-item>
-                        <wje-menu-item href="#podnety">Podnety</wje-menu-item>
-                        <wje-menu-item href="#hodiny">Úradné hodiny</wje-menu-item>
-                        <wje-menu-item href="#katalog">Ukážky IDSK</wje-menu-item>
-                    </wje-menu>
-                </wje-dropdown>
-                <wje-button fill="link" color="primary" href="#kontakt">Kontakt</wje-button>
-                <wje-button data-login color="primary" fill="outline" aria-controls="mobile"><wje-icon name="user" filled slot="start"></wje-icon>Prihlásiť sa</wje-button>
-                <wje-button data-member data-profile color="primary" fill="link" aria-controls="mobile">
-                    <wje-avatar slot="start" label="Jana Lipová"><wje-icon slot="icon" name="user" filled></wje-icon></wje-avatar>
-                    <span>Jana<small>Profil mesta</small></span>
-                </wje-button>
-            </div>
-            <wje-button id="menu" fill="outline" color="primary" aria-expanded="false" aria-controls="mobile">
-                <wje-icon name="menu-2" slot="start"></wje-icon>Menu
-            </wje-button>
-        </div>
-        <nav id="nav" aria-label="Hlavná navigácia">
-            <wje-menu class="wrap" variant="megamenu" active aria-label="Hlavná navigácia" aria-orientation="horizontal">
-                <wje-menu-item href="#domov" aria-current="page">Domov</wje-menu-item>
-                <wje-menu-item href="#sluzby">Služby</wje-menu-item>
-                <wje-menu-item manual aria-label="Podnety">
-                    Podnety
-                    <wje-menu slot="submenu" placement="bottom-start" aria-label="Podnety">
-                        <wje-menu-item href="#podnety">Zoznam podnetov</wje-menu-item>
-                        <wje-menu-item href="#podnet">Pridať podnet</wje-menu-item>
-                    </wje-menu>
-                </wje-menu-item>
-                <wje-menu-item manual aria-label="Mestský úrad">
-                    Mestský úrad
-                    <wje-menu slot="submenu" placement="bottom-start" aria-label="Mestský úrad">
-                        <wje-menu-item href="#idsk-3-09">Mestský portál</wje-menu-item>
-                        <wje-menu-item href="#idsk-3-06">Rezervácia návštevy</wje-menu-item>
-                        <wje-menu-item href="#hodiny">Úradné hodiny</wje-menu-item>
-                        <wje-menu-item href="#otazky">Časté otázky</wje-menu-item>
-                        <wje-menu-item href="#kontakt">Kontakt</wje-menu-item>
-                    </wje-menu>
-                </wje-menu-item>
-                <wje-menu-item manual aria-label="Ukážky IDSK">
-                    Ukážky IDSK
-                    <wje-menu slot="submenu" placement="bottom-start" aria-label="Ukážky IDSK">
-                        <wje-menu-item href="#katalog">Všetky ukážky</wje-menu-item>
-                        <wje-menu-item href="#sablony">Šablóny stránok</wje-menu-item>
-                        <wje-menu-item href="#vzory">Vzory</wje-menu-item>
-                        <wje-menu-item href="#komponenty">Komponenty</wje-menu-item>
-                        <wje-menu-item href="#styly">Štýly a ikony</wje-menu-item>
-                        <wje-menu-item href="#rozdiely">Rozdiely oproti IDSK</wje-menu-item>
-                    </wje-menu>
-                </wje-menu-item>
-            </wje-menu>
-        </nav>
-    </header>
-    <wje-sliding-container id="mobile" variant="over" direction="right" max-width="min(320px, 100vw)"
-        animation-duration="180" animation-easing="ease-out" backdrop backdrop-dismiss hide-button aria-label="Menu">
-        <nav aria-label="Mobilná navigácia">
-            <div class="results">
-                <h2>Menu</h2>
-                <wje-button id="close" fill="link" color="primary" aria-label="Zavrieť menu"><wje-icon name="x"></wje-icon></wje-button>
-            </div>
-            <h3>Profil</h3>
-            <wje-button id="demo-login" color="primary" fill="outline"><wje-icon name="user" slot="start"></wje-icon>Prihlásiť sa v ukážke</wje-button>
-            <div id="mobile-profile" hidden>
-                <div class="demo-row"><wje-icon name="user-circle"></wje-icon><div>Jana Lipová<small>Ukážkový profil</small></div></div>
-                <dl>
-                    <dt>Číslo schránky</dt><dd>LB000042</dd>
-                    <dt>Zastupovanie</dt><dd>Vo vlastnom mene</dd>
-                </dl>
-                <wje-button color="primary" fill="outline" href="#podnety">Moje podnety</wje-button>
-                <wje-button color="primary" fill="link" data-switch-user>Prepnúť zastupovanie</wje-button>
-                <wje-button color="danger" fill="link" data-sign-out>Odhlásiť sa</wje-button>
-            </div>
-            <form id="drawer-search" role="search" aria-label="Vyhľadávanie v menu">
-                <wje-input variant="standard" label="Vyhľadávanie" placeholder="Napr. parkovanie"></wje-input>
-                <wje-button fill="outline" color="primary" type="submit" aria-label="Vyhľadať službu"><wje-icon name="search"></wje-icon></wje-button>
-            </form>
-            <div id="drawer-actions" hidden>
-                <h3>Akčný panel</h3>
-                <a href="#podnet"><wje-icon name="pencil"></wje-icon>Pridať podnet</a>
-                <a href="#idsk-3-06"><wje-icon name="calendar"></wje-icon>Rezervovať termín</a>
-            </div>
-            <h3>Navigácia</h3>
-            <wje-menu active aria-label="Hlavná navigácia">
-                <wje-menu-item href="#domov">Domov</wje-menu-item>
-                <wje-menu-item href="#hladat"><wje-icon slot="start" name="search"></wje-icon>Vyhľadať službu</wje-menu-item>
-                <wje-menu-item href="#sluzby">Všetky služby</wje-menu-item>
-                <wje-menu-item href="#podnety">Zoznam podnetov</wje-menu-item>
-                <wje-menu-item href="#podnet">Pridať podnet</wje-menu-item>
-                <wje-menu-item href="#idsk-3-09">Mestský portál</wje-menu-item>
-                <wje-menu-item href="#idsk-3-06">Rezervácia návštevy</wje-menu-item>
-                <wje-menu-item href="#hodiny">Úradné hodiny</wje-menu-item>
-                <wje-menu-item href="#otazky">Časté otázky</wje-menu-item>
-                <wje-menu-item href="#kontakt">Kontakt</wje-menu-item>
-                <wje-menu-item href="#katalog">Všetky ukážky</wje-menu-item>
-                <wje-menu-item href="#sablony">Šablóny stránok</wje-menu-item>
-                <wje-menu-item href="#vzory">Vzory</wje-menu-item>
-                <wje-menu-item href="#komponenty">Komponenty</wje-menu-item>
-                <wje-menu-item href="#styly">Štýly a ikony</wje-menu-item>
-                <wje-menu-item href="#rozdiely">Rozdiely oproti IDSK</wje-menu-item>
-            </wje-menu>
-        </nav>
-    </wje-sliding-container>
-
-    <main id="obsah" tabindex="-1">
-        <div id="directory">
-            <section class="wrap hero">
-                <div>
-                    <h1>Služby pre občanov</h1>
-                    <p class="lead">Vyberte si službu a zistite, kam ísť a čo si pripraviť pred návštevou úradu.</p>
-                    <form id="hladat" role="search" aria-label="Služby mesta">
-                        <wje-input variant="standard" name="q" label="Čo potrebujete vybaviť?" placeholder="Napríklad parkovanie" autocomplete="off"></wje-input>
-                        <wje-button type="submit" color="primary"><wje-icon slot="start" name="search"></wje-icon>Hľadať</wje-button>
-                    </form>
-                </div>
-                <wje-img src="./assets/lipovy-brod.webp" no-lazy alt="Radnica s hodinovou vežou a kamenný most v Lipovom Brode"></wje-img>
-            </section>
-            <section class="wrap" id="sluzby">
-                <div class="results">
-                    <h2 tabindex="-1" aria-live="polite" aria-atomic="true">Všetky služby</h2>
-                    <wje-button id="reset" fill="link" color="primary" hidden>Zobraziť všetky služby</wje-button>
-                </div>
-                <p id="empty" hidden>Skúste kratší výraz, napríklad „odpad“, alebo zobrazte všetky služby.</p>
-                <div class="services">
-                    <a href="#pobyt" data-keywords="byvanie bydlisko zmena adresy stahovanie trvaleho pobytu">
-                        <wje-card>
-                            <wje-card-content>
-                                <div aria-hidden="true"><wje-icon name="home"></wje-icon><wje-icon name="arrow-right"></wje-icon></div>
-                                <h3>Trvalý pobyt</h3>
-                                <p>Prihlásenie na novú adresu a potvrdenie o pobyte.</p>
-                            </wje-card-content>
-                        </wje-card>
-                    </a>
-                    <a href="#parkovanie" data-keywords="auto vozidlo rezidentska parkovacia karta doprava">
-                        <wje-card>
-                            <wje-card-content>
-                                <div aria-hidden="true"><wje-icon name="car"></wje-icon><wje-icon name="arrow-right"></wje-icon></div>
-                                <h3>Parkovanie</h3>
-                                <p>Rezidentská karta a parkovanie pre návštevy.</p>
-                            </wje-card-content>
-                        </wje-card>
-                    </a>
-                    <a href="#odpad" data-keywords="smeti kontajner smetne nadoby odvoz odpady recyklacia">
-                        <wje-card>
-                            <wje-card-content>
-                                <div aria-hidden="true"><wje-icon name="trash"></wje-icon><wje-icon name="arrow-right"></wje-icon></div>
-                                <h3>Odvoz odpadu</h3>
-                                <p>Termíny zberu, výmena nádoby a triedenie odpadu.</p>
-                            </wje-card-content>
-                        </wje-card>
-                    </a>
-                    <a href="#matrika" data-keywords="svadba narodenie umrtie rodny list sobasny list sobas">
-                        <wje-card>
-                            <wje-card-content>
-                                <div aria-hidden="true"><wje-icon name="file-certificate"></wje-icon><wje-icon name="arrow-right"></wje-icon></div>
-                                <h3>Matrika</h3>
-                                <p>Rodné a sobášne listy aj termíny sobášov.</p>
-                            </wje-card-content>
-                        </wje-card>
-                    </a>
-                    <a href="#dane" data-keywords="dan domu bytu pozemok pes poplatok">
-                        <wje-card>
-                            <wje-card-content>
-                                <div aria-hidden="true"><wje-icon name="receipt"></wje-icon><wje-icon name="arrow-right"></wje-icon></div>
-                                <h3>Miestne dane</h3>
-                                <p>Daň z nehnuteľnosti, daň za psa a miestne poplatky.</p>
-                            </wje-card-content>
-                        </wje-card>
-                    </a>
-                    <a href="#stavby" data-keywords="stavebny urad stavebne povolenie ohlasenie rekonstrukcia">
-                        <wje-card>
-                            <wje-card-content>
-                                <div aria-hidden="true"><wje-icon name="building-community"></wje-icon><wje-icon name="arrow-right"></wje-icon></div>
-                                <h3>Stavby a úpravy</h3>
-                                <p>Konzultácia k drobnej stavbe či úprave domu.</p>
-                            </wje-card-content>
-                        </wje-card>
-                    </a>
-                    <a href="#skolky" data-keywords="skolka skoly vzdelavanie deti dieta skolstvo">
-                        <wje-card>
-                            <wje-card-content>
-                                <div aria-hidden="true"><wje-icon name="school"></wje-icon><wje-icon name="arrow-right"></wje-icon></div>
-                                <h3>Materské školy</h3>
-                                <p>Zápis detí do škôlky a prehľad voľných miest.</p>
-                            </wje-card-content>
-                        </wje-card>
-                    </a>
-                    <a href="#pomoc" data-keywords="socialne sluzby opatrovanie dochodcovia seniori obedy">
-                        <wje-card>
-                            <wje-card-content>
-                                <div aria-hidden="true"><wje-icon name="heart-handshake"></wje-icon><wje-icon name="arrow-right"></wje-icon></div>
-                                <h3>Pomoc seniorom</h3>
-                                <p>Donáška obedov a domáca opatera.</p>
-                            </wje-card-content>
-                        </wje-card>
-                    </a>
-                </div>
-            </section>
-            <section class="wrap reports-link">
-                <div>
-                    <h2>Podnety pre mesto</h2>
-                    <p>Pomôžte upozorniť na výtlk, plný kôš alebo poruchu osvetlenia.</p>
-                </div>
-                <div class="actions">
-                    <a href="#podnety">Zoznam podnetov</a>
-                    <wje-button href="#podnet" color="primary"><wje-icon slot="start" name="plus"></wje-icon>Pridať podnet</wje-button>
-                </div>
-            </section>
-        </div>
-
-        <div id="detail" class="wrap" hidden>
-            <wje-breadcrumbs aria-label="Poloha na stránke"></wje-breadcrumbs>
-            <article id="pobyt" hidden>
-                <h1 tabindex="-1">Trvalý pobyt</h1>
-                <p class="lead">Sťahujete sa v rámci mesta alebo potrebujete potvrdenie o adrese? Na ohlasovni vám pomôžu s oboma požiadavkami.</p>
-                <h2>Ako sa pripraviť</h2>
-                <ul>
-                    <li>Pripravte si novú adresu vrátane súpisného čísla.</li>
-                    <li>Pri okienku povedzte, či potrebujete aj potvrdenie o pobyte.</li>
-                </ul>
-                <h2>Kam prísť</h2>
-                <p>Ohlasovňa pobytu<br>Prízemie, okienko 1</p>
-            </article>
-            <article id="parkovanie" hidden>
-                <h1 tabindex="-1">Parkovanie</h1>
-                <p class="lead">Pri dome môžete požiadať o rezidentskú kartu. Pre krátku návštevu si na rovnakom mieste overíte možnosti dočasného parkovania.</p>
-                <h2>Ako sa pripraviť</h2>
-                <ul>
-                    <li>Poznačte si evidenčné číslo vozidla a ulicu, na ktorej parkujete.</li>
-                    <li>Na dopravnom oddelení si overte zónu a obdobie platnosti karty.</li>
-                </ul>
-                <h2>Kam prísť</h2>
-                <p>Dopravné oddelenie<br>Prízemie, okienko 2</p>
-            </article>
-            <article id="odpad" hidden>
-                <h1 tabindex="-1">Odvoz odpadu</h1>
-                <p class="lead">Technické služby vám vyhľadajú najbližší termín odvozu zmesového aj triedeného odpadu pre vašu ulicu. Môžete tu nahlásiť aj poškodenú nádobu.</p>
-                <h2>Ako sa pripraviť</h2>
-                <ul>
-                    <li>Pripravte si názov ulice a číslo domu.</li>
-                    <li>Pri výmene nádoby uveďte jej objem a stručne opíšte poškodenie.</li>
-                </ul>
-                <h2>Kam prísť</h2>
-                <p>Technické služby<br>Prízemie, okienko 3</p>
-            </article>
-            <article id="matrika" hidden>
-                <h1 tabindex="-1">Matrika</h1>
-                <p class="lead">Na matrike si dohodnete termín obradu alebo sa informujete o vydaní ďalšieho vyhotovenia matričného dokladu.</p>
-                <h2>Ako sa pripraviť</h2>
-                <ul>
-                    <li>Pri plánovaní sobáša si vyberte dva vhodné termíny.</li>
-                    <li>Pri žiadosti o doklad si poznačte druh udalosti, dátum a miesto.</li>
-                </ul>
-                <h2>Kam prísť</h2>
-                <p>Matričný úrad<br>Prvé poschodie, miestnosť 12</p>
-            </article>
-            <article id="dane" hidden>
-                <h1 tabindex="-1">Miestne dane</h1>
-                <p class="lead">Potrebujete priradiť platbu alebo si ujasniť údaj na rozhodnutí? Pracovníci oddelenia daní vám vysvetlia jednotlivé položky.</p>
-                <h2>Ako sa pripraviť</h2>
-                <ul>
-                    <li>Pripravte si číslo rozhodnutia a rok, ktorého sa otázka týka.</li>
-                    <li>Pri otázke k platbe si poznačte dátum úhrady a variabilný symbol.</li>
-                </ul>
-                <h2>Kam prísť</h2>
-                <p>Oddelenie daní<br>Prvé poschodie, miestnosť 14</p>
-            </article>
-            <article id="stavby" hidden>
-                <h1 tabindex="-1">Stavby a úpravy</h1>
-                <p class="lead">Na konzultácii si prejdete svoj zámer s pracovníkom stavebného úradu. Pomôže vám zistiť, ktoré podklady si pripraviť na ďalší krok.</p>
-                <h2>Ako sa pripraviť</h2>
-                <ul>
-                    <li>Poznačte si polohu stavby a približné rozmery.</li>
-                    <li>Ak máte náčrt alebo fotografiu miesta, vezmite si ich na konzultáciu.</li>
-                </ul>
-                <h2>Kam prísť</h2>
-                <p>Stavebný úrad<br>Druhé poschodie, miestnosť 21</p>
-            </article>
-            <article id="skolky" hidden>
-                <h1 tabindex="-1">Materské školy</h1>
-                <p class="lead">Oddelenie školstva vedie prehľad mestských materských škôl. Poradí vám pri výbere zariadenia v blízkosti bydliska a oznámi termín zápisu.</p>
-                <h2>Ako sa pripraviť</h2>
-                <ul>
-                    <li>Vyberte si lokalitu a mesiac, odkedy chcete škôlku využívať.</li>
-                    <li>Overte si termín návštevy a dostupnosť miest priamo vo vybranej škôlke.</li>
-                </ul>
-                <h2>Kam prísť</h2>
-                <p>Oddelenie školstva<br>Prvé poschodie, miestnosť 16</p>
-            </article>
-            <article id="pomoc" hidden>
-                <h1 tabindex="-1">Pomoc seniorom</h1>
-                <p class="lead">Sociálne oddelenie poradí seniorom aj ich blízkym pri výbere pomoci v domácnosti. Na jednom mieste získate informácie o donáške jedla aj opatrovaní.</p>
-                <h2>Ako sa pripraviť</h2>
-                <ul>
-                    <li>Premyslite si, pri ktorých činnostiach by ste potrebovali pomoc.</li>
-                    <li>Dohodnite si rozhovor o možnostiach vo vašej časti mesta.</li>
-                </ul>
-                <h2>Kam prísť</h2>
-                <p>Sociálne oddelenie<br>Prízemie, okienko 4</p>
-            </article>
-            <wje-button href="#sluzby" color="primary"><wje-icon name="arrow-left" slot="start"></wje-icon>Späť na služby</wje-button>
-        </div>
-
-        <section id="podnety" class="wrap" hidden>
-            <wje-breadcrumbs aria-label="Poloha na stránke"></wje-breadcrumbs>
-            <div class="report-heading">
-                <h1 tabindex="-1">Podnety pre mesto</h1>
-                <wje-button href="#podnet" color="primary">Pridať podnet</wje-button>
-            </div>
-            <p class="lead">Pozrite si, čo už obyvatelia nahlásili a čo mesto vyriešilo. Ide o ukážku s vymyslenými údajmi.</p>
-            <p id="report-added" role="status" hidden><strong>Podnet ste pridali do ukážky.</strong> Vidíte ho iba vy do obnovenia stránky. Mestu sa nič neodoslalo.</p>
-
-            <div class="report-filters" role="search" aria-label="Filtrovať podnety">
-                <wje-input variant="standard" label="Hľadať v podnetoch" placeholder="Napríklad osvetlenie alebo Lipová"></wje-input>
-                <wje-select variant="standard" label="Stav podnetu" placeholder="Všetky stavy">
-                    <wje-option value="all">Všetky stavy</wje-option>
-                    <wje-option value="new">Prijatý</wje-option>
-                    <wje-option value="open">V riešení</wje-option>
-                    <wje-option value="done">Vyriešený</wje-option>
-                </wje-select>
-                <wje-checkbox>Len moje podnety</wje-checkbox>
-                <wje-button type="button" color="primary" fill="link">Zrušiť filtre</wje-button>
-            </div>
-            <h2 id="report-count" aria-live="polite" aria-atomic="true"></h2>
-            <p id="report-empty" hidden></p>
-            <wje-list aria-labelledby="report-count"></wje-list>
-        </section>
-
-        <section id="podnet" class="wrap" hidden>
-            <wje-breadcrumbs aria-label="Poloha na stránke"></wje-breadcrumbs>
-            <h1 tabindex="-1">Pridať podnet</h1>
-            <p class="lead">Všimli ste si poškodenú lavičku alebo nefunkčnú lampu? Opíšte, čo sa stalo a kde.</p>
-            <div class="report-layout">
-                <form id="report" novalidate autocomplete="off">
-                    <p>Polia označené hviezdičkou sú povinné.</p>
-                    <idsk-error-summary role="alert" hidden tabindex="-1"></idsk-error-summary>
-                    <wje-input name="title" id="report-title" variant="standard" label="Názov podnetu" required
-                        placeholder="Nefunguje lampa pri moste" maxlength="100"
-                        message-valuemissing="Napíšte krátky názov podnetu."></wje-input>
-                    <wje-radio-group label="Oblasť podnetu" name="category" id="report-category" required
-                        message-valuemissing="Vyberte oblasť podnetu.">
-                        <wje-radio value="cesty">Cesty a chodníky</wje-radio>
-                        <wje-radio value="svetlo">Verejné osvetlenie</wje-radio>
-                        <wje-radio value="zelen">Čistota a zeleň</wje-radio>
-                        <wje-radio value="ine">Iné</wje-radio>
-                    </wje-radio-group>
-                    <wje-input name="location" id="report-location" variant="standard" label="Miesto" required
-                        placeholder="Ulica, číslo domu alebo orientačný bod" maxlength="120"
-                        message-valuemissing="Uveďte, kde ste si problém všimli."></wje-input>
-                    <wje-textarea name="description" id="report-description" variant="standard" label="Opis podnetu" required rows="5" counter
-                        placeholder="Čo by bolo potrebné opraviť alebo zmeniť?"
-                        message-valuemissing="Stručne opíšte problém."></wje-textarea>
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Služby pre občanov | Lipový Brod | Ukážka WJ Elements</title>
+        <script src="scripts/old-links.js"></script>
+        <link rel="icon" href="data:,">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wj-elements@0.14.0/dist/styles.css">
+        <link rel="stylesheet" href="css/light.css">
+        <link rel="stylesheet" href="assets/fonts.css">
+        <link rel="stylesheet" href="css/styles.css">
+        <link rel="stylesheet" href="css/custom.css">
+        <script defer src="components/wj.js"></script>
+        <script defer src="components/base.js"></script>
+        <script defer src="components/idsk-header-bar/header-bar.js"></script>
+        <script defer src="components/idsk-feedback-bar/feedback-bar.js"></script>
+        <script defer src="components/idsk-header/header.js"></script>
+        <script defer src="components/idsk-footer/footer.js"></script>
+        <script defer src="scripts/services.js"></script>
+    </head>
+    <body id="domov">
+        <a class="skip" href="#obsah"><span>Preskočiť na hlavný obsah</span></a>
+        <idsk-header active="index.html"></idsk-header>
+        <main id="obsah" tabindex="-1">
+            <div id="directory">
+                <section class="wrap hero">
                     <div>
-                        <h2 id="file-label">Príloha (nepovinná)</h2>
-                        <p id="file-help">Jedna fotografia vo formáte JPG alebo PNG, najviac 5 MB.</p>
-                        <p id="file-error" role="alert" hidden></p>
-                        <wje-file-upload auto-process-files="false" max-files="1" max-file-size="5"
-                            accepted-types="image/jpeg,image/png" label="Vybrať fotografiu" aria-labelledby="file-label" aria-describedby="file-help">
-                            <span slot="button"><wje-icon name="paperclip" aria-hidden="true"></wje-icon> Vybrať fotografiu</span>
-                            <p data-file-prompt>Presuňte fotografiu sem alebo ju vyberte zo zariadenia.</p>
-                            <p data-file-limit>Ak chcete vybrať inú fotografiu, najprv odstráňte prílohu.</p>
-                        </wje-file-upload>
-                        <div class="attachment-info" hidden>
-                            <span></span>
-                            <wje-button type="button" fill="outline" color="primary">Odstrániť prílohu</wje-button>
-                        </div>
+                        <h1>Služby pre občanov</h1>
+                        <p class="lead">Vyberte si službu a zistite, kam ísť a čo si pripraviť pred návštevou úradu.</p>
+                        <form id="hladat" role="search" aria-label="Služby mesta">
+                            <wje-input
+                                variant="standard"
+                                name="q"
+                                label="Čo potrebujete vybaviť?"
+                                placeholder="Napríklad parkovanie"
+                                autocomplete="off"
+                            ></wje-input>
+                            <wje-button type="submit" color="primary">
+                                <wje-icon slot="start" name="search"></wje-icon>
+                                Hľadať
+                            </wje-button>
+                        </form>
+                    </div>
+                    <wje-img
+                        src="assets/lipovy-brod.webp"
+                        no-lazy
+                        alt="Radnica s hodinovou vežou a kamenný most v Lipovom Brode"
+                    ></wje-img>
+                </section>
+                <section class="wrap" id="sluzby">
+                    <div class="results">
+                        <h2 tabindex="-1" aria-live="polite" aria-atomic="true">Všetky služby</h2>
+                        <wje-button id="reset" fill="link" color="primary" hidden>Zobraziť všetky služby</wje-button>
+                    </div>
+                    <p id="empty" hidden>Skúste kratší výraz, napríklad „odpad“, alebo zobrazte všetky služby.</p>
+                    <div class="services">
+                        <a
+                            href="pages/pobyt.html"
+                            data-keywords="byvanie bydlisko zmena adresy stahovanie trvaleho pobytu"
+                        >
+                            <wje-card>
+                                <wje-card-content>
+                                    <div aria-hidden="true">
+                                        <wje-icon name="home"></wje-icon>
+                                        <wje-icon name="arrow-right"></wje-icon>
+                                    </div>
+                                    <h3>Trvalý pobyt</h3>
+                                    <p>Prihlásenie na novú adresu a potvrdenie o pobyte.</p>
+                                </wje-card-content>
+                            </wje-card>
+                        </a>
+                        <a
+                            href="pages/parkovanie.html"
+                            data-keywords="auto vozidlo rezidentska parkovacia karta doprava"
+                        >
+                            <wje-card>
+                                <wje-card-content>
+                                    <div aria-hidden="true">
+                                        <wje-icon name="car"></wje-icon>
+                                        <wje-icon name="arrow-right"></wje-icon>
+                                    </div>
+                                    <h3>Parkovanie</h3>
+                                    <p>Rezidentská karta a parkovanie pre návštevy.</p>
+                                </wje-card-content>
+                            </wje-card>
+                        </a>
+                        <a
+                            href="pages/odpad.html"
+                            data-keywords="smeti kontajner smetne nadoby odvoz odpady recyklacia"
+                        >
+                            <wje-card>
+                                <wje-card-content>
+                                    <div aria-hidden="true">
+                                        <wje-icon name="trash"></wje-icon>
+                                        <wje-icon name="arrow-right"></wje-icon>
+                                    </div>
+                                    <h3>Odvoz odpadu</h3>
+                                    <p>Termíny zberu, výmena nádoby a triedenie odpadu.</p>
+                                </wje-card-content>
+                            </wje-card>
+                        </a>
+                        <a
+                            href="pages/matrika.html"
+                            data-keywords="svadba narodenie umrtie rodny list sobasny list sobas"
+                        >
+                            <wje-card>
+                                <wje-card-content>
+                                    <div aria-hidden="true">
+                                        <wje-icon name="file-certificate"></wje-icon>
+                                        <wje-icon name="arrow-right"></wje-icon>
+                                    </div>
+                                    <h3>Matrika</h3>
+                                    <p>Rodné a sobášne listy aj termíny sobášov.</p>
+                                </wje-card-content>
+                            </wje-card>
+                        </a>
+                        <a href="pages/dane.html" data-keywords="dan domu bytu pozemok pes poplatok">
+                            <wje-card>
+                                <wje-card-content>
+                                    <div aria-hidden="true">
+                                        <wje-icon name="receipt"></wje-icon>
+                                        <wje-icon name="arrow-right"></wje-icon>
+                                    </div>
+                                    <h3>Miestne dane</h3>
+                                    <p>Daň z nehnuteľnosti, daň za psa a miestne poplatky.</p>
+                                </wje-card-content>
+                            </wje-card>
+                        </a>
+                        <a
+                            href="pages/stavby.html"
+                            data-keywords="stavebny urad stavebne povolenie ohlasenie rekonstrukcia"
+                        >
+                            <wje-card>
+                                <wje-card-content>
+                                    <div aria-hidden="true">
+                                        <wje-icon name="building-community"></wje-icon>
+                                        <wje-icon name="arrow-right"></wje-icon>
+                                    </div>
+                                    <h3>Stavby a úpravy</h3>
+                                    <p>Konzultácia k drobnej stavbe či úprave domu.</p>
+                                </wje-card-content>
+                            </wje-card>
+                        </a>
+                        <a href="pages/skolky.html" data-keywords="skolka skoly vzdelavanie deti dieta skolstvo">
+                            <wje-card>
+                                <wje-card-content>
+                                    <div aria-hidden="true">
+                                        <wje-icon name="school"></wje-icon>
+                                        <wje-icon name="arrow-right"></wje-icon>
+                                    </div>
+                                    <h3>Materské školy</h3>
+                                    <p>Zápis detí do škôlky a prehľad voľných miest.</p>
+                                </wje-card-content>
+                            </wje-card>
+                        </a>
+                        <a
+                            href="pages/pomoc.html"
+                            data-keywords="socialne sluzby opatrovanie dochodcovia seniori obedy"
+                        >
+                            <wje-card>
+                                <wje-card-content>
+                                    <div aria-hidden="true">
+                                        <wje-icon name="heart-handshake"></wje-icon>
+                                        <wje-icon name="arrow-right"></wje-icon>
+                                    </div>
+                                    <h3>Pomoc seniorom</h3>
+                                    <p>Donáška obedov a domáca opatera.</p>
+                                </wje-card-content>
+                            </wje-card>
+                        </a>
+                    </div>
+                </section>
+                <section class="wrap reports-link">
+                    <div>
+                        <h2>Podnety pre mesto</h2>
+                        <p>Pomôžte upozorniť na výtlk, plný kôš alebo poruchu osvetlenia.</p>
                     </div>
                     <div class="actions">
-                        <wje-button color="primary" type="submit">Pridať do zoznamu</wje-button>
-                        <a href="#podnety">Späť na zoznam</a>
+                        <a href="pages/podnety.html">Zoznam podnetov</a>
+                        <wje-button href="pages/podnet.html" color="primary">
+                            <wje-icon slot="start" name="plus"></wje-icon>
+                            Pridať podnet
+                        </wje-button>
                     </div>
-                </form>
-                <aside>
-                    <h2>Ako funguje ukážka</h2>
-                    <p>Podnet a fotografiu uvidíte len vy v tejto karte. Po obnovení stránky zmiznú. Mesto ich nedostane.</p>
-                    <p>Na vyskúšanie použite vymyslené údaje a fotografiu bez ľudí a osobných údajov.</p>
-                    <a href="#podnety">Pozrieť podnety</a>
-                </aside>
+                </section>
             </div>
-        </section>
 
-        <div id="example" hidden></div>
-        <aside id="example-notes" class="wrap" aria-label="Technické údaje ukážky" hidden></aside>
-
-        <section class="office">
-            <div class="wrap">
-                <div id="hodiny">
-                    <h2>Úradné hodiny</h2>
-                    <dl>
-                        <dt>Pondelok</dt><dd>8.00 – 15.00</dd>
-                        <dt>Utorok</dt><dd>8.00 – 15.00</dd>
-                        <dt>Streda</dt><dd>8.00 – 17.00</dd>
-                        <dt>Štvrtok</dt><dd>Nestránkový deň</dd>
-                        <dt>Piatok</dt><dd>8.00 – 12.00</dd>
-                    </dl>
+            <section class="office">
+                <div class="wrap">
+                    <div id="hodiny">
+                        <h2>Úradné hodiny</h2>
+                        <dl>
+                            <dt>Pondelok</dt>
+                            <dd>8.00 – 15.00</dd>
+                            <dt>Utorok</dt>
+                            <dd>8.00 – 15.00</dd>
+                            <dt>Streda</dt>
+                            <dd>8.00 – 17.00</dd>
+                            <dt>Štvrtok</dt>
+                            <dd>Nestránkový deň</dd>
+                            <dt>Piatok</dt>
+                            <dd>8.00 – 12.00</dd>
+                        </dl>
+                    </div>
+                    <div id="kontakt">
+                        <h2>Kontakt</h2>
+                        <p>
+                            <strong>Mestský úrad Lipový Brod</strong>
+                            <br>
+                            Lipové námestie 1
+                            <br>
+                            Lipový Brod
+                        </p>
+                        <p>Informačný pult nájdete na prízemí oproti hlavnému vchodu. Bezbariérový vstup je z parku.</p>
+                        <p>Ide o fiktívny úrad. Všetky údaje sú ilustračné.</p>
+                    </div>
                 </div>
-                <div id="kontakt">
-                    <h2>Kontakt</h2>
-                    <p><strong>Mestský úrad Lipový Brod</strong><br>Lipové námestie 1<br>Lipový Brod</p>
-                    <p>Informačný pult nájdete na prízemí oproti hlavnému vchodu. Bezbariérový vstup je z parku.</p>
-                    <p>Ide o fiktívny úrad. Všetky údaje sú ilustračné.</p>
-                </div>
-            </div>
-        </section>
-        <section class="wrap" id="otazky">
-            <h2>Časté otázky</h2>
-            <wje-accordion multiple>
-                <wje-accordion-item>
-                    <strong slot="headline">Musím si vopred dohodnúť termín?</strong>
-                    <p slot="content">Na bežné vybavenie stačí prísť počas úradných hodín. Ak plánujete sobáš, termín obradu si dohodnite na matrike.</p>
-                </wje-accordion-item>
-                <wje-accordion-item>
-                    <strong slot="headline">Kde môžem zaparkovať?</strong>
-                    <p slot="content">Krátkodobé parkovanie je za budovou úradu. Vyhradené miesta pre ľudí so zdravotným znevýhodnením sú pri vstupe z parku.</p>
-                </wje-accordion-item>
-                <wje-accordion-item>
-                    <strong slot="headline">Môžem cez túto stránku podať žiadosť?</strong>
-                    <p slot="content">Ide o ukážku webových komponentov. Môžete si vyskúšať, ako <a href="#podnet">pridať podnet</a>. Zostane iba v prehliadači a mestu sa nič neodošle.</p>
-                </wje-accordion-item>
-            </wje-accordion>
-        </section>
-    </main>
-    <div class="wrap back-row">
-        <wje-button id="back-top" color="primary"><wje-icon name="arrow-up" slot="start"></wje-icon>Späť hore</wje-button>
-    </div>
-    <idsk-feedback-bar id="feedback"></idsk-feedback-bar>
-    <footer>
-        <div class="wrap">
-            <nav aria-label="Odkazy v päte">
-                <a href="#idsk-3-10">Vyhlásenie o prístupnosti</a>
-                <a href="#kontakt">Kontakt</a>
-                <a href="./oznamy.xml">RSS</a>
-                <a href="#mapa">Mapa sídla</a>
-                <a href="#metodika">Metodické usmernenia</a>
-                <a href="#oznamy">Oznamy</a>
-                <a href="#bezpecnost">Základné zásady bezpečnosti</a>
-                <a href="#idsk-3-03">Nastavenia cookies</a>
-                <a href="#sukromie">Ochrana osobných údajov</a>
-            </nav>
-            <div class="footer-identity">
-                <div>
-                    <p>Prevádzkovateľom je mesto Lipový Brod.</p>
-                    <p>Správca je Mestský úrad Lipový Brod.</p>
-                </div>
-                <a class="city-logo" href="#domov">
-                    <img src="./assets/state-sign.svg" width="33" height="41" alt="">
-                    <span>Lipový Brod<small>Mestský úrad</small></span>
-                </a>
-            </div>
-        </div>
-    </footer>
-</body>
+            </section>
+            <section class="wrap" id="otazky">
+                <h2>Časté otázky</h2>
+                <wje-accordion multiple>
+                    <wje-accordion-item>
+                        <strong slot="headline">Musím si vopred dohodnúť termín?</strong>
+                        <p slot="content">
+                            Na bežné vybavenie stačí prísť počas úradných hodín. Ak plánujete sobáš, termín obradu si
+                            dohodnite na matrike.
+                        </p>
+                    </wje-accordion-item>
+                    <wje-accordion-item>
+                        <strong slot="headline">Kde môžem zaparkovať?</strong>
+                        <p slot="content">
+                            Krátkodobé parkovanie je za budovou úradu. Vyhradené miesta pre ľudí so zdravotným
+                            znevýhodnením sú pri vstupe z parku.
+                        </p>
+                    </wje-accordion-item>
+                    <wje-accordion-item>
+                        <strong slot="headline">Môžem cez túto stránku podať žiadosť?</strong>
+                        <p slot="content">
+                            Ide o ukážku webových komponentov. Môžete si vyskúšať, ako
+                            <a href="pages/podnet.html">pridať podnet</a>
+                            . Zostane iba v prehliadači a mestu sa nič neodošle.
+                        </p>
+                    </wje-accordion-item>
+                </wje-accordion>
+            </section>
+        </main>
+        <idsk-footer></idsk-footer>
+    </body>
 </html>

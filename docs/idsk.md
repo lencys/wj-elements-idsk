@@ -1,8 +1,8 @@
 # Lipový Brod vo WJ Elements 0.14.0
 
-[Všetky ukážky](https://lencys.github.io/wj-elements-idsk/#katalog) · [Komponenty](https://lencys.github.io/wj-elements-idsk/#komponenty) · [Vzory](https://lencys.github.io/wj-elements-idsk/#vzory) · [Šablóny](https://lencys.github.io/wj-elements-idsk/#sablony) · [Rozdiely](https://lencys.github.io/wj-elements-idsk/#rozdiely)
+[Všetky ukážky](https://lencys.github.io/wj-elements-idsk/pages/katalog.html) · [Komponenty](https://lencys.github.io/wj-elements-idsk/pages/komponenty.html) · [Vzory](https://lencys.github.io/wj-elements-idsk/pages/vzory.html) · [Šablóny](https://lencys.github.io/wj-elements-idsk/pages/sablony.html) · [Rozdiely](https://lencys.github.io/wj-elements-idsk/pages/rozdiely.html)
 
-Katalóg má 32 komponentov, 16 vzorov a 10 šablón podľa [IDSK 3.2.0 vo Figme](https://www.figma.com/community/file/1715011944034601606/idsk-3-2-0). Každá položka sa dá otvoriť samostatne. Prejdite napríklad z [portálu](https://lencys.github.io/wj-elements-idsk/#idsk-3-09) na [rezerváciu](https://lencys.github.io/wj-elements-idsk/#idsk-3-06) a odošlite prázdny formulár. Kliknutím na chybu sa vrátite na príslušné pole. Pri presune medzi krokmi zostanú rozpracované údaje zachované.
+Katalóg má 32 komponentov, 16 vzorov a 10 šablón podľa [IDSK 3.2.0 vo Figme](https://www.figma.com/community/file/1715011944034601606/idsk-3-2-0). Každá položka sa dá otvoriť samostatne. Prejdite napríklad z [portálu](https://lencys.github.io/wj-elements-idsk/pages/portal.html) na [rezerváciu](https://lencys.github.io/wj-elements-idsk/pages/rezervacia.html) a odošlite prázdny formulár. Kliknutím na chybu sa vrátite na príslušné pole. Pri presune medzi krokmi zostanú rozpracované údaje zachované.
 
 <a id="čo-by-pomohlo-doplniť-do-wj-elements"></a>
 
@@ -10,29 +10,35 @@ Katalóg má 32 komponentov, 16 vzorov a 10 šablón podľa [IDSK 3.2.0 vo Figme
 
 | Ukážka | Čo si môžete vyskúšať | Ako to funguje |
 | --- | --- | --- |
-| [1.07 Výber](https://lencys.github.io/wj-elements-idsk/#idsk-1-07), 2.06, 2.07, 3.02, 3.06 | Zúžte okno. Písmo hodnoty aj zástupného textu sa zmenší z 19 px na 16 px. | `--wje-select-font-size` preberá hodnotu `var(--wje-font-size)`. Pri chybe povinného výberu zobrazí slot `status-icon` ikonu vedľa šípky. |
-| [1.11 Súbory](https://lencys.github.io/wj-elements-idsk/#idsk-1-11) | Prejdite na tlačidlo klávesom Tab. Po pridaní troch fotografií sa výber aj pretiahnutie ďalších súborov vypnú. Odobratím fotografie ich znova povolíte. | Slot `button` obsahuje ikonu a text. Téma nastaví obrys cez `::part(upload-button-native):focus-visible`. Atribút `disabled` zachová vybrané prílohy. |
-| [1.23 Záložky](https://lencys.github.io/wj-elements-idsk/#idsk-1-23) | Pri zúžení okna otvorte ponuku **Ďalšie** a vyberte záložku, ktorá sa nezmestila do riadka. | Slot `more-trigger` určuje názov a šípku tlačidla ponuky. |
-| [1.29 Stránkovanie](https://lencys.github.io/wj-elements-idsk/#idsk-1-29) | Na šiestej strane z dvanástich vidíte na počítači čísla 4 až 8 a na mobile 5 až 7. Prvá a posledná strana zostávajú dostupné. | Šablóna mení `sibling-count` z 2 na 1. Sloty `previous-icon` a `next-icon` zobrazujú šípky ← a →. |
+| [1.07 Výber](https://lencys.github.io/wj-elements-idsk/pages/vyber.html), 2.06, 2.07, 3.02, 3.06 | Zúžte okno. Písmo hodnoty aj zástupného textu sa zmenší z 19 px na 16 px. | `--wje-select-font-size` preberá hodnotu `var(--wje-font-size)`. Pri chybe povinného výberu zobrazí slot `status-icon` ikonu vedľa šípky. |
+| [1.11 Súbory](https://lencys.github.io/wj-elements-idsk/pages/subory.html) | Prejdite na tlačidlo klávesom Tab. Po pridaní troch fotografií sa výber aj pretiahnutie ďalších súborov vypnú. Odobratím fotografie ich znova povolíte. | Slot `button` obsahuje ikonu a text. Téma nastaví obrys cez `::part(upload-button-native):focus-visible`. Atribút `disabled` zachová vybrané prílohy. |
+| [1.23 Záložky](https://lencys.github.io/wj-elements-idsk/pages/zalozky.html) | Pri zúžení okna otvorte ponuku **Ďalšie** a vyberte záložku, ktorá sa nezmestila do riadka. | Slot `more-trigger` určuje názov a šípku tlačidla ponuky. |
+| [1.29 Stránkovanie](https://lencys.github.io/wj-elements-idsk/pages/strankovanie.html) | Na šiestej strane z dvanástich vidíte na počítači čísla 4 až 8 a na mobile 5 až 7. Prvá a posledná strana zostávajú dostupné. | Šablóna mení `sibling-count` z 2 na 1. Sloty `previous-icon` a `next-icon` zobrazujú šípky ← a →. |
+
+## Úprava stránok
+
+V [priečinku so stránkami](../pages/) má každá ukážka vlastný HTML súbor. Texty, formuláre a odkazy upravíte priamo v ňom. Napríklad [kartička](../pages/karticka.html) používa iba komponenty. [Rezervácia](../pages/rezervacia.html) má aj [skript na kontrolu údajov](../scripts/rezervacia.js). Na pridanie stránky stačí vytvoriť HTML súbor a odkázať naň z [katalógu](../pages/katalog.html).
+
+Pôvodné odkazy s fragmentom ako `#idsk-3-06` presmeruje [úvodná stránka](../index.html) na príslušný súbor. Údaje z rezervácie, podnety, prílohy a voľby cookies zostanú v `sessionStorage` do zatvorenia karty. Použite vymyslené údaje a malé súbory. Pri nedostatku miesta formulár zobrazí chybu.
 
 ## Čo funguje už dnes
 
-- [light.css](../light.css) obsahuje farby, písmo, rozostupy a predvolené tokeny komponentov WJ Elements. [styles.css](../styles.css) upravuje HTML a rozloženie stránky. [custom.css](../custom.css) nastavuje tokeny pre konkrétne komponenty a ich varianty. [Štýly a ikony](../index.html#styly) zobrazujú aktuálne hodnoty vrátane všetkých siedmich farebných stupníc.
+- [light.css](../css/light.css) obsahuje farby, písmo, rozostupy a predvolené tokeny komponentov WJ Elements. [styles.css](../css/styles.css) upravuje HTML a rozloženie stránky. [custom.css](../css/custom.css) nastavuje tokeny pre konkrétne komponenty a ich varianty. [Štýly a ikony](../pages/styly.html) zobrazujú aktuálne hodnoty vrátane všetkých siedmich farebných stupníc.
 - Základné farby pochádzajú z IDSK 3.2.0. Medzistupne v `light.css` sme pre túto šablónu vypočítali lineárnou interpoláciou v priestore OKLab. Stupnice Primary a Complete používajú rovnakých šesť modrých odtieňov na rôznych pozíciách. Info kombinuje na každom stupni 85 % farby Contrast a 15 % farby Primary.
 - V hlavnej navigácii má sivý obrys pri ukázaní myšou 5 px a farbu `#757575`. Oranžový fokus má 3 px, farbu `#d96e00` a posun 2 px. Pri súčasnom stave ostáva viditeľná sivá aj oranžová. Otvorená položka má modrú spodnú čiaru. V podmenu má položka modrý vnútorný obrys a podčiarknutie. Chybné pole si ponechá červený okraj `#c3112b` aj pri fokuse.
-- Šesť vlastných prvkov `idsk-*` používa otvorený Shadow DOM. Každý načíta vlastný štýl a dedí tokeny z `light.css`. Dokument a prvky s tlačidlami alebo formulármi zdieľajú [štýly ovládacích prvkov](../examples/element-controls.css).
-- Do [informačnej lišty](../examples/notification.js) stačí vložiť nadpis, text a voliteľný odkaz alebo zoznam. Atribút `type` určuje stav. Ikonu a trvalo otvorený `wje-toast` vytvára komponent vo svojom Shadow DOM.
+- Osem vlastných prvkov `idsk-*` používa otvorený Shadow DOM. Každý načíta vlastný štýl a dedí tokeny z `light.css`. Dokument a prvky s tlačidlami alebo formulármi zdieľajú [štýly ovládacích prvkov](../css/element-controls.css).
+- Do [informačnej lišty](../components/idsk-notification-banner/notification-banner.js) stačí vložiť nadpis, text a voliteľný odkaz alebo zoznam. Atribút `type` určuje stav. Ikonu a trvalo otvorený `wje-toast` vytvára komponent vo svojom Shadow DOM.
 - `idsk-error-summary` prijíma zoznam dvojíc poľa a správy. Zameria súhrn a každý odkaz presunie fokus na neplatný prvok. Používa ho podnet aj rezervácia.
-- `idsk-title-fields` spája `wje-select` a `wje-button`. Atribút `position` vyberie tituly pred menom alebo za ním. Obe vlastné značky sú v `examples/idsk-elements.js`.
-- Do [krokovníka `idsk-stepper`](../examples/stepper.js) stačí vložiť odkazy na kroky a ako posledný odkaz na zhrnutie. Atribút `current` určuje číslo kroku od 1, `expanded` rozbalí zoznam. Komponent vytvorí `wje-accordion`, `wje-accordion-item` a `wje-progress-bar` vo svojom Shadow DOM a načíta [vlastné štýly](../examples/stepper.css).
+- `idsk-title-fields` spája `wje-select` a `wje-button`. Atribút `position` vyberie tituly pred menom alebo za ním. Oba prvky majú vlastné priečinky v [components/](../components/).
+- Do [krokovníka `idsk-stepper`](../components/idsk-stepper/stepper.js) stačí vložiť odkazy na kroky a ako posledný odkaz na zhrnutie. Atribút `current` určuje číslo kroku od 1, `expanded` rozbalí zoznam. Komponent vytvorí `wje-accordion`, `wje-accordion-item` a `wje-progress-bar` vo svojom Shadow DOM a načíta [vlastné štýly](../components/idsk-stepper/styles.css).
 - Oznamovacia lišta používa kartu. Tabuľka používa sémantické HTML a ovládanie WJ. Rozloženie sekcií zabezpečuje CSS.
 - Ilustrácie a texty sú mestské. Štátny znak v hlavičke aj päte pochádza z predlohy IDSK. Ide o neoficiálnu ukážku. Identita, e-mail, podnety, súhlasy, rezervácia aj zmena zastupovania sú simulované. Fotografie zostanú v prehliadači.
 
 ## Spoločná hlavička a päta
 
-Hlavička `idsk-header-bar` uvádza, že ide o ukážku. Z ponuky možno zmeniť jazyk jej informačného textu. Téma IDSK je zapnutá stále. Na konci stránky je jedna akcia **Späť hore** s ikonou, lišta `idsk-feedback-bar` a päta. Horný okraj lišty aj horný okraj päty tvoria samostatné čiary s hrúbkou 1 px a farbou `#bdbdbd`. Pri šírke 1 420 px má tlačidlo rozmer 127 × 45 px, lišta výšku 88 px a päta bez navigačných skupín 224 px. Pri 320 px má lišta výšku 207 px a päta 616 px.
+[Hlavička](../components/idsk-header/) obsahuje prvok `idsk-header-bar`, ktorý uvádza, že ide o ukážku. Z ponuky možno zmeniť jazyk jej informačného textu. Téma IDSK je zapnutá stále. Na konci stránky je jedna akcia **Späť hore** s ikonou, lišta `idsk-feedback-bar` a [päta](../components/idsk-footer/). Horný okraj lišty aj horný okraj päty tvoria samostatné čiary s hrúbkou 1 px a farbou `#bdbdbd`. Pri šírke 1 420 px má tlačidlo rozmer 127 × 45 px, lišta výšku 88 px a päta bez navigačných skupín 224 px. Pri 320 px má lišta výšku 207 px a päta 616 px.
 
-Technický blok s názvom, zoznamom prvkov a odkazmi je na samostatnom riadku pod obsahom. Ak v súbore [index.html](../index.html) vynecháte riadok s `<aside id="example-notes" …></aside>`, zmizne aj jeho okraj a odsadenie. [Ukážka 404](404.png) a [rovnaká stránka po vynechaní bloku](404-clean.png).
+Technický blok s názvom, zoznamom prvkov a odkazmi je na samostatnom riadku pod obsahom. Ak v [súbore ukážky](../pages/chyba-404.html) vynecháte celý blok `<aside id="example-notes" …></aside>`, zmizne aj jeho okraj a odsadenie. [Ukážka 404](404.png) a [rovnaká stránka po vynechaní bloku](404-clean.png).
 
 ## Ako čítať kontrolu
 
@@ -44,7 +50,7 @@ Rozloženie každej stránky sme preverili v Chrome a WebKite pri šírkach 320,
 
 ## 1. Komponenty
 
-### [1.01 Hlavička](https://lencys.github.io/wj-elements-idsk/#idsk-1-01)
+### [1.01 Hlavička](https://lencys.github.io/wj-elements-idsk/pages/hlavicka.html)
 
 Počet podkladov z Figmy – 67
 
@@ -53,7 +59,7 @@ Počet podkladov z Figmy – 67
 - **Kontrola** — Chrome a WebKit, 320 – 1 440 px. Horná lišta má 121 alebo 49 px. Overené rozbalenie, výber jazyka klávesnicou aj kliknutím, Escape, správy, profil a podmenu. Súčasne nameraný sivý vonkajší tieň 5 px a oranžový obrys 3 px s odstupom 2 px.
 - **Odlišnosť** — Jazyk sa mení len na hornej lište. Ukážkový profil používa iniciály, bez fotografie a skutočného prihlásenia.
 
-### [1.02 Päta](https://lencys.github.io/wj-elements-idsk/#idsk-1-02)
+### [1.02 Päta](https://lencys.github.io/wj-elements-idsk/pages/pata.html)
 
 Počet podkladov z Figmy – 8
 
@@ -62,7 +68,7 @@ Počet podkladov z Figmy – 8
 - **Kontrola** — V oboch prehliadačoch sa pri každej z piatich volieb zobrazil správny počet skupín. Presun na pätu nastavil fokus na jej prvý odkaz.
 - **Identita** — Päta používa rovnaký znak a názov mestského úradu ako hlavička portálu. Odkaz vedie na domovskú stránku.
 
-### [1.03 Tlačidlo](https://lencys.github.io/wj-elements-idsk/#idsk-1-03)
+### [1.03 Tlačidlo](https://lencys.github.io/wj-elements-idsk/pages/tlacidlo.html)
 
 Počet podkladov z Figmy – 66
 
@@ -71,16 +77,16 @@ Počet podkladov z Figmy – 66
 - **Kontrola** — Chrome aj WebKit. Namerané rozmery všetkých piatich ikonových tlačidiel 49 × 49, 41 × 41 a 35 × 35 px. Overené popisy, zmena farby počas stlačenia a zakázanie tlačidiel. Pri hover ostal text oboch bielych tlačidiel biely na #072c66, pri stlačení modrý na #eff5fe.
 - **Odlišnosť** — Ikony vychádzajú zo sady WJ. Na malej obrazovke sa textové varianty ukladajú pod seba.
 
-### [1.04 Oznámenie o používaní cookies](https://lencys.github.io/wj-elements-idsk/#idsk-1-04)
+### [1.04 Oznámenie o používaní cookies](https://lencys.github.io/wj-elements-idsk/pages/cookie-lista.html)
 
 Počet podkladov z Figmy – 8
 
 - **Pred úpravou** — Prijatie bolo zvýraznené oproti odmietnutiu. Chýbal samostatný variant iba s nevyhnutnými cookies a zatvárateľné potvrdenia.
 - **Po úprave** — Obe voľby majú rovnocenné obrysové tlačidlá. Súčasťou sú stav po prijatí a odmietnutí, nevyhnutné cookies, nastavenia aj vysúvacia lišta s prekrytím.
 - **Kontrola** — Prijatie zmenilo obe voľby na true. Po zatvorení, znovuotvorení a odmietnutí v paneli boli obe false. Escape panel zavrel v oboch prehliadačoch.
-- **Odlišnosť** — Voľba sa drží v pamäti ukážky. Prehliadač neukladá skutočný súhlas.
+- **Odlišnosť** — Voľba sa drží v aktuálnej karte. Prehliadač neukladá skutočný súhlas.
 
-### [1.05 Textové pole](https://lencys.github.io/wj-elements-idsk/#idsk-1-05)
+### [1.05 Textové pole](https://lencys.github.io/wj-elements-idsk/pages/textove-pole.html)
 
 Počet podkladov z Figmy – 38
 
@@ -89,7 +95,7 @@ Počet podkladov z Figmy – 38
 - **Kontrola** — V oboch prehliadačoch som overil prázdny vstup, návrat fokusu, chybu v slovenčine, vyplnenie adresy, náhľad a reset. Ďalšia kontrola v Chrome zahŕňala 38 stavov poľa podľa predlohy na šírkach 320 a 1 420 px.
 - **Odlišnosť** — Popis a pomocný text sa skladajú cez label a wje-tooltip. WJ zobrazuje chybu pri poli pred doplnkovým textom. Pri vypĺňaní povinného poľa zanikne chyba hneď po vložení platného textu. Vo Figme sú aj varianty s chybou počas písania.
 
-### [1.06 Viacriadkové textové pole](https://lencys.github.io/wj-elements-idsk/#idsk-1-06)
+### [1.06 Viacriadkové textové pole](https://lencys.github.io/wj-elements-idsk/pages/viacriadkove-pole.html)
 
 Počet podkladov z Figmy – 38
 
@@ -98,7 +104,7 @@ Počet podkladov z Figmy – 38
 - **Kontrola** — Chrome aj WebKit zobrazili chybu, náhľad a vymazanie. Pri vložení 101 znakov sa vložilo 100 a reset vrátil počítadlo na 0/100. Ďalšia kontrola v Chrome zahŕňala 38 stavov poľa podľa predlohy na šírkach 320 a 1 420 px.
 - **Odlišnosť** — Po zadaní platného opisu chyba povinného poľa zmizne. Figma obsahuje aj varianty s chybou počas písania. Ikony pochádzajú zo sady WJ.
 
-### [1.07 Rozbaľovací zoznam](https://lencys.github.io/wj-elements-idsk/#idsk-1-07)
+### [1.07 Rozbaľovací zoznam](https://lencys.github.io/wj-elements-idsk/pages/vyber.html)
 
 Počet podkladov z Figmy – 34
 
@@ -107,7 +113,7 @@ Počet podkladov z Figmy – 34
 - **Kontrola** — V oboch prehliadačoch som overil chybu prázdnej voľby, otvorenie ponuky, stredu s údajom 8.00 – 17.00 a reset na prázdny výber. Ďalšia kontrola v Chrome zahŕňala 24 stavov poľa podľa predlohy na šírkach 320 a 1 420 px.
 - **Štýl** — Pri odoslaní prázdneho poľa sa vedľa šípky zobrazí chybová ikona v slote `status-icon`. Po výbere dňa zmizne.
 
-### [1.08 Zaškrtávacie pole](https://lencys.github.io/wj-elements-idsk/#idsk-1-08)
+### [1.08 Zaškrtávacie pole](https://lencys.github.io/wj-elements-idsk/pages/checkbox.html)
 
 Počet podkladov z Figmy – 14
 
@@ -116,7 +122,7 @@ Počet podkladov z Figmy – 14
 - **Kontrola** — Začiarknutie prvej témy, náhľad a vymazanie fungovali v Chrome aj WebKite. Vizuálne overené obe zakázané možnosti a kombinácia hover a focus na štvorčeku.
 - **Štýl** — Téma dopĺňa 2 px okraj. Výber a ovládanie klávesnicou obsluhuje WJ.
 
-### [1.09 Prepínacie pole](https://lencys.github.io/wj-elements-idsk/#idsk-1-09)
+### [1.09 Prepínacie pole](https://lencys.github.io/wj-elements-idsk/pages/radio.html)
 
 Počet podkladov z Figmy – 14
 
@@ -125,7 +131,7 @@ Počet podkladov z Figmy – 14
 - **Kontrola** — Overený výber Pešo, výsledný pokyn a vymazanie v oboch prehliadačoch. Vizuálne overené oba zakázané stavy aj kombinácia hover a focus na krúžku.
 - **Štýl** — Stredová bodka vybranej možnosti má priemer 20 px na počítači a 10 px na mobile.
 
-### [1.10 Prehľad s chybovými hláseniami](https://lencys.github.io/wj-elements-idsk/#idsk-1-10)
+### [1.10 Prehľad s chybovými hláseniami](https://lencys.github.io/wj-elements-idsk/pages/chyby.html)
 
 Počet podkladov z Figmy – 2
 
@@ -134,7 +140,7 @@ Počet podkladov z Figmy – 2
 - **Kontrola** — Prázdny formulár vytvoril tri odkazy. Prvý preniesol fokus na názov. Po doplnení troch polí sa v oboch prehliadačoch súhrn skryl a zobrazilo sa potvrdenie.
 - **Odlišnosť** — Tvar výstražnej ikony vychádza z dostupnej sady WJ.
 
-### [1.11 Pole na nahratie súboru](https://lencys.github.io/wj-elements-idsk/#idsk-1-11)
+### [1.11 Pole na nahratie súboru](https://lencys.github.io/wj-elements-idsk/pages/subory.html)
 
 Počet podkladov z Figmy – 23
 
@@ -143,7 +149,7 @@ Počet podkladov z Figmy – 23
 - **Kontrola** — Chrome a WebKit. Dve PNG a jeden odmietnutý TXT, prekročenie limitu, tretí súbor, odstránenie prostredného a doplnenie ďalšieho. V 3.06 – 3.08 overená jedna príloha, jej názov v súhrne aj odstránenie.
 - **Odlišnosť** — Súbory zostávajú v prehliadači. Priebeh ukazuje ich čítanie. Po dosiahnutí limitu zostanú náhľady aj tlačidlá na odstránenie dostupné.
 
-### [1.12 Akordeón](https://lencys.github.io/wj-elements-idsk/#idsk-1-12)
+### [1.12 Akordeón](https://lencys.github.io/wj-elements-idsk/pages/akordeon.html)
 
 Počet podkladov z Figmy – 8
 
@@ -152,7 +158,7 @@ Počet podkladov z Figmy – 8
 - **Kontrola** — Enter otvoril a medzerník zatvoril prvú položku. Aria-expanded sa v Chrome aj WebKite zmenilo z true na false. Na mobile som overil zalomenie štítkov.
 - **Odlišnosť** — Štítky využívajú dostupné varianty WJ. Rozloženie šípky a obsahu riadi wje-accordion-item.
 
-### [1.13 Omrvinková navigácia](https://lencys.github.io/wj-elements-idsk/#idsk-1-13)
+### [1.13 Omrvinková navigácia](https://lencys.github.io/wj-elements-idsk/pages/navigacia.html)
 
 Počet podkladov z Figmy – 4
 
@@ -161,7 +167,7 @@ Počet podkladov z Figmy – 4
 - **Kontrola** — Chrome aj WebKit zobrazili päť úrovní. Výber Šablóny stránok otvoril #sablony.
 - **Odlišnosť** — Oddeľovač vychádza z ikony WJ.
 
-### [1.14 Informačná lišta](https://lencys.github.io/wj-elements-idsk/#idsk-1-14)
+### [1.14 Informačná lišta](https://lencys.github.io/wj-elements-idsk/pages/informacna-lista.html)
 
 Počet podkladov z Figmy – 8
 
@@ -170,7 +176,7 @@ Počet podkladov z Figmy – 8
 - **Kontrola** — V oboch prehliadačoch som vizuálne porovnal štyri stavy a overil odkaz z informácie o zbere na #odpad.
 - **Odlišnosť** — Plné ikony zo sady WJ majú mierne odlišné tvary ako v predlohe.
 
-### [1.15 Lišta spätnej väzby](https://lencys.github.io/wj-elements-idsk/#idsk-1-15)
+### [1.15 Lišta spätnej väzby](https://lencys.github.io/wj-elements-idsk/pages/spatna-vazba.html)
 
 Počet podkladov z Figmy – 4
 
@@ -179,7 +185,7 @@ Počet podkladov z Figmy – 4
 - **Kontrola** — V oboch prehliadačoch som vyskúšal Nie, návrat k výberu, Áno, formulár a potvrdenie hlásenia. Stav po hodnotení som overil aj v 3.06.
 - **Odlišnosť** — Spätná väzba a oznámenie zostávajú v prehliadači bez prenosu na server.
 
-### [1.16 Oznamovacia lišta](https://lencys.github.io/wj-elements-idsk/#idsk-1-16)
+### [1.16 Oznamovacia lišta](https://lencys.github.io/wj-elements-idsk/pages/oznamovacia-lista.html)
 
 Počet podkladov z Figmy – 8
 
@@ -188,7 +194,7 @@ Počet podkladov z Figmy – 8
 - **Kontrola** — V oboch prehliadačoch som zatvoril jednotlivo všetky štyri lišty a overil ich hromadné obnovenie.
 - **Odlišnosť** — Ikony sú zo sady WJ. Pozadie siaha po okraje stránky, obsah má šírku do 1 120 px a text do 740 px.
 
-### [1.17 Kartička](https://lencys.github.io/wj-elements-idsk/#idsk-1-17)
+### [1.17 Kartička](https://lencys.github.io/wj-elements-idsk/pages/karticka.html)
 
 Počet podkladov z Figmy – 6
 
@@ -196,7 +202,7 @@ Počet podkladov z Figmy – 6
 - **Po úprave** — Dve zvislé a jedna vodorovná karta obsahujú obrázok, dátum a odznaky. Celá plocha je odkaz s výrazným hoverom a fokusom. Na mobile je obrázok hore.
 - **Kontrola** — V Chrome aj WebKite som aktivoval kartu klávesom Enter a overil prechod na Parkovanie. Skontroloval som skladanie kariet od 320 do 1 380 px.
 
-### [1.18 Rázcestník](https://lencys.github.io/wj-elements-idsk/#idsk-1-18)
+### [1.18 Rázcestník](https://lencys.github.io/wj-elements-idsk/pages/razcestnik.html)
 
 Počet podkladov z Figmy – 20
 
@@ -204,7 +210,7 @@ Počet podkladov z Figmy – 20
 - **Po úprave** — Šesť rázcestníkov ukazuje interný aj externý cieľ, ikonu hore, vľavo aj variant bez ikony. Úzky displej presunie bočnú ikonu nad názov.
 - **Kontrola** — Na dvoch susedných kartách som skontroloval sivý hover aj oranžový fokus po Tab. Enter otvoril Trvalý pobyt.
 
-### [1.19 Dátová lišta](https://lencys.github.io/wj-elements-idsk/#idsk-1-19)
+### [1.19 Dátová lišta](https://lencys.github.io/wj-elements-idsk/pages/datova-lista.html)
 
 Počet podkladov z Figmy – 4
 
@@ -213,7 +219,7 @@ Počet podkladov z Figmy – 4
 - **Kontrola** — Prázdne povinné pole vyvolalo chybu. Po oprave som uložil novú ulicu, odstránil adresu a obnovil ju so zmenenou ulicou.
 - **Odlišnosť** — Ukážka neobsahuje odoslanie hlásenia chyby správcovi externého registra.
 
-### [1.20 Vysvetlivka](https://lencys.github.io/wj-elements-idsk/#idsk-1-20)
+### [1.20 Vysvetlivka](https://lencys.github.io/wj-elements-idsk/pages/vysvetlivka.html)
 
 Počet podkladov z Figmy – 12
 
@@ -222,7 +228,7 @@ Počet podkladov z Figmy – 12
 - **Kontrola** — Overil som zákaz aktivácie piatej ikony, pri štyroch polohách otvorenie, okraje displeja a Escape. Pri 390 px som overil aj opakovaný dotyk a medzerník.
 - **Štýl** — Hrot v slote `arrow` má rozmer 24 × 21 px a otáča sa podľa umiestnenia bubliny.
 
-### [1.21 Oddeľovač](https://lencys.github.io/wj-elements-idsk/#idsk-1-21)
+### [1.21 Oddeľovač](https://lencys.github.io/wj-elements-idsk/pages/oddelovac.html)
 
 Počet podkladov z Figmy – 2
 
@@ -230,7 +236,7 @@ Počet podkladov z Figmy – 2
 - **Po úprave** — Tematický predel hr má hrúbku 2 px a farbu #757575. Dekoratívny wje-divider má 1 px, farbu #bdbdbd a je skrytý pre čítačky.
 - **Kontrola** — Chrome aj WebKit potvrdili vypočítané výšky 2 a 1 px aj obe farby.
 
-### [1.22 Vysvetlivka označenia povinných polí](https://lencys.github.io/wj-elements-idsk/#idsk-1-22)
+### [1.22 Vysvetlivka označenia povinných polí](https://lencys.github.io/wj-elements-idsk/pages/povinne-polia.html)
 
 Počet podkladov z Figmy – 7
 
@@ -238,7 +244,7 @@ Počet podkladov z Figmy – 7
 - **Po úprave** — Legenda aj povinné pole majú červenú hviezdičku. Prepínač ju nahradí slovom „povinné“ a skryje legendu. Mesto a mestská časť ukazujú sivé povinné aj nepovinné označenie zakázaných polí.
 - **Kontrola** — Overil som farbu #c3112b, odmietnutie prázdneho e-mailu, prijatie platného e-mailu, dve zakázané polia a zmenu označenia pri e-maile aj meste.
 
-### [1.23 Záložky](https://lencys.github.io/wj-elements-idsk/#idsk-1-23)
+### [1.23 Záložky](https://lencys.github.io/wj-elements-idsk/pages/zalozky.html)
 
 Počet podkladov z Figmy – 44
 
@@ -246,7 +252,7 @@ Počet podkladov z Figmy – 44
 - **Po úprave** — Štyri dostupné možnosti a zakázaná záložka Rezervácie majú orámovanie, zvýraznenie výberu, hover a fokus. Záložky, ktoré sa nezmestia do riadka, sa presunú do ponuky **Ďalšie** so šípkou nadol.
 - **Kontrola** — Overil som zmenu panelu klikom, šípkou, Home a End. Rezervácie nešlo aktivovať ani klikom ani cez End. Na 320 px som cez menu otvoril Bezbariérový prístup.
 
-### [1.24 Modálne okno](https://lencys.github.io/wj-elements-idsk/#idsk-1-24)
+### [1.24 Modálne okno](https://lencys.github.io/wj-elements-idsk/pages/dialog.html)
 
 Počet podkladov z Figmy – 11
 
@@ -255,7 +261,7 @@ Počet podkladov z Figmy – 11
 - **Kontrola** — Po vyplnení e-mailu som uložil údaje a overil výpis. Dlhý formulár som otvoril na mobile aj desktope a zavrel cez Escape.
 - **Odlišnosť** — Posuvník a prechod pri otvorení zostávajú štandardné pre WJ a daný prehliadač.
 
-### [1.25 Štítok a odznak](https://lencys.github.io/wj-elements-idsk/#idsk-1-25)
+### [1.25 Štítok a odznak](https://lencys.github.io/wj-elements-idsk/pages/stitky.html)
 
 Počet podkladov z Figmy – 38
 
@@ -263,7 +269,7 @@ Počet podkladov z Figmy – 38
 - **Po úprave** — Deväť farebných tém filtruje zoznam služieb. Prepínacie wje-button menia krúžok na zaškrtnutie, wje-badge označujú výsledky a Archív je zakázaný. Výber S, M a L mení veľkosť štítkov aj odznakov.
 - **Kontrola** — Po výbere jednej témy zostala jedna služba. Opakovaným dotykom som obnovil všetkých deväť. V oboch prehliadačoch som zmeral zhodné výšky štítka aj odznaku 25, 28 a 36 px.
 
-### [1.26 Krokovník](https://lencys.github.io/wj-elements-idsk/#idsk-1-26)
+### [1.26 Krokovník](https://lencys.github.io/wj-elements-idsk/pages/krokovnik.html)
 
 Počet podkladov z Figmy – 26
 
@@ -272,7 +278,7 @@ Počet podkladov z Figmy – 26
 - **Kontrola** — Po prechode na druhý krok ukazoval pruh 33 %. Po zadaní adresy a priamom prechode na zhrnutie zostala hodnota zachovaná aj pôvodná adresa stránky.
 - **Odlišnosť** — V tejto ukážke sa kroky menia lokálne bez obnovy stránky. Každý krok nemá vlastnú adresu URL.
 
-### [1.27 Odkaz](https://lencys.github.io/wj-elements-idsk/#idsk-1-27)
+### [1.27 Odkaz](https://lencys.github.io/wj-elements-idsk/pages/odkaz.html)
 
 Počet podkladov z Figmy – 56
 
@@ -281,7 +287,7 @@ Počet podkladov z Figmy – 56
 - **Kontrola** — V oboch prehliadačoch som cez lokálny HTTP server overil stiahnutie radnica.svg. Pri priamom otvorení HTML zo súboru prehliadače SVG namiesto stiahnutia otvorili.
 - **Odlišnosť** — Ukážka nekombinuje každý typ odkazu so všetkými veľkosťami a pozadiami. Prehrávanie na externej stránke nebolo testované.
 
-### [1.28 Tabuľka](https://lencys.github.io/wj-elements-idsk/#idsk-1-28)
+### [1.28 Tabuľka](https://lencys.github.io/wj-elements-idsk/pages/tabulka.html)
 
 Počet podkladov z Figmy – 39
 
@@ -290,7 +296,7 @@ Počet podkladov z Figmy – 39
 - **Kontrola** — Dvakrát som zmenil poradie podľa času zatvorenia, overil aria-sort a rozbalil detail prvého riadka. Ani pri 320 px nebolo treba vodorovne rolovať.
 - **Odlišnosť** — Použitá je sémantická HTML tabuľka s ovládaním cez wje-button. Neobsahuje všetky kombinácie stavov jednotlivých buniek.
 
-### [1.29 Paginácia](https://lencys.github.io/wj-elements-idsk/#idsk-1-29)
+### [1.29 Paginácia](https://lencys.github.io/wj-elements-idsk/pages/strankovanie.html)
 
 Počet podkladov z Figmy – 62
 
@@ -299,7 +305,7 @@ Počet podkladov z Figmy – 62
 - **Kontrola** — Overil som druhú aj poslednú stranu, odmietnutie strany 17 z 12 a zmenu z 10 na 20 položiek. Enter v poli na 390 px otvoril štvrtú stranu s termínmi 31 až 40.
 - **Odlišnosť** — Aktuálna strana sa neukladá do URL.
 
-### [1.30 Tlačidlo Späť hore](https://lencys.github.io/wj-elements-idsk/#idsk-1-30)
+### [1.30 Tlačidlo Späť hore](https://lencys.github.io/wj-elements-idsk/pages/spat-hore.html)
 
 Počet podkladov z Figmy – 3
 
@@ -307,7 +313,7 @@ Počet podkladov z Figmy – 3
 - **Po úprave** — Plné tmavomodré tlačidlo so šípkou a zaoblenými hornými rohmi je na pravom okraji pod obsahom.
 - **Kontrola** — Kliknutím som na mobile aj desktope overil návrat na začiatok stránky so scrollY rovným nule.
 
-### [1.31 Preskočiť na hlavný obsah](https://lencys.github.io/wj-elements-idsk/#idsk-1-31)
+### [1.31 Preskočiť na hlavný obsah](https://lencys.github.io/wj-elements-idsk/pages/preskocit.html)
 
 Počet podkladov z Figmy – 4
 
@@ -315,7 +321,7 @@ Počet podkladov z Figmy – 4
 - **Po úprave** — Ukážka zameria skutočný prvý odkaz v hlavičke. Pri fokuse sa zobrazí svetlomodrý pruh a oranžový obrys textu. Enter preskočí hlavičku a navigáciu.
 - **Kontrola** — Po zobrazení odkazu som stlačil Enter a overil fokus na hlavnom obsahu aj zachovanie pôvodnej trasy v oboch prehliadačoch.
 
-### [1.32 Bočný obsah](https://lencys.github.io/wj-elements-idsk/#idsk-1-32)
+### [1.32 Bočný obsah](https://lencys.github.io/wj-elements-idsk/pages/bocny-obsah.html)
 
 Počet podkladov z Figmy – 15
 
@@ -326,7 +332,7 @@ Počet podkladov z Figmy – 15
 
 ## 2. Vzory
 
-### [2.01 Obal stránky](https://lencys.github.io/wj-elements-idsk/#idsk-2-01)
+### [2.01 Obal stránky](https://lencys.github.io/wj-elements-idsk/pages/obal.html)
 
 Počet podkladov z Figmy – 2
 
@@ -335,7 +341,7 @@ Počet podkladov z Figmy – 2
 - **Kontrola** — Chrome a WebKit, 320 až 1 420 px. Overené hodnotenie Áno aj Nie a návrat hore.
 - **Odlišnosť** — Veľká predloha zobrazuje prihláseného používateľa. Ukážka mesta začína ako verejný portál s vlastnou identitou a navigáciou katalógu.
 
-### [2.02 Základná sekcia](https://lencys.github.io/wj-elements-idsk/#idsk-2-02)
+### [2.02 Základná sekcia](https://lencys.github.io/wj-elements-idsk/pages/sekcia.html)
 
 Počet podkladov z Figmy – 2
 
@@ -344,7 +350,7 @@ Počet podkladov z Figmy – 2
 - **Kontrola** — Na šírkach 320, 390, 768, 1 024 a 1 420 px bez pretekania. Tlačidlo otvorilo nový podnet.
 - **Odlišnosť** — Výšku pôvodného prázdneho bloku určuje skutočný zoznam a akcie.
 
-### [2.03 Navigácia formulárovými krokmi](https://lencys.github.io/wj-elements-idsk/#idsk-2-03)
+### [2.03 Navigácia formulárovými krokmi](https://lencys.github.io/wj-elements-idsk/pages/kroky.html)
 
 Počet podkladov z Figmy – 4
 
@@ -353,7 +359,7 @@ Počet podkladov z Figmy – 4
 - **Kontrola** — Chrome a WebKit. Výška akcií 49 px, na mobile šírka 290 px a medzera 15 px. Overené výber, návrat, odoslanie, sivý hover aj oranžový fokus.
 - **Odlišnosť** — Ikony sú zo sady WJ. Šírky na počítači vychádzajú zo skutočných popisov a ikon.
 
-### [2.04 Výberová otázka](https://lencys.github.io/wj-elements-idsk/#idsk-2-04)
+### [2.04 Výberová otázka](https://lencys.github.io/wj-elements-idsk/pages/vyberova-otazka.html)
 
 Počet podkladov z Figmy – 4
 
@@ -362,7 +368,7 @@ Počet podkladov z Figmy – 4
 - **Kontrola** — Prázdne odoslanie, voľba pošty, reset, pomoc a Escape. V oboch prehliadačoch priemer 40 a 24 px, hover 5 px a fokus 3 px.
 - **Odlišnosť** — WJ zobrazuje vlastný tvar označeného rádia a bublinu s vysvetlením.
 
-### [2.05 Zaškrtávacia otázka](https://lencys.github.io/wj-elements-idsk/#idsk-2-05)
+### [2.05 Zaškrtávacia otázka](https://lencys.github.io/wj-elements-idsk/pages/zaskrtavacia-otazka.html)
 
 Počet podkladov z Figmy – 4
 
@@ -371,7 +377,7 @@ Počet podkladov z Figmy – 4
 - **Kontrola** — Prázdny a dvojitý výber, reset, otvorenie a zatvorenie pomoci. V Chrome a WebKite rozmer 40 a 24 px, overený hover aj fokus.
 - **Štýl** — Zaškrtávacie políčka používajú spoločný 2 px okraj témy.
 
-### [2.06 Skupina vstupných polí](https://lencys.github.io/wj-elements-idsk/#idsk-2-06)
+### [2.06 Skupina vstupných polí](https://lencys.github.io/wj-elements-idsk/pages/skupina-poli.html)
 
 Počet podkladov z Figmy – 2
 
@@ -380,7 +386,7 @@ Počet podkladov z Figmy – 2
 - **Kontrola** — Polia široké 400, 640 a 400 px, na mobile 290 px. V Chrome aj WebKite zadaných 115 znakov, prijatých 100, po resete 0/100. Overená kontrola a výsledok.
 - **Štýl** — Výber oblasti používa rovnakú veľkosť písma a chybovú ikonu ako povinný výber dňa v 1.07.
 
-### [2.07 Adresa](https://lencys.github.io/wj-elements-idsk/#idsk-2-07)
+### [2.07 Adresa](https://lencys.github.io/wj-elements-idsk/pages/adresa.html)
 
 Počet podkladov z Figmy – 4
 
@@ -389,7 +395,7 @@ Počet podkladov z Figmy – 4
 - **Kontrola** — Oba režimy, skryté polia vo FormData, nesprávne PSČ a reset. Súpisné číslo 199 alebo 400 px, orientačné 181 px. Na mobile polia po 290 px.
 - **Odlišnosť** — Zoznam ukazuje Slovensko a tri vzorové obce.
 
-### [2.08 Kontaktné informácie](https://lencys.github.io/wj-elements-idsk/#idsk-2-08)
+### [2.08 Kontaktné informácie](https://lencys.github.io/wj-elements-idsk/pages/kontaktne-informacie.html)
 
 Počet podkladov z Figmy – 2
 
@@ -398,7 +404,7 @@ Počet podkladov z Figmy – 2
 - **Kontrola** — Obe polia široké 400 a 290 px. Overené povinné údaje, chybný e-mail, platná dvojica, reset, hover a fokus.
 - **Odlišnosť** — Ukážka používa slovenskú predvoľbu +421. Neoveruje existenciu telefónu ani adresy.
 
-### [2.09 Akordeónový zoznam](https://lencys.github.io/wj-elements-idsk/#idsk-2-09)
+### [2.09 Akordeónový zoznam](https://lencys.github.io/wj-elements-idsk/pages/akordeonovy-zoznam.html)
 
 Počet podkladov z Figmy – 6
 
@@ -407,7 +413,7 @@ Počet podkladov z Figmy – 6
 - **Kontrola** — V Chrome a WebKite otvorenie a zatvorenie oboch sekcií, individuálny Enter a zmena popisu tlačidla. Na mobile je tlačidlo pod úvodom.
 - **Odlišnosť** — Odznaky a počet odsekov sa riadia obsahom mesta, preto sa výšky líšia.
 
-### [2.10 Hlavná sekcia](https://lencys.github.io/wj-elements-idsk/#idsk-2-10)
+### [2.10 Hlavná sekcia](https://lencys.github.io/wj-elements-idsk/pages/hlavna-sekcia.html)
 
 Počet podkladov z Figmy – 2
 
@@ -416,7 +422,7 @@ Počet podkladov z Figmy – 2
 - **Kontrola** — Chrome a WebKit. Sekcia na počítači vysoká 512 px, obrázok 451 × 392 px, na mobile 290 × 260 px. Overený odkaz na pobyt.
 - **Odlišnosť** — Mestská ilustrácia nahrádza zástupný obrázok. Dĺžka slovenského textu ovplyvňuje výšku na mobile.
 
-### [2.11 Obsahová sekcia](https://lencys.github.io/wj-elements-idsk/#idsk-2-11)
+### [2.11 Obsahová sekcia](https://lencys.github.io/wj-elements-idsk/pages/obsahova-sekcia.html)
 
 Počet podkladov z Figmy – 6
 
@@ -425,7 +431,7 @@ Počet podkladov z Figmy – 6
 - **Kontrola** — Na počítači overené obe orientácie pre oba typy akcie, na mobile oba zvislé varianty. Tlačidlo otvorilo parkovanie.
 - **Odlišnosť** — V oboch variantoch sú ilustrácie mesta a ikony WJ.
 
-### [2.12 Odkazová sekcia](https://lencys.github.io/wj-elements-idsk/#idsk-2-12)
+### [2.12 Odkazová sekcia](https://lencys.github.io/wj-elements-idsk/pages/odkazova-sekcia.html)
 
 Počet podkladov z Figmy – 2
 
@@ -434,7 +440,7 @@ Počet podkladov z Figmy – 2
 - **Kontrola** — Chrome a WebKit. Overených päť cieľov v značkách, hover a fokus odkazu aj prechod k štýlom. Externé stránky sa pri teste neotvárali.
 - **Odlišnosť** — Použité sú existujúce odkazy na dokumentáciu, návrh a zdrojové súbory projektu.
 
-### [2.13 Kartová mriežka](https://lencys.github.io/wj-elements-idsk/#idsk-2-13)
+### [2.13 Kartová mriežka](https://lencys.github.io/wj-elements-idsk/pages/kartova-mriezka.html)
 
 Počet podkladov z Figmy – 7
 
@@ -443,7 +449,7 @@ Počet podkladov z Figmy – 7
 - **Kontrola** — Chrome a WebKit. Overené rozbalenie, zbalenie, prepínanie riadkov na počítači, ďalšia strana, zmena počtu kariet, hover a fokus.
 - **Odlišnosť** — Ukážka má 10 oznamov. Počet strán a voľby veľkosti strany vychádzajú z údajov.
 
-### [2.14 Rázcestníková mriežka](https://lencys.github.io/wj-elements-idsk/#idsk-2-14)
+### [2.14 Rázcestníková mriežka](https://lencys.github.io/wj-elements-idsk/pages/razcestnikova-mriezka.html)
 
 Počet podkladov z Figmy – 7
 
@@ -452,7 +458,7 @@ Počet podkladov z Figmy – 7
 - **Kontrola** — Prvý pohľad so 8 alebo 4 položkami. Overené stránkovanie, zmena veľkosti strany, vodorovný variant, hover, fokus a lokálne ciele.
 - **Odlišnosť** — Počet strán vychádza z 12 ukážkových služieb. Rozmery kariet sa prispôsobujú dĺžke popisov.
 
-### [2.15 Sekcia zhrnutie](https://lencys.github.io/wj-elements-idsk/#idsk-2-15)
+### [2.15 Sekcia zhrnutie](https://lencys.github.io/wj-elements-idsk/pages/zhrnutie.html)
 
 Počet podkladov z Figmy – 6
 
@@ -461,7 +467,7 @@ Počet podkladov z Figmy – 6
 - **Kontrola** — Chybný a platný e-mail, uloženie aj zrušenie zmien, odobratie a obnovenie príloh. Chrome a WebKit stiahli radnica.svg.
 - **Odlišnosť** — Prílohy sa vyberajú zo vzorových súborov. Stiahnutie je overené cez HTTP, pri otvorení cez file:// môže prehliadač obrázok zobraziť.
 
-### [2.16 Vyhlásenie](https://lencys.github.io/wj-elements-idsk/#idsk-2-16)
+### [2.16 Vyhlásenie](https://lencys.github.io/wj-elements-idsk/pages/vyhlasenie.html)
 
 Počet podkladov z Figmy – 2
 
@@ -471,7 +477,7 @@ Počet podkladov z Figmy – 2
 
 ## 3. Šablóny
 
-### [3.01 Bočné menu hlavičky](https://lencys.github.io/wj-elements-idsk/#idsk-3-01)
+### [3.01 Bočné menu hlavičky](https://lencys.github.io/wj-elements-idsk/pages/menu.html)
 
 Počet podkladov z Figmy – 8
 
@@ -480,7 +486,7 @@ Počet podkladov z Figmy – 8
 - **Kontrola** — Otvorenie oboch variantov, prepnutie zastupovania, odhlásenie, Escape, návrat fokusu a vyhľadanie parkovania cez Enter.
 - **Odlišnosť** — Prihlásenie a zmena zastupovania sú simulované. Obsah ponuky je mestský.
 
-### [3.02 Pridávanie a odoberanie polí](https://lencys.github.io/wj-elements-idsk/#idsk-3-02)
+### [3.02 Pridávanie a odoberanie polí](https://lencys.github.io/wj-elements-idsk/pages/tituly.html)
 
 Počet podkladov z Figmy – 16
 
@@ -489,25 +495,25 @@ Počet podkladov z Figmy – 16
 - **Kontrola** — Výber Ing. a PhD., pridanie riadkov na oboch stranách, odstránenie titulu a kontrola výsledného mena.
 - **Odlišnosť** — Zoznam titulov je ilustračný.
 
-### [3.03 Nastavenia cookies](https://lencys.github.io/wj-elements-idsk/#idsk-3-03)
+### [3.03 Nastavenia cookies](https://lencys.github.io/wj-elements-idsk/pages/cookies.html)
 
 Počet podkladov z Figmy – 2
 
 - **Pred úpravou** — Chýbalo vysvetlenie povinnosti pri voľbe nevyhnutných cookies.
 - **Po úprave** — Tri kategórie majú popisy, povinná je označená a zablokovaná. Nepovinné voľby sa zdieľajú s lištou 1.04.
 - **Kontrola** — Zmena analytickej voľby, uloženie, otvorenie lišty a návrat do nastavení.
-- **Odlišnosť** — Súhlas sa drží len do obnovenia stránky. Ukážka nič nemeria.
+- **Odlišnosť** — Súhlas sa drží do zatvorenia karty. Ukážka nič nemeria.
 
-### [3.04 Chyba 404](https://lencys.github.io/wj-elements-idsk/#idsk-3-04)
+### [3.04 Chyba 404](https://lencys.github.io/wj-elements-idsk/pages/chyba-404.html)
 
 Počet podkladov z Figmy – 4
 
 - **Pred úpravou** — Portál a služba mali veľmi podobný obsah aj akcie.
-- **Po úprave** — [Portál](https://lencys.github.io/wj-elements-idsk/#idsk-3-04) má päť odporúčaní a tri akcie. [Služba](https://lencys.github.io/wj-elements-idsk/#idsk-3-04-sluzba) používa na veľkej obrazovke hlavičku s profilom a tie isté tri akcie. Na mobile obsahuje tri odporúčania, návrat ku kroku a nový začiatok. Mobilná akcia Nahlásiť problém otvorí formulár spätnej väzby.
+- **Po úprave** — [Portál](https://lencys.github.io/wj-elements-idsk/pages/chyba-404.html) má päť odporúčaní a tri akcie. [Služba](https://lencys.github.io/wj-elements-idsk/pages/chyba-sluzby.html) používa na veľkej obrazovke hlavičku s profilom a tie isté tri akcie. Na mobile obsahuje tri odporúčania, návrat ku kroku a nový začiatok. Mobilná akcia Nahlásiť problém otvorí formulár spätnej väzby.
 - **Kontrola** — Na šírke 1 420 px má lišta Odporúčané akcie 1 120 × 225 px. Na 320 px má [portál](404-mobile.png) 290 × 351 px a služba 290 × 255 px. Overené s technickým blokom aj po odstránení jeho riadka z HTML.
 - **Odlišnosť** — Oproti rámom 3.04 je tu navyše pás s tlačidlom Späť hore podľa 1.30, vysoký 50 px. Obe odpovede v lište sú aktívne. Texty sú určené pre fiktívne mesto a WJ používa ikony Tabler. Pri neznámom fragmente URL sa zobrazí portálová ukážka. HTTP stav určuje hosting.
 
-### [3.05 Úspešné odoslanie](https://lencys.github.io/wj-elements-idsk/#idsk-3-05)
+### [3.05 Úspešné odoslanie](https://lencys.github.io/wj-elements-idsk/pages/odoslane.html)
 
 Počet podkladov z Figmy – 2
 
@@ -516,7 +522,7 @@ Počet podkladov z Figmy – 2
 - **Kontrola** — Dokončenie krokov 3.06 – 3.08 a začatie novej rezervácie s prázdnymi údajmi.
 - **Odlišnosť** — Ide o potvrdenie cvičnej rezervácie. Neodosiela e-mail ani žiadosť mestu.
 
-### [3.06 Formulárová strana](https://lencys.github.io/wj-elements-idsk/#idsk-3-06)
+### [3.06 Formulárová strana](https://lencys.github.io/wj-elements-idsk/pages/rezervacia.html)
 
 Počet podkladov z Figmy – 2
 
@@ -525,7 +531,7 @@ Počet podkladov z Figmy – 2
 - **Kontrola** — Štyri povinné údaje, odkaz na chybné meno, výber termínu, zmena prílohy a návrat zo súhrnu.
 - **Odlišnosť** — Označenie prepínača a zaškrtávacieho políčka vychádza z WJ Elements. Priložiť možno jednu fotografiu. Ak ju chcete nahradiť, najprv ju odoberte.
 
-### [3.07 Dynamický krok bez obsahu](https://lencys.github.io/wj-elements-idsk/#idsk-3-07)
+### [3.07 Dynamický krok bez obsahu](https://lencys.github.io/wj-elements-idsk/pages/sprievod.html)
 
 Počet podkladov z Figmy – 2
 
@@ -533,16 +539,16 @@ Počet podkladov z Figmy – 2
 - **Po úprave** — Pri návšteve bez sprievodu sa zobrazí vysvetlenie a možnosť pokračovať. Po voľbe sprievodu sa vyžaduje meno. Na mobile je primárna akcia prvá.
 - **Kontrola** — Obidve vetvy, chyba pri chýbajúcom mene a prenos mena do súhrnu.
 
-### [3.08 Zhrnutie](https://lencys.github.io/wj-elements-idsk/#idsk-3-08)
+### [3.08 Zhrnutie](https://lencys.github.io/wj-elements-idsk/pages/kontrola.html)
 
 Počet podkladov z Figmy – 2
 
 - **Pred úpravou** — Riadky súhrnu používali samostatné rozloženie a vyhlásenie sa opakovalo v závere.
 - **Po úprave** — Sekcie zdieľajú vzor 2.15 s pomerom stĺpcov 40 ku 60. Na mobile sa údaje zoradia pod seba. Krok obsahuje úpravy, stiahnutie prílohy a odoslanie.
 - **Kontrola** — Návrat k úpravám, zachovanie hodnôt, zobrazenie špeciálnych znakov ako textu, porovnanie obsahu stiahnutého súboru a dokončenie.
-- **Odlišnosť** — Uloženie je len v pamäti aktuálnej stránky. Pri samostatnom otvorení vidno označené vzorové údaje.
+- **Odlišnosť** — Uloženie je len v aktuálnej karte prehliadača. Pri samostatnom otvorení vidno označené vzorové údaje.
 
-### [3.09 Domovská stránka](https://lencys.github.io/wj-elements-idsk/#idsk-3-09)
+### [3.09 Domovská stránka](https://lencys.github.io/wj-elements-idsk/pages/portal.html)
 
 Počet podkladov z Figmy – 3
 
@@ -551,7 +557,7 @@ Počet podkladov z Figmy – 3
 - **Kontrola** — Úvodných 8 alebo 4 položky podľa šírky, rozšírenie na 12, zjednodušenie kariet na mobile a otvorenie Matriky.
 - **Odlišnosť** — Ilustrácie, ikony a poradie služieb sú prispôsobené Lipovému Brodu.
 
-### [3.10 Vyhlásenie o prístupnosti](https://lencys.github.io/wj-elements-idsk/#idsk-3-10)
+### [3.10 Vyhlásenie o prístupnosti](https://lencys.github.io/wj-elements-idsk/pages/pristupnost.html)
 
 Počet podkladov z Figmy – 2
 

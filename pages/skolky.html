@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="sk-sk" data-theme="idsk">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Materské školy | Lipový Brod | Ukážka WJ Elements</title>
+        <link rel="icon" href="data:,">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wj-elements@0.14.0/dist/styles.css">
+        <link rel="stylesheet" href="../css/light.css">
+        <link rel="stylesheet" href="../assets/fonts.css">
+        <link rel="stylesheet" href="../css/styles.css">
+        <link rel="stylesheet" href="../css/custom.css">
+
+        <script defer src="../components/wj.js"></script>
+        <script defer src="../components/base.js"></script>
+        <script defer src="../components/idsk-header-bar/header-bar.js"></script>
+        <script defer src="../components/idsk-feedback-bar/feedback-bar.js"></script>
+        <script defer src="../components/idsk-header/header.js"></script>
+        <script defer src="../components/idsk-footer/footer.js"></script>
+    </head>
+    <body>
+        <a class="skip" href="#obsah"><span>Preskočiť na hlavný obsah</span></a>
+        <idsk-header active="../index.html#sluzby"></idsk-header>
+        <main id="obsah" tabindex="-1">
+            <div id="detail" class="wrap">
+                <wje-breadcrumbs aria-label="Poloha na stránke">
+                    <wje-breadcrumb href="../index.html">Domov</wje-breadcrumb>
+                    <wje-breadcrumb href="../index.html#sluzby">Služby</wje-breadcrumb>
+                    <wje-breadcrumb aria-current="page">Materské školy</wje-breadcrumb>
+                </wje-breadcrumbs>
+                <article id="skolky">
+                    <h1 tabindex="-1">Materské školy</h1>
+                    <p class="lead">
+                        Oddelenie školstva vedie prehľad mestských materských škôl. Poradí vám pri výbere zariadenia v
+                        blízkosti bydliska a oznámi termín zápisu.
+                    </p>
+                    <h2>Ako sa pripraviť</h2>
+                    <ul>
+                        <li>Vyberte si lokalitu a mesiac, odkedy chcete škôlku využívať.</li>
+                        <li>Overte si termín návštevy a dostupnosť miest priamo vo vybranej škôlke.</li>
+                    </ul>
+                    <h2>Kam prísť</h2>
+                    <p>
+                        Oddelenie školstva
+                        <br>
+                        Prvé poschodie, miestnosť 16
+                    </p>
+                </article>
+                <wje-button href="../index.html#sluzby" color="primary">
+                    <wje-icon name="arrow-left" slot="start"></wje-icon>
+                    Späť na služby
+                </wje-button>
+            </div>
+            <section class="office">
+                <div class="wrap">
+                    <div id="hodiny">
+                        <h2>Úradné hodiny</h2>
+                        <dl>
+                            <dt>Pondelok</dt>
+                            <dd>8.00 – 15.00</dd>
+                            <dt>Utorok</dt>
+                            <dd>8.00 – 15.00</dd>
+                            <dt>Streda</dt>
+                            <dd>8.00 – 17.00</dd>
+                            <dt>Štvrtok</dt>
+                            <dd>Nestránkový deň</dd>
+                            <dt>Piatok</dt>
+                            <dd>8.00 – 12.00</dd>
+                        </dl>
+                    </div>
+                    <div id="kontakt">
+                        <h2>Kontakt</h2>
+                        <p>
+                            <strong>Mestský úrad Lipový Brod</strong>
+                            <br>
+                            Lipové námestie 1
+                            <br>
+                            Lipový Brod
+                        </p>
+                        <p>Informačný pult nájdete na prízemí oproti hlavnému vchodu. Bezbariérový vstup je z parku.</p>
+                        <p>Ide o fiktívny úrad. Všetky údaje sú ilustračné.</p>
+                    </div>
+                </div>
+            </section>
+            <section class="wrap" id="otazky">
+                <h2>Časté otázky</h2>
+                <wje-accordion multiple>
+                    <wje-accordion-item>
+                        <strong slot="headline">Musím si vopred dohodnúť termín?</strong>
+                        <p slot="content">
+                            Na bežné vybavenie stačí prísť počas úradných hodín. Ak plánujete sobáš, termín obradu si
+                            dohodnite na matrike.
+                        </p>
+                    </wje-accordion-item>
+                    <wje-accordion-item>
+                        <strong slot="headline">Kde môžem zaparkovať?</strong>
+                        <p slot="content">
+                            Krátkodobé parkovanie je za budovou úradu. Vyhradené miesta pre ľudí so zdravotným
+                            znevýhodnením sú pri vstupe z parku.
+                        </p>
+                    </wje-accordion-item>
+                    <wje-accordion-item>
+                        <strong slot="headline">Môžem cez túto stránku podať žiadosť?</strong>
+                        <p slot="content">
+                            Ide o ukážku webových komponentov. Môžete si vyskúšať, ako
+                            <a href="podnet.html">pridať podnet</a>
+                            . Zostane iba v prehliadači a mestu sa nič neodošle.
+                        </p>
+                    </wje-accordion-item>
+                </wje-accordion>
+            </section>
+        </main>
+        <idsk-footer></idsk-footer>
+    </body>
+</html>

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="sk-sk" data-theme="idsk">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Úspešné odoslanie | Lipový Brod | Ukážka WJ Elements</title>
+        <link rel="icon" href="data:,">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wj-elements@0.14.0/dist/styles.css">
+        <link rel="stylesheet" href="../css/light.css">
+        <link rel="stylesheet" href="../assets/fonts.css">
+        <link rel="stylesheet" href="../css/styles.css">
+        <link rel="stylesheet" href="../css/custom.css">
+
+        <script defer src="../components/wj.js"></script>
+        <script defer src="../components/base.js"></script>
+        <script defer src="../components/idsk-header-bar/header-bar.js"></script>
+        <script defer src="../components/idsk-feedback-bar/feedback-bar.js"></script>
+        <script defer src="../components/idsk-header/header.js"></script>
+        <script defer src="../components/idsk-footer/footer.js"></script>
+        <script defer src="../components/idsk-notification-banner/notification-banner.js"></script>
+        <script defer src="../scripts/session.js"></script>
+        <script defer src="../scripts/reservation.js"></script>
+        <script defer src="../scripts/odoslane.js"></script>
+    </head>
+    <body data-service>
+        <a class="skip" href="#obsah"><span>Preskočiť na hlavný obsah</span></a>
+        <idsk-header active="sablony.html" service></idsk-header>
+        <main id="obsah" tabindex="-1">
+            <div id="example" data-page="3.05" class="template">
+                <div id="example-body">
+                    <section class="wrap visit-result">
+                        <wje-icon class="result-icon" name="check" aria-hidden="true"></wje-icon>
+                        <h1 tabindex="-1">Rezerváciu ste úspešne odoslali</h1>
+                        <div class="visit-receipt">
+                            <p><strong data-booking></strong></p>
+                            <p>
+                                Ide o ukážku. Skutočný termín sa nevytvoril.
+                                <a href="kontrola.html">Pozrieť zhrnutie</a>
+                            </p>
+                            <p>
+                                Číslo ukážkovej rezervácie je
+                                <strong>LB-2026-042</strong>
+                                .
+                            </p>
+                        </div>
+                        <idsk-notification-banner type="info">
+                            <h2>Čo bude nasledovať?</h2>
+                            <p>
+                                Príďte na úrad päť minút pred termínom. Pri informačnom pulte oproti hlavnému vchodu
+                                uveďte číslo rezervácie. Pracovník úradu vás nasmeruje do správnej miestnosti.
+                            </p>
+                            <a href="../index.html#hodiny">Úradné hodiny</a>
+                        </idsk-notification-banner>
+                        <section class="demo-stack">
+                            <h2>Nadväzujúce služby</h2>
+                            <div class="demo-grid catalog-start">
+                                <a href="parkovanie.html">
+                                    <wje-card>
+                                        <wje-img no-lazy src="../assets/radnica.svg" alt=""></wje-img>
+                                        <wje-card-content>
+                                            <h3>Parkovanie</h3>
+                                            <p>
+                                                Krátkodobé parkovanie nájdete za úradom. Prečítajte si, ako zaplatiť za
+                                                státie a kde sú vyhradené miesta pri vstupe z parku.
+                                            </p>
+                                            <div class="demo-row city-tags">
+                                                <wje-badge data-tone="blue">Doprava</wje-badge>
+                                                <wje-badge data-tone="green">Osobne</wje-badge>
+                                            </div>
+                                        </wje-card-content>
+                                    </wje-card>
+                                </a>
+                                <a href="matrika.html">
+                                    <wje-card>
+                                        <wje-img no-lazy src="../assets/lipovy-brod.webp" alt=""></wje-img>
+                                        <wje-card-content>
+                                            <h3>Matrika</h3>
+                                            <p>
+                                                Potrebujete ďalší rovnopis rodného listu? Overte si, ktoré doklady si
+                                                máte priniesť a kde na prvom poschodí nájdete matriku.
+                                            </p>
+                                            <div class="demo-row city-tags">
+                                                <wje-badge data-tone="blue">Doklady</wje-badge>
+                                                <wje-badge data-tone="green">Osobne</wje-badge>
+                                            </div>
+                                        </wje-card-content>
+                                    </wje-card>
+                                </a>
+                                <a href="podnet.html">
+                                    <wje-card>
+                                        <wje-img no-lazy src="../assets/park.svg" alt=""></wje-img>
+                                        <wje-card-content>
+                                            <h3>Podnet pre mesto</h3>
+                                            <p>
+                                                Narazili ste cestou na úrad na prekážku? Opíšte, čo sa stalo a kde. K
+                                                podnetu môžete pridať aj fotografiu miesta.
+                                            </p>
+                                            <div class="demo-row city-tags">
+                                                <wje-badge data-tone="blue">Podnety</wje-badge>
+                                                <wje-badge data-tone="green">Online</wje-badge>
+                                            </div>
+                                        </wje-card-content>
+                                    </wje-card>
+                                </a>
+                            </div>
+                        </section>
+                        <section class="demo-stack">
+                            <h2>V prípade otázok kontaktujte</h2>
+                            <wje-card>
+                                <wje-card-content>
+                                    <div class="demo-row visit-contact">
+                                        <wje-img no-lazy src="../assets/radnica.svg" alt=""></wje-img>
+                                        <div>
+                                            <h3>Mestský úrad Lipový Brod</h3>
+                                            <p>
+                                                Lipové námestie 1, Lipový Brod
+                                                <br>
+                                                <a href="../index.html#kontakt">Adresa a kontaktné údaje</a>
+                                            </p>
+                                        </div>
+                                        <wje-button color="primary" fill="outline" data-restart>
+                                            Nová rezervácia
+                                        </wje-button>
+                                    </div>
+                                </wje-card-content>
+                            </wje-card>
+                        </section>
+                    </section>
+                </div>
+            </div>
+            <aside id="example-notes" class="wrap" aria-label="Technické údaje ukážky">
+                <strong>3.05 · Úspešné odoslanie</strong>
+                <span>wje-img, wje-icon, wje-card, wje-badge, wje-button, idsk-notification-banner</span>
+                <a href="sablony.html">Šablóny stránok</a>
+                <a href="rezervacia.html">Ďalej · Formulárová strana</a>
+            </aside>
+        </main>
+        <idsk-footer></idsk-footer>
+    </body>
+</html>

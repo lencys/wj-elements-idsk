@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="sk-sk" data-theme="idsk">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Tabuľka | Lipový Brod | Ukážka WJ Elements</title>
+        <link rel="icon" href="data:,">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wj-elements@0.14.0/dist/styles.css">
+        <link rel="stylesheet" href="../css/light.css">
+        <link rel="stylesheet" href="../assets/fonts.css">
+        <link rel="stylesheet" href="../css/styles.css">
+        <link rel="stylesheet" href="../css/custom.css">
+
+        <script defer src="../components/wj.js"></script>
+        <script defer src="../components/base.js"></script>
+        <script defer src="../components/idsk-header-bar/header-bar.js"></script>
+        <script defer src="../components/idsk-feedback-bar/feedback-bar.js"></script>
+        <script defer src="../components/idsk-header/header.js"></script>
+        <script defer src="../components/idsk-footer/footer.js"></script>
+        <script defer src="../scripts/tabulka.js"></script>
+    </head>
+    <body>
+        <a class="skip" href="#obsah"><span>Preskočiť na hlavný obsah</span></a>
+        <idsk-header active="komponenty.html"></idsk-header>
+        <main id="obsah" tabindex="-1">
+            <div id="example" data-page="1.28">
+                <div class="wrap example-heading">
+                    <wje-breadcrumbs aria-label="Poloha na stránke">
+                        <wje-breadcrumb href="../index.html">Domov</wje-breadcrumb>
+                        <wje-breadcrumb href="katalog.html">Ukážky IDSK</wje-breadcrumb>
+                        <wje-breadcrumb href="komponenty.html">Komponenty</wje-breadcrumb>
+                        <wje-breadcrumb aria-current="page">Tabuľka</wje-breadcrumb>
+                    </wje-breadcrumbs>
+                    <h1 tabindex="-1">Tabuľka</h1>
+                </div>
+                <div id="example-body" class="wrap">
+                    <table class="office-hours">
+                        <caption>Úradné hodiny klientského centra</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col" aria-sort="ascending">
+                                    <wje-button fill="link" data-sort="0" label="Zoradiť podľa stĺpca Deň">
+                                        Deň
+                                        <wje-icon name="caret-down" filled slot="end"></wje-icon>
+                                    </wje-button>
+                                </th>
+                                <th scope="col">
+                                    <wje-button fill="link" data-sort="1" label="Zoradiť podľa stĺpca Otvorené">
+                                        Otvorené
+                                        <wje-icon name="caret-down" filled slot="end"></wje-icon>
+                                    </wje-button>
+                                </th>
+                                <th scope="col">
+                                    <wje-button fill="link" data-sort="2" label="Zoradiť podľa stĺpca Do">
+                                        Do
+                                        <wje-icon name="caret-down" filled slot="end"></wje-icon>
+                                    </wje-button>
+                                </th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <th scope="row">
+                                    <wje-button fill="link" aria-expanded="false" aria-controls="office-day-0">
+                                        <wje-icon slot="start" name="chevron-down"></wje-icon>
+                                        Pondelok
+                                    </wje-button>
+                                </th>
+                                <td>8.00</td>
+                                <td>15.00</td>
+                            </tr>
+                            <tr id="office-day-0" hidden>
+                                <td colspan="3">Na ohlasovni si vybavíte zmenu pobytu.</td>
+                            </tr>
+                        </tbody>
+                        <tbody>
+                            <tr>
+                                <th scope="row">
+                                    <wje-button fill="link" aria-expanded="false" aria-controls="office-day-1">
+                                        <wje-icon slot="start" name="chevron-down"></wje-icon>
+                                        Utorok
+                                    </wje-button>
+                                </th>
+                                <td>8.00</td>
+                                <td>15.00</td>
+                            </tr>
+                            <tr id="office-day-1" hidden>
+                                <td colspan="3">Pri okienku číslo 2 vám pomôžu s parkovacou kartou.</td>
+                            </tr>
+                        </tbody>
+                        <tbody>
+                            <tr>
+                                <th scope="row">
+                                    <wje-button fill="link" aria-expanded="false" aria-controls="office-day-2">
+                                        <wje-icon slot="start" name="chevron-down"></wje-icon>
+                                        Streda
+                                    </wje-button>
+                                </th>
+                                <td>8.00</td>
+                                <td>17.00</td>
+                            </tr>
+                            <tr id="office-day-2" hidden>
+                                <td colspan="3">V stredu vybavíte žiadosť aj po práci, do 17.00.</td>
+                            </tr>
+                        </tbody>
+                        <tbody>
+                            <tr>
+                                <th scope="row">Štvrtok</th>
+                                <td colspan="2">Nestránkový deň</td>
+                            </tr>
+                        </tbody>
+                        <tbody>
+                            <tr>
+                                <th scope="row">
+                                    <wje-button fill="link" aria-expanded="false" aria-controls="office-day-4">
+                                        <wje-icon slot="start" name="chevron-down"></wje-icon>
+                                        Piatok
+                                    </wje-button>
+                                </th>
+                                <td>8.00</td>
+                                <td>12.00</td>
+                            </tr>
+                            <tr id="office-day-4" hidden>
+                                <td colspan="3">V piatok podateľňa preberá žiadosti iba dopoludnia.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <aside id="example-notes" class="wrap" aria-label="Technické údaje ukážky">
+                <strong>1.28 · Tabuľka</strong>
+                <span>HTML table, wje-button, wje-icon</span>
+                <a href="komponenty.html">Komponenty</a>
+                <a href="strankovanie.html">Ďalej · Paginácia</a>
+            </aside>
+        </main>
+        <idsk-footer></idsk-footer>
+    </body>
+</html>

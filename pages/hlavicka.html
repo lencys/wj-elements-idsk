@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="sk-sk" data-theme="idsk">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Hlavička | Lipový Brod | Ukážka WJ Elements</title>
+        <link rel="icon" href="data:,">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wj-elements@0.14.0/dist/styles.css">
+        <link rel="stylesheet" href="../css/light.css">
+        <link rel="stylesheet" href="../assets/fonts.css">
+        <link rel="stylesheet" href="../css/styles.css">
+        <link rel="stylesheet" href="../css/custom.css">
+
+        <script defer src="../components/wj.js"></script>
+        <script defer src="../components/base.js"></script>
+        <script defer src="../components/idsk-header-bar/header-bar.js"></script>
+        <script defer src="../components/idsk-feedback-bar/feedback-bar.js"></script>
+        <script defer src="../components/idsk-header/header.js"></script>
+        <script defer src="../components/idsk-footer/footer.js"></script>
+        <script defer src="../scripts/hlavicka.js"></script>
+    </head>
+    <body>
+        <a class="skip" href="#obsah"><span>Preskočiť na hlavný obsah</span></a>
+        <idsk-header active="komponenty.html"></idsk-header>
+        <main id="obsah" tabindex="-1">
+            <div id="example" data-page="1.01">
+                <div class="wrap example-heading">
+                    <wje-breadcrumbs aria-label="Poloha na stránke">
+                        <wje-breadcrumb href="../index.html">Domov</wje-breadcrumb>
+                        <wje-breadcrumb href="katalog.html">Ukážky IDSK</wje-breadcrumb>
+                        <wje-breadcrumb href="komponenty.html">Komponenty</wje-breadcrumb>
+                        <wje-breadcrumb aria-current="page">Hlavička</wje-breadcrumb>
+                    </wje-breadcrumbs>
+                    <h1 tabindex="-1">Hlavička</h1>
+                </div>
+                <div id="example-body" class="wrap">
+                    <div class="demo-stack">
+                        <h2>Web mesta</h2>
+                        <div class="demo-row">
+                            <wje-button color="primary" type="button" data-main>
+                                <wje-icon slot="start" name="menu-2"></wje-icon>
+                                Otvoriť ponuku v hlavičke
+                            </wje-button>
+                            <a href="../index.html#hladat">Vyhľadať službu</a>
+                        </div>
+                        <h2>Hlavička elektronickej služby</h2>
+                        <wje-checkbox data-account checked>Zobraziť ukážkový profil</wje-checkbox>
+                        <section class="service-header" aria-label="Podnety pre mesto">
+                            <idsk-header-bar></idsk-header-bar>
+                            <div class="service-tools">
+                                <a class="city-logo" href="podnety.html">
+                                    <img src="../assets/state-sign.svg" width="33" height="41" alt="">
+                                    <span>
+                                        Podnety pre mesto
+                                        <small>Lipový Brod</small>
+                                    </span>
+                                </a>
+                                <wje-button
+                                    color="primary"
+                                    fill="link"
+                                    label="Vyhľadať službu"
+                                    data-search
+                                    aria-expanded="false"
+                                    aria-controls="service-query"
+                                >
+                                    <wje-icon name="search"></wje-icon>
+                                </wje-button>
+                                <wje-button
+                                    color="primary"
+                                    fill="link"
+                                    data-user
+                                    label="Správy"
+                                    aria-expanded="false"
+                                    aria-controls="service-inbox"
+                                >
+                                    <wje-icon name="mail"></wje-icon>
+                                </wje-button>
+                                <wje-button
+                                    color="primary"
+                                    fill="link"
+                                    data-user
+                                    label="Oznámenia"
+                                    aria-expanded="false"
+                                    aria-controls="service-news"
+                                >
+                                    <wje-icon name="bell"></wje-icon>
+                                    <wje-badge color="danger">1</wje-badge>
+                                </wje-button>
+                                <wje-button
+                                    color="primary"
+                                    fill="outline"
+                                    data-menu
+                                    aria-controls="service-links"
+                                    aria-expanded="true"
+                                >
+                                    <wje-icon slot="start" name="menu-2"></wje-icon>
+                                    Menu
+                                </wje-button>
+                                <wje-button color="primary" fill="link" data-user data-profile>
+                                    <wje-avatar slot="start" label="Jana Lipová" initials></wje-avatar>
+                                    Profil
+                                </wje-button>
+                            </div>
+                            <div id="service-inbox" hidden>
+                                <strong>Správy</strong>
+                                <p>
+                                    Potvrdili sme prijatie vášho podnetu. Stav vybavenia nájdete v
+                                    <a href="podnety.html">zozname podnetov</a>
+                                    .
+                                </p>
+                            </div>
+                            <div id="service-news" hidden>
+                                <strong>Oznámenia</strong>
+                                <p>
+                                    Na Lipovej ulici sa zmení
+                                    <a href="odpad.html">termín odvozu odpadu</a>
+                                    .
+                                </p>
+                            </div>
+                            <div id="service-query" hidden>
+                                <wje-input
+                                    variant="standard"
+                                    label="Vyhľadať službu"
+                                    placeholder="Napríklad matrika"
+                                ></wje-input>
+                                <div class="demo-row">
+                                    <a href="pobyt.html">Trvalý pobyt</a>
+                                    <a href="matrika.html">Matrika</a>
+                                    <a href="parkovanie.html">Parkovanie</a>
+                                    <a href="odpad.html">Odvoz odpadu</a>
+                                    <a href="dane.html">Miestne dane</a>
+                                    <a href="stavby.html">Stavby</a>
+                                </div>
+                                <p role="status" hidden>Nenašli sme službu. Skúste iný názov.</p>
+                            </div>
+                            <nav id="service-links" aria-label="Navigácia služby">
+                                <wje-menu variant="megamenu" aria-orientation="horizontal">
+                                    <wje-menu-item href="podnety.html" aria-current="page">
+                                        Podnety
+                                    </wje-menu-item>
+                                    <wje-menu-item href="podnet.html">Pridať podnet</wje-menu-item>
+                                    <wje-menu-item manual aria-label="Pomoc">
+                                        Pomoc
+                                        <wje-menu slot="submenu" placement="bottom-start" aria-label="Pomoc">
+                                            <wje-menu-item href="../index.html#otazky">Časté otázky</wje-menu-item>
+                                            <wje-menu-item href="../index.html#kontakt">Kontakt</wje-menu-item>
+                                        </wje-menu>
+                                    </wje-menu-item>
+                                </wje-menu>
+                            </nav>
+                        </section>
+                    </div>
+                </div>
+            </div>
+            <aside id="example-notes" class="wrap" aria-label="Technické údaje ukážky">
+                <strong>1.01 · Hlavička</strong>
+                <span>
+                    idsk-header-bar, wje-menu, wje-menu-item, wje-dropdown, wje-sliding-container, wje-button,
+                    wje-input, wje-icon, wje-avatar, wje-badge, wje-checkbox
+                </span>
+                <a href="komponenty.html">Komponenty</a>
+                <a href="pata.html">Ďalej · Päta</a>
+            </aside>
+        </main>
+        <idsk-footer></idsk-footer>
+    </body>
+</html>

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="sk-sk" data-theme="idsk">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Rozbaľovací zoznam | Lipový Brod | Ukážka WJ Elements</title>
+        <link rel="icon" href="data:,">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wj-elements@0.14.0/dist/styles.css">
+        <link rel="stylesheet" href="../css/light.css">
+        <link rel="stylesheet" href="../assets/fonts.css">
+        <link rel="stylesheet" href="../css/styles.css">
+        <link rel="stylesheet" href="../css/custom.css">
+
+        <script defer src="../components/wj.js"></script>
+        <script defer src="../components/base.js"></script>
+        <script defer src="../components/idsk-header-bar/header-bar.js"></script>
+        <script defer src="../components/idsk-feedback-bar/feedback-bar.js"></script>
+        <script defer src="../components/idsk-header/header.js"></script>
+        <script defer src="../components/idsk-footer/footer.js"></script>
+        <script defer src="../scripts/forms.js"></script>
+        <script defer src="../scripts/vyber.js"></script>
+    </head>
+    <body>
+        <a class="skip" href="#obsah"><span>Preskočiť na hlavný obsah</span></a>
+        <idsk-header active="komponenty.html"></idsk-header>
+        <main id="obsah" tabindex="-1">
+            <div id="example" data-page="1.07">
+                <div class="wrap example-heading">
+                    <wje-breadcrumbs aria-label="Poloha na stránke">
+                        <wje-breadcrumb href="../index.html">Domov</wje-breadcrumb>
+                        <wje-breadcrumb href="katalog.html">Ukážky IDSK</wje-breadcrumb>
+                        <wje-breadcrumb href="komponenty.html">Komponenty</wje-breadcrumb>
+                        <wje-breadcrumb aria-current="page">Rozbaľovací zoznam</wje-breadcrumb>
+                    </wje-breadcrumbs>
+                    <h1 tabindex="-1">Rozbaľovací zoznam</h1>
+                </div>
+                <div id="example-body" class="wrap">
+                    <form class="demo-form pattern-form" novalidate>
+                        <div class="pattern-field">
+                            <div class="pattern-caption">
+                                <label for="field-day">
+                                    Deň návštevy
+                                    <span class="pattern-required" aria-hidden="true">*</span>
+                                </label>
+                                <wje-tooltip
+                                    placement="bottom"
+                                    offset="8"
+                                    content="V stredu má úrad predĺžené úradné hodiny."
+                                >
+                                    <wje-icon
+                                        slot="anchor"
+                                        name="info-circle"
+                                        tabindex="0"
+                                        aria-label="V stredu má úrad predĺžené úradné hodiny."
+                                    ></wje-icon>
+                                </wje-tooltip>
+                            </div>
+                            <p id="hint-day">Vyberte deň návštevy úradu.</p>
+                            <wje-select
+                                id="field-day"
+                                variant="standard"
+                                aria-label="Deň návštevy"
+                                name="day"
+                                placeholder="Vyberte možnosť"
+                                required
+                                aria-describedby="hint-day day-note"
+                                message-valuemissing="Vyberte deň návštevy."
+                            >
+                                <wje-icon slot="status-icon" name="alert-triangle" filled aria-hidden="true"></wje-icon>
+                                <wje-option value="mon">Pondelok</wje-option>
+                                <wje-option value="tue">Utorok</wje-option>
+                                <wje-option value="wed">Streda</wje-option>
+                                <wje-option value="thu" disabled>Štvrtok (nestránkový deň)</wje-option>
+                                <wje-option value="fri">Piatok</wje-option>
+                            </wje-select>
+                            <p id="day-note">Vo štvrtok je nestránkový deň.</p>
+                        </div>
+                        <p role="status" hidden></p>
+                        <div class="demo-row">
+                            <wje-button type="submit" color="primary">Overiť úradné hodiny</wje-button>
+                            <wje-button type="reset" color="primary" fill="link">Vymazať</wje-button>
+                        </div>
+                        <wje-select
+                            variant="standard"
+                            label="Pracovisko"
+                            disabled
+                            placeholder="Lipový Brod"
+                        ></wje-select>
+                        <div><a href="../index.html#hodiny">Úradné hodiny na celý týždeň</a></div>
+                    </form>
+                </div>
+            </div>
+            <aside id="example-notes" class="wrap" aria-label="Technické údaje ukážky">
+                <strong>1.07 · Rozbaľovací zoznam</strong>
+                <span>wje-select, wje-option, wje-tooltip, wje-icon, wje-button</span>
+                <a href="komponenty.html">Komponenty</a>
+                <a href="checkbox.html">Ďalej · Zaškrtávacie pole</a>
+            </aside>
+        </main>
+        <idsk-footer></idsk-footer>
+    </body>
+</html>

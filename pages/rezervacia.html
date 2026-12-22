@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="sk-sk" data-theme="idsk">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Rezervácia návštevy | Lipový Brod | Ukážka WJ Elements</title>
+        <link rel="icon" href="data:,">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wj-elements@0.14.0/dist/styles.css">
+        <link rel="stylesheet" href="../css/light.css">
+        <link rel="stylesheet" href="../assets/fonts.css">
+        <link rel="stylesheet" href="../css/styles.css">
+        <link rel="stylesheet" href="../css/custom.css">
+
+        <script defer src="../components/wj.js"></script>
+        <script defer src="../components/base.js"></script>
+        <script defer src="../components/idsk-header-bar/header-bar.js"></script>
+        <script defer src="../components/idsk-feedback-bar/feedback-bar.js"></script>
+        <script defer src="../components/idsk-header/header.js"></script>
+        <script defer src="../components/idsk-footer/footer.js"></script>
+        <script defer src="../components/idsk-notification-banner/notification-banner.js"></script>
+        <script defer src="../components/idsk-stepper/stepper.js"></script>
+        <script defer src="../components/idsk-error-summary/error-summary.js"></script>
+        <script defer src="../scripts/session.js"></script>
+        <script defer src="../scripts/reservation.js"></script>
+        <script defer src="../scripts/files.js"></script>
+        <script defer src="../scripts/forms.js"></script>
+        <script defer src="../scripts/rezervacia.js"></script>
+    </head>
+    <body>
+        <a class="skip" href="#obsah"><span>Preskočiť na hlavný obsah</span></a>
+        <idsk-header active="sablony.html"></idsk-header>
+        <main id="obsah" tabindex="-1">
+            <div id="example" data-page="3.06" class="template">
+                <div id="example-body">
+                    <form class="wrap demo-stack visit-form" autocomplete="off" novalidate>
+                        <idsk-stepper current="1">
+                            <a href="rezervacia.html">Údaje o návšteve</a>
+                            <a href="sprievod.html">Sprievod na úrade</a>
+                            <a href="kontrola.html">Zhrnutie</a>
+                        </idsk-stepper>
+                        <div class="pattern-intro">
+                            <h1 tabindex="-1">Rezervácia návštevy</h1>
+                            <p class="lead">
+                                Vyberte si oddelenie a termín. Ak potrebujete sprievod, v ďalšom kroku doplníte jeho
+                                meno.
+                            </p>
+                        </div>
+                        <p class="mandatory">
+                            Povinné polia sú označené hviezdičkou (
+                            <strong>*</strong>
+                            )
+                        </p>
+                        <idsk-notification-banner type="info">
+                            <h2>Skúšobná rezervácia</h2>
+                            <p>
+                                Použite vymyslené údaje. Rezerváciu si môžete vyskúšať vrátane kontroly a odoslania.
+                                Údaje zostanú v tejto karte do zatvorenia karty.
+                            </p>
+                            <a href="../index.html#hodiny">Úradné hodiny</a>
+                        </idsk-notification-banner>
+                        <idsk-error-summary role="alert" hidden tabindex="-1"></idsk-error-summary>
+                        <wje-radio-group
+                            id="visit-time"
+                            name="time"
+                            required
+                            label="Kedy chcete prísť?"
+                            message-valuemissing="Vyberte termín návštevy."
+                        >
+                            <wje-radio value="morning">Pondelok o 9.00</wje-radio>
+                            <wje-radio value="afternoon">Streda o 16.30</wje-radio>
+                        </wje-radio-group>
+                        <fieldset class="pattern-options">
+                            <legend>
+                                Čo budete na úrade potrebovať?
+                                <wje-tooltip
+                                    placement="bottom"
+                                    offset="8"
+                                    content="Vyberte všetky možnosti, ktoré sa vás týkajú."
+                                >
+                                    <wje-icon
+                                        slot="anchor"
+                                        name="info-circle"
+                                        tabindex="0"
+                                        aria-label="Vyberte všetky možnosti, ktoré sa vás týkajú."
+                                    ></wje-icon>
+                                </wje-tooltip>
+                            </legend>
+                            <wje-checkbox name="companion">Prídem so sprievodom</wje-checkbox>
+                            <wje-checkbox name="access">Potrebujem bezbariérový vstup</wje-checkbox>
+                        </fieldset>
+                        <section class="demo-stack visit-fields">
+                            <div class="pattern-caption">
+                                <h2>Údaje o návšteve</h2>
+                                <wje-tooltip
+                                    placement="bottom"
+                                    offset="8"
+                                    content="Meno a oddelenie sú potrebné na rezerváciu termínu."
+                                >
+                                    <wje-icon
+                                        slot="anchor"
+                                        name="info-circle"
+                                        tabindex="0"
+                                        aria-label="Meno a oddelenie sú potrebné na rezerváciu termínu."
+                                    ></wje-icon>
+                                </wje-tooltip>
+                            </div>
+                            <wje-input
+                                name="person"
+                                id="visit-person"
+                                label="Meno a priezvisko"
+                                variant="standard"
+                                required
+                                placeholder="Napr. Jana Lipová"
+                                maxlength="80"
+                                message-valuemissing="Zadajte meno a priezvisko."
+                            ></wje-input>
+                            <wje-textarea
+                                name="note"
+                                variant="standard"
+                                label="Poznámka (nepovinné)"
+                                rows="3"
+                                maxlength="300"
+                                counter
+                                placeholder="Čo potrebujete vybaviť?"
+                            ></wje-textarea>
+                            <wje-select
+                                name="desk"
+                                id="visit-desk"
+                                label="Oddelenie"
+                                required
+                                variant="standard"
+                                placeholder="Vyberte oddelenie"
+                            >
+                                <wje-icon slot="status-icon" name="alert-triangle" filled aria-hidden="true"></wje-icon>
+                                <wje-option value="registry">Matrika</wje-option>
+                                <wje-option value="taxes">Miestne dane</wje-option>
+                                <wje-option value="parking">Parkovanie</wje-option>
+                            </wje-select>
+                        </section>
+                        <div data-photo>
+                            <div class="city-upload">
+                                <div>
+                                    <h2 id="photo-label">Fotografia k návšteve (nepovinné)</h2>
+                                    <p id="photo-hint">
+                                        Vyberte jeden súbor bez osobných údajov. Fotografia zostane iba v prehliadači.
+                                    </p>
+                                </div>
+                                <section hidden>
+                                    <h3>Vybrané súbory</h3>
+                                    <template>
+                                        <div class="attachment-info">
+                                            <wje-icon name="circle-check" aria-hidden="true" hidden></wje-icon>
+                                            <div class="photo-preview" hidden><wje-img no-lazy></wje-img></div>
+                                            <span role="status"></span>
+                                            <wje-progress-bar
+                                                color="primary"
+                                                aria-label="Čítanie fotografie"
+                                                progress="0"
+                                            ></wje-progress-bar>
+                                            <wje-button type="button" fill="link" color="primary">
+                                                <wje-icon name="x"></wje-icon>
+                                            </wje-button>
+                                        </div>
+                                    </template>
+                                    <div class="attachments"></div>
+                                </section>
+                                <div class="upload-error" role="alert" hidden>
+                                    <wje-icon name="alert-triangle" aria-hidden="true"></wje-icon>
+                                    <span></span>
+                                </div>
+                                <wje-file-upload
+                                    auto-process-files="false"
+                                    max-files="1"
+                                    max-file-size="5"
+                                    accepted-types="image/jpeg,image/png"
+                                    label="Vybrať súbor"
+                                    aria-labelledby="photo-label"
+                                    aria-describedby="photo-hint photo-rules"
+                                >
+                                    <span slot="button">
+                                        <wje-icon name="paperclip" aria-hidden="true"></wje-icon>
+                                        <span>Vybrať súbor</span>
+                                    </span>
+                                    <div class="drop-instructions">
+                                        <div data-file-prompt>
+                                            <wje-icon name="cloud-upload" aria-hidden="true"></wje-icon>
+                                            <strong>Nahrajte súbor alebo ho sem presuňte.</strong>
+                                        </div>
+                                        <p data-file-limit>
+                                            Dosiahli ste limit príloh. Ak chcete vybrať inú fotografiu, najprv jednu
+                                            odstráňte.
+                                        </p>
+                                        <p id="photo-rules">
+                                            Podporované formáty
+                                            <strong>JPG, PNG</strong>
+                                            <br>
+                                            Maximálna veľkosť súboru
+                                            <strong>5 MB</strong>
+                                        </p>
+                                    </div>
+                                </wje-file-upload>
+                            </div>
+                        </div>
+                        <wje-divider></wje-divider>
+                        <wje-checkbox name="declaration" id="visit-declaration" required>
+                            Potvrdzujem, že som použil iba vymyslené údaje.
+                            <span class="required-mark" aria-hidden="true">*</span>
+                        </wje-checkbox>
+                        <div class="pattern-navigation visit-actions">
+                            <wje-button color="primary" fill="outline" href="portal.html">
+                                <wje-icon name="arrow-left" slot="start"></wje-icon>
+                                Späť
+                            </wje-button>
+                            <wje-button color="primary" type="submit">
+                                Pokračovať
+                                <wje-icon name="arrow-right" slot="end"></wje-icon>
+                            </wje-button>
+                        </div>
+                    </form>
+                    <p role="alert" tabindex="-1" hidden data-storage-error>
+                        Údaje sa do tejto karty nepodarilo uložiť. Povoľte úložisko prehliadača alebo skúste menšiu
+                        prílohu.
+                    </p>
+                </div>
+            </div>
+            <aside id="example-notes" class="wrap" aria-label="Technické údaje ukážky">
+                <strong>3.06 · Formulárová strana</strong>
+                <span>
+                    idsk-error-summary, idsk-notification-banner, idsk-stepper, wje-radio-group, wje-divider, wje-input,
+                    wje-checkbox, wje-select, wje-textarea, wje-file-upload, wje-icon
+                </span>
+                <a href="sablony.html">Šablóny stránok</a>
+                <a href="sprievod.html">Ďalej · Dynamický krok bez obsahu</a>
+            </aside>
+        </main>
+        <idsk-footer></idsk-footer>
+    </body>
+</html>

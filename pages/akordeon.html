@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="sk-sk" data-theme="idsk">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Akordeón | Lipový Brod | Ukážka WJ Elements</title>
+        <link rel="icon" href="data:,">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wj-elements@0.14.0/dist/styles.css">
+        <link rel="stylesheet" href="../css/light.css">
+        <link rel="stylesheet" href="../assets/fonts.css">
+        <link rel="stylesheet" href="../css/styles.css">
+        <link rel="stylesheet" href="../css/custom.css">
+
+        <script defer src="../components/wj.js"></script>
+        <script defer src="../components/base.js"></script>
+        <script defer src="../components/idsk-header-bar/header-bar.js"></script>
+        <script defer src="../components/idsk-feedback-bar/feedback-bar.js"></script>
+        <script defer src="../components/idsk-header/header.js"></script>
+        <script defer src="../components/idsk-footer/footer.js"></script>
+    </head>
+    <body>
+        <a class="skip" href="#obsah"><span>Preskočiť na hlavný obsah</span></a>
+        <idsk-header active="komponenty.html"></idsk-header>
+        <main id="obsah" tabindex="-1">
+            <div id="example" data-page="1.12">
+                <div class="wrap example-heading">
+                    <wje-breadcrumbs aria-label="Poloha na stránke">
+                        <wje-breadcrumb href="../index.html">Domov</wje-breadcrumb>
+                        <wje-breadcrumb href="katalog.html">Ukážky IDSK</wje-breadcrumb>
+                        <wje-breadcrumb href="komponenty.html">Komponenty</wje-breadcrumb>
+                        <wje-breadcrumb aria-current="page">Akordeón</wje-breadcrumb>
+                    </wje-breadcrumbs>
+                    <h1 tabindex="-1">Akordeón</h1>
+                </div>
+                <div id="example-body" class="wrap">
+                    <div class="demo-stack">
+                        <h2>Pred návštevou úradu</h2>
+                        <wje-accordion multiple class="city-faq">
+                            <wje-accordion-item>
+                                <strong slot="headline">Ktorý deň je úrad otvorený najdlhšie?</strong>
+                                <div slot="description">
+                                    <div class="demo-row">
+                                        <wje-badge color="primary">Úradné hodiny</wje-badge>
+                                        <wje-badge color="success">Predĺžený deň</wje-badge>
+                                    </div>
+                                    <p>Ak sa na úrad dostanete až po práci, príďte v stredu.</p>
+                                </div>
+                                <p slot="content">
+                                    V stredu môžete prísť od 8.00 do 17.00. Pozrite si aj
+                                    <a href="../index.html#hodiny">úradné hodiny na ostatné dni</a>
+                                    .
+                                </p>
+                            </wje-accordion-item>
+                            <wje-accordion-item>
+                                <strong slot="headline">Kde je bezbariérový vstup?</strong>
+                                <p slot="description">Pred hlavným vchodom je niekoľko schodov.</p>
+                                <p slot="content">
+                                    Zo strany mestského parku vedie rampa priamo do vstupnej haly. Informačný pult
+                                    nájdete oproti hlavnému vchodu.
+                                </p>
+                            </wje-accordion-item>
+                            <wje-accordion-item>
+                                <strong slot="headline">Čo si mám priniesť?</strong>
+                                <p slot="content">
+                                    Doklady závisia od toho, čo vybavujete. V
+                                    <a href="../index.html#sluzby">zozname služieb</a>
+                                    si vyberte svoju záležitosť.
+                                </p>
+                            </wje-accordion-item>
+                        </wje-accordion>
+                    </div>
+                </div>
+            </div>
+            <aside id="example-notes" class="wrap" aria-label="Technické údaje ukážky">
+                <strong>1.12 · Akordeón</strong>
+                <span>wje-accordion, wje-accordion-item, wje-badge</span>
+                <a href="komponenty.html">Komponenty</a>
+                <a href="navigacia.html">Ďalej · Omrvinková navigácia</a>
+            </aside>
+        </main>
+        <idsk-footer></idsk-footer>
+    </body>
+</html>

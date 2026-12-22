@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="sk-sk" data-theme="idsk">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Informačná lišta | Lipový Brod | Ukážka WJ Elements</title>
+        <link rel="icon" href="data:,">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wj-elements@0.14.0/dist/styles.css">
+        <link rel="stylesheet" href="../css/light.css">
+        <link rel="stylesheet" href="../assets/fonts.css">
+        <link rel="stylesheet" href="../css/styles.css">
+        <link rel="stylesheet" href="../css/custom.css">
+
+        <script defer src="../components/wj.js"></script>
+        <script defer src="../components/base.js"></script>
+        <script defer src="../components/idsk-header-bar/header-bar.js"></script>
+        <script defer src="../components/idsk-feedback-bar/feedback-bar.js"></script>
+        <script defer src="../components/idsk-header/header.js"></script>
+        <script defer src="../components/idsk-footer/footer.js"></script>
+        <script defer src="../components/idsk-notification-banner/notification-banner.js"></script>
+    </head>
+    <body>
+        <a class="skip" href="#obsah"><span>Preskočiť na hlavný obsah</span></a>
+        <idsk-header active="komponenty.html"></idsk-header>
+        <main id="obsah" tabindex="-1">
+            <div id="example" data-page="1.14">
+                <div class="wrap example-heading">
+                    <wje-breadcrumbs aria-label="Poloha na stránke">
+                        <wje-breadcrumb href="../index.html">Domov</wje-breadcrumb>
+                        <wje-breadcrumb href="katalog.html">Ukážky IDSK</wje-breadcrumb>
+                        <wje-breadcrumb href="komponenty.html">Komponenty</wje-breadcrumb>
+                        <wje-breadcrumb aria-current="page">Informačná lišta</wje-breadcrumb>
+                    </wje-breadcrumbs>
+                    <h1 tabindex="-1">Informačná lišta</h1>
+                </div>
+                <div id="example-body" class="wrap">
+                    <div class="demo-stack city-notices">
+                        <idsk-notification-banner type="info">
+                            <h2>Zmena v odvoze odpadu</h2>
+                            <p>
+                                Na Lipovej ulici príde zvozové vozidlo v piatok namiesto štvrtka. Nádoby vyložte pred
+                                dom do 6.00.
+                            </p>
+                            <a href="odpad.html">Viac o odpade</a>
+                        </idsk-notification-banner>
+                        <idsk-notification-banner type="error">
+                            <h2>Výpadok rezervačného systému</h2>
+                            <p>Rezervácie na stredu sú dočasne nedostupné. Na úrad môžete prísť aj bez objednania.</p>
+                            <a href="../index.html#hodiny">Úradné hodiny</a>
+                        </idsk-notification-banner>
+                        <idsk-notification-banner type="warning">
+                            <h2>Oprava chodníka</h2>
+                            <p>
+                                Počas opravy chodníka na Lipovom námestí použite bezbariérový vstup z mestského parku.
+                            </p>
+                            <a href="../index.html#kontakt">Kde nás nájdete</a>
+                        </idsk-notification-banner>
+                        <idsk-notification-banner type="success">
+                            <h2>Oprava dokončená</h2>
+                            <p>
+                                Lampa pri priechode na Lipovej opäť svieti. Ďakujeme obyvateľom, ktorí poruchu
+                                nahlásili.
+                            </p>
+                            <a href="podnety.html">Zoznam podnetov</a>
+                        </idsk-notification-banner>
+                    </div>
+                </div>
+            </div>
+            <aside id="example-notes" class="wrap" aria-label="Technické údaje ukážky">
+                <strong>1.14 · Informačná lišta</strong>
+                <span>idsk-notification-banner</span>
+                <a href="komponenty.html">Komponenty</a>
+                <a href="spatna-vazba.html">Ďalej · Lišta spätnej väzby</a>
+            </aside>
+        </main>
+        <idsk-footer></idsk-footer>
+    </body>
+</html>

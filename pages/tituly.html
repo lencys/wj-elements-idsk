@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="sk-sk" data-theme="idsk">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Meno a priezvisko | Lipový Brod | Ukážka WJ Elements</title>
+        <link rel="icon" href="data:,">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wj-elements@0.14.0/dist/styles.css">
+        <link rel="stylesheet" href="../css/light.css">
+        <link rel="stylesheet" href="../assets/fonts.css">
+        <link rel="stylesheet" href="../css/styles.css">
+        <link rel="stylesheet" href="../css/custom.css">
+
+        <script defer src="../components/wj.js"></script>
+        <script defer src="../components/base.js"></script>
+        <script defer src="../components/idsk-header-bar/header-bar.js"></script>
+        <script defer src="../components/idsk-feedback-bar/feedback-bar.js"></script>
+        <script defer src="../components/idsk-header/header.js"></script>
+        <script defer src="../components/idsk-footer/footer.js"></script>
+        <script defer src="../components/idsk-title-fields/title-fields.js"></script>
+        <script defer src="../scripts/tituly.js"></script>
+    </head>
+    <body>
+        <a class="skip" href="#obsah"><span>Preskočiť na hlavný obsah</span></a>
+        <idsk-header active="sablony.html"></idsk-header>
+        <main id="obsah" tabindex="-1">
+            <div id="example" data-page="3.02" class="template">
+                <div class="wrap example-heading">
+                    <wje-breadcrumbs aria-label="Poloha na stránke">
+                        <wje-breadcrumb href="../index.html">Domov</wje-breadcrumb>
+                        <wje-breadcrumb href="katalog.html">Ukážky IDSK</wje-breadcrumb>
+                        <wje-breadcrumb href="sablony.html">Šablóny stránok</wje-breadcrumb>
+                        <wje-breadcrumb aria-current="page">Pridávanie a odoberanie polí</wje-breadcrumb>
+                    </wje-breadcrumbs>
+                    <h1 tabindex="-1">Meno a priezvisko</h1>
+                </div>
+                <div id="example-body" class="wrap">
+                    <form class="demo-form" autocomplete="off">
+                        <p class="lead">
+                            Ak používate viac titulov, vyberte každý z nich v samostatnom poli. Použite vymyslené meno.
+                        </p>
+                        <idsk-title-fields position="pred"></idsk-title-fields>
+                        <wje-input variant="standard" label="Meno" name="first" value="Jana"></wje-input>
+                        <wje-input variant="standard" label="Priezvisko" name="last" value="Lipová"></wje-input>
+                        <idsk-title-fields position="za"></idsk-title-fields>
+                        <div class="pattern-navigation">
+                            <wje-button color="primary" fill="outline" href="sablony.html">
+                                <wje-icon name="arrow-left" slot="start"></wje-icon>
+                                Späť
+                            </wje-button>
+                            <wje-button color="primary" type="submit">Zobraziť celé meno</wje-button>
+                        </div>
+                        <p role="status"></p>
+                    </form>
+                </div>
+            </div>
+            <aside id="example-notes" class="wrap" aria-label="Technické údaje ukážky">
+                <strong>3.02 · Pridávanie a odoberanie polí</strong>
+                <span>idsk-title-fields, wje-select, wje-option, wje-input, wje-button</span>
+                <a href="sablony.html">Šablóny stránok</a>
+                <a href="cookies.html">Ďalej · Nastavenia cookies</a>
+            </aside>
+        </main>
+        <idsk-footer></idsk-footer>
+    </body>
+</html>

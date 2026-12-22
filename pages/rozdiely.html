@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="sk-sk" data-theme="idsk">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Rozdiely oproti IDSK | Lipový Brod | Ukážka WJ Elements</title>
+        <link rel="icon" href="data:,">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wj-elements@0.14.0/dist/styles.css">
+        <link rel="stylesheet" href="../css/light.css">
+        <link rel="stylesheet" href="../assets/fonts.css">
+        <link rel="stylesheet" href="../css/styles.css">
+        <link rel="stylesheet" href="../css/custom.css">
+
+        <script defer src="../components/wj.js"></script>
+        <script defer src="../components/base.js"></script>
+        <script defer src="../components/idsk-header-bar/header-bar.js"></script>
+        <script defer src="../components/idsk-feedback-bar/feedback-bar.js"></script>
+        <script defer src="../components/idsk-header/header.js"></script>
+        <script defer src="../components/idsk-footer/footer.js"></script>
+    </head>
+    <body>
+        <a class="skip" href="#obsah"><span>Preskočiť na hlavný obsah</span></a>
+        <idsk-header active="rozdiely.html"></idsk-header>
+        <main id="obsah" tabindex="-1">
+            <div id="example" data-page="rozdiely">
+                <div class="wrap example-heading">
+                    <wje-breadcrumbs aria-label="Poloha na stránke">
+                        <wje-breadcrumb href="../index.html">Domov</wje-breadcrumb>
+                        <wje-breadcrumb href="katalog.html">Ukážky IDSK</wje-breadcrumb>
+                        <wje-breadcrumb aria-current="page">Rozdiely oproti IDSK</wje-breadcrumb>
+                    </wje-breadcrumbs>
+                    <h1 tabindex="-1">Rozdiely oproti IDSK</h1>
+                </div>
+                <div id="example-body" class="wrap">
+                    <div class="demo-stack">
+                        <p>
+                            WJ Elements 0.14.0 dopĺňa možnosti, ktoré chýbali pri štyroch ukážkach. Prehľad opisuje
+                            úpravy šablóny. Úplná zhoda s návrhom ani prístupnosť neboli predmetom auditu.
+                        </p>
+
+                        <section class="demo-stack statement">
+                            <h2>Úpravy vo verzii 0.14.0</h2>
+                            <p>
+                                <a href="vyber.html">Rozbaľovací zoznam</a>
+                                používa veľkosť písma témy a pri chybe zobrazí ikonu vedľa šípky.
+                            </p>
+                            <p>
+                                <a href="subory.html">Výber súborov</a>
+                                sa po dosiahnutí limitu vypne. Po odstránení prílohy sa znova sprístupní.
+                            </p>
+                            <p>
+                                <a href="zalozky.html">Záložky</a>
+                                , ktoré sa nezmestia do riadka, nájdete v ponuke Ďalšie so šípkou.
+                            </p>
+                            <p>
+                                <a href="strankovanie.html">Stránkovanie</a>
+                                používa šípky a na mobile zobrazuje menej čísel okolo aktuálnej strany.
+                            </p>
+                            <h2>Čo sa podarilo vyskladať</h2>
+                            <p>
+                                <a href="chyby.html"><code>idsk-error-summary</code></a>
+                                prepojí chyby s poľami.
+                                <a href="tituly.html"><code>idsk-title-fields</code></a>
+                                pridáva a odoberá riadky s titulmi pred menom a za ním.
+                            </p>
+                            <p>
+                                <a href="navigacia.html">Omrvinková navigácia</a>
+                                v téme IDSK zalamuje dlhé názvy aj na mobile.
+                            </p>
+                            <p>
+                                <a href="informacna-lista.html">Informačná lišta</a>
+                                používa trvalo otvorený
+                                <code>wje-toast</code>
+                                .
+                                <a href="spatna-vazba.html">Spätná väzba</a>
+                                spája tlačidlá a textové pole v prvku
+                                <code>idsk-feedback-bar</code>
+                                .
+                                <a href="krokovnik.html">Krokovník</a>
+                                <code>idsk-stepper</code>
+                                vytvorí z odkazov na kroky akordeón s ukazovateľom priebehu.
+                            </p>
+                            <p>
+                                <a href="dialog.html">Dialóg</a>
+                                používa slovenské tlačidlo v slote hlavičky.
+                                <a href="vysvetlivka.html">Vysvetlivka</a>
+                                a
+                                <a href="zalozky.html">záložky</a>
+                                dopĺňajú obsluhu klávesnice cez udalosti.
+                            </p>
+                            <p>
+                                <a href="tabulka.html">Tabuľka</a>
+                                používa sémantické HTML s hlavičkami stĺpcov a riadkov. Rozloženie zabezpečuje CSS.
+                                Štátny znak a logo v päte pochádzajú z predlohy IDSK. Ide o neoficiálnu ukážku.
+                            </p>
+                        </section>
+                    </div>
+                </div>
+            </div>
+        </main>
+        <idsk-footer></idsk-footer>
+    </body>
+</html>

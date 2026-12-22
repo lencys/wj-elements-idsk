@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="sk-sk" data-theme="idsk">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Pole na nahratie súboru | Lipový Brod | Ukážka WJ Elements</title>
+        <link rel="icon" href="data:,">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wj-elements@0.14.0/dist/styles.css">
+        <link rel="stylesheet" href="../css/light.css">
+        <link rel="stylesheet" href="../assets/fonts.css">
+        <link rel="stylesheet" href="../css/styles.css">
+        <link rel="stylesheet" href="../css/custom.css">
+
+        <script defer src="../components/wj.js"></script>
+        <script defer src="../components/base.js"></script>
+        <script defer src="../components/idsk-header-bar/header-bar.js"></script>
+        <script defer src="../components/idsk-feedback-bar/feedback-bar.js"></script>
+        <script defer src="../components/idsk-header/header.js"></script>
+        <script defer src="../components/idsk-footer/footer.js"></script>
+        <script defer src="../scripts/files.js"></script>
+        <script defer src="../scripts/subory.js"></script>
+    </head>
+    <body>
+        <a class="skip" href="#obsah"><span>Preskočiť na hlavný obsah</span></a>
+        <idsk-header active="komponenty.html"></idsk-header>
+        <main id="obsah" tabindex="-1">
+            <div id="example" data-page="1.11">
+                <div class="wrap example-heading">
+                    <wje-breadcrumbs aria-label="Poloha na stránke">
+                        <wje-breadcrumb href="../index.html">Domov</wje-breadcrumb>
+                        <wje-breadcrumb href="katalog.html">Ukážky IDSK</wje-breadcrumb>
+                        <wje-breadcrumb href="komponenty.html">Komponenty</wje-breadcrumb>
+                        <wje-breadcrumb aria-current="page">Pole na nahratie súboru</wje-breadcrumb>
+                    </wje-breadcrumbs>
+                    <h1 tabindex="-1">Pole na nahratie súboru</h1>
+                </div>
+                <div id="example-body" class="wrap">
+                    <div class="city-upload">
+                        <div>
+                            <h2 id="photo-label">Fotografie poruchy</h2>
+                            <p id="photo-hint">
+                                Vyberte najviac tri fotografie bez osobných údajov. Zostanú iba v prehliadači.
+                            </p>
+                        </div>
+                        <section hidden>
+                            <h3>Vybrané súbory</h3>
+                            <template>
+                                <div class="attachment-info">
+                                    <wje-icon name="circle-check" aria-hidden="true" hidden></wje-icon>
+                                    <div class="photo-preview" hidden><wje-img no-lazy></wje-img></div>
+                                    <span role="status"></span>
+                                    <wje-progress-bar
+                                        color="primary"
+                                        aria-label="Čítanie fotografie"
+                                        progress="0"
+                                    ></wje-progress-bar>
+                                    <wje-button type="button" fill="link" color="primary">
+                                        <wje-icon name="x"></wje-icon>
+                                    </wje-button>
+                                </div>
+                            </template>
+                            <div class="attachments"></div>
+                        </section>
+                        <div class="upload-error" role="alert" hidden>
+                            <wje-icon name="alert-triangle" aria-hidden="true"></wje-icon>
+                            <span></span>
+                        </div>
+                        <wje-file-upload
+                            auto-process-files="false"
+                            max-files="3"
+                            max-file-size="5"
+                            accepted-types="image/jpeg,image/png"
+                            label="Vybrať súbory"
+                            aria-labelledby="photo-label"
+                            aria-describedby="photo-hint photo-rules"
+                        >
+                            <span slot="button">
+                                <wje-icon name="paperclip" aria-hidden="true"></wje-icon>
+                                <span>Vybrať súbory</span>
+                            </span>
+                            <div class="drop-instructions">
+                                <div data-file-prompt>
+                                    <wje-icon name="cloud-upload" aria-hidden="true"></wje-icon>
+                                    <strong>Nahrajte súbor alebo ho sem presuňte.</strong>
+                                </div>
+                                <p data-file-limit>
+                                    Dosiahli ste limit príloh. Ak chcete vybrať inú fotografiu, najprv jednu odstráňte.
+                                </p>
+                                <p id="photo-rules">
+                                    Podporované formáty
+                                    <strong>JPG, PNG</strong>
+                                    <br>
+                                    Maximálna veľkosť súboru
+                                    <strong>5 MB</strong>
+                                </p>
+                            </div>
+                        </wje-file-upload>
+                        <wje-checkbox>Jednoduchý výber bez zvýraznenej plochy</wje-checkbox>
+                    </div>
+                </div>
+            </div>
+            <aside id="example-notes" class="wrap" aria-label="Technické údaje ukážky">
+                <strong>1.11 · Pole na nahratie súboru</strong>
+                <span>wje-file-upload, wje-button, wje-icon, wje-img, wje-progress-bar, wje-checkbox</span>
+                <a href="komponenty.html">Komponenty</a>
+                <a href="akordeon.html">Ďalej · Akordeón</a>
+            </aside>
+        </main>
+        <idsk-footer></idsk-footer>
+    </body>
+</html>

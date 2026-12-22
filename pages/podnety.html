@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="sk-sk" data-theme="idsk">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Podnety pre mesto | Lipový Brod | Ukážka WJ Elements</title>
+        <link rel="icon" href="data:,">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wj-elements@0.14.0/dist/styles.css">
+        <link rel="stylesheet" href="../css/light.css">
+        <link rel="stylesheet" href="../assets/fonts.css">
+        <link rel="stylesheet" href="../css/styles.css">
+        <link rel="stylesheet" href="../css/custom.css">
+
+        <script defer src="../components/wj.js"></script>
+        <script defer src="../components/base.js"></script>
+        <script defer src="../components/idsk-header-bar/header-bar.js"></script>
+        <script defer src="../components/idsk-feedback-bar/feedback-bar.js"></script>
+        <script defer src="../components/idsk-header/header.js"></script>
+        <script defer src="../components/idsk-footer/footer.js"></script>
+        <script defer src="../scripts/session.js"></script>
+        <script defer src="../scripts/podnety.js"></script>
+    </head>
+    <body>
+        <a class="skip" href="#obsah"><span>Preskočiť na hlavný obsah</span></a>
+        <idsk-header active="podnety.html"></idsk-header>
+        <main id="obsah" tabindex="-1">
+            <section id="podnety" class="wrap">
+                <wje-breadcrumbs aria-label="Poloha na stránke">
+                    <wje-breadcrumb href="../index.html">Domov</wje-breadcrumb>
+                    <wje-breadcrumb aria-current="page">Podnety pre mesto</wje-breadcrumb>
+                </wje-breadcrumbs>
+                <div class="report-heading">
+                    <h1 tabindex="-1">Podnety pre mesto</h1>
+                    <wje-button href="podnet.html" color="primary">Pridať podnet</wje-button>
+                </div>
+                <p class="lead">
+                    Pozrite si, čo už obyvatelia nahlásili a čo mesto vyriešilo. Ide o ukážku s vymyslenými údajmi.
+                </p>
+                <p id="report-added" role="status" hidden>
+                    <strong>Podnet ste pridali do ukážky.</strong>
+                    Vidíte ho iba vy do zatvorenia karty. Mestu sa nič neodoslalo.
+                </p>
+
+                <div class="report-filters" role="search" aria-label="Filtrovať podnety">
+                    <wje-input
+                        variant="standard"
+                        label="Hľadať v podnetoch"
+                        placeholder="Napríklad osvetlenie alebo Lipová"
+                    ></wje-input>
+                    <wje-select variant="standard" label="Stav podnetu" placeholder="Všetky stavy">
+                        <wje-option value="all">Všetky stavy</wje-option>
+                        <wje-option value="new">Prijatý</wje-option>
+                        <wje-option value="open">V riešení</wje-option>
+                        <wje-option value="done">Vyriešený</wje-option>
+                    </wje-select>
+                    <wje-checkbox>Len moje podnety</wje-checkbox>
+                    <wje-button type="button" color="primary" fill="link">Zrušiť filtre</wje-button>
+                </div>
+                <h2 id="report-count" aria-live="polite" aria-atomic="true">Zoznam podnetov (5)</h2>
+                <p id="report-empty" hidden></p>
+                <wje-list aria-labelledby="report-count">
+                    <div role="listitem" data-state="new">
+                        <h3>Nesvieti lampa pri priechode</h3>
+                        <wje-badge color="primary">Prijatý</wje-badge>
+                        <p class="report-meta">Lipová 12 · Verejné osvetlenie · 18. novembra 2026</p>
+                        <p>Pri priechode oproti škole večer nesvieti pouličná lampa. Zastávka aj chodník sú v tme.</p>
+                    </div>
+                    <div role="listitem" data-state="open">
+                        <h3>Uvoľnená dlažba pred knižnicou</h3>
+                        <wje-badge color="warning">V riešení</wje-badge>
+                        <p class="report-meta">Námestie slobody 3 · Cesty a chodníky · 16. novembra 2026</p>
+                        <p>Pri vchode do knižnice sa kývajú dve dlaždice. Po daždi sa pod nimi drží voda.</p>
+                    </div>
+                    <div role="listitem" data-state="done">
+                        <h3>Plný kontajner na papier</h3>
+                        <wje-badge color="success">Vyriešený</wje-badge>
+                        <p class="report-meta">Javorová 7 · Čistota a zeleň · 15. novembra 2026</p>
+                        <p>
+                            Modrý kontajner pri bytovkách je plný. Vedľa neho sa už niekoľko dní kopia kartónové
+                            škatule.
+                        </p>
+                    </div>
+                    <div role="listitem" data-state="open">
+                        <h3>Konáre nad cyklotrasou</h3>
+                        <wje-badge color="warning">V riešení</wje-badge>
+                        <p class="report-meta">Nábrežie pri starom moste · Čistota a zeleň · 12. novembra 2026</p>
+                        <p>Nízke konáre zasahujú do cyklotrasy v zákrute pod mostom. Prosím o ich orezanie.</p>
+                    </div>
+                    <div role="listitem" data-state="done">
+                        <h3>Poškodená lavička pri fontáne</h3>
+                        <wje-badge color="success">Vyriešený</wje-badge>
+                        <p class="report-meta">Mestský park · Iné · 9. novembra 2026</p>
+                        <p>Na lavičke najbližšie k fontáne chýba doska na sedenie a zostali po nej dve skrutky.</p>
+                    </div>
+                </wje-list>
+                <template>
+                    <div role="listitem" data-own data-state="new">
+                        <h3></h3>
+                        <wje-badge color="primary">Prijatý</wje-badge>
+                        <p class="report-meta"></p>
+                        <p></p>
+                        <a download=""></a>
+                    </div>
+                </template>
+            </section>
+        </main>
+        <idsk-footer></idsk-footer>
+    </body>
+</html>

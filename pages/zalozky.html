@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="sk-sk" data-theme="idsk">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Záložky | Lipový Brod | Ukážka WJ Elements</title>
+        <link rel="icon" href="data:,">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wj-elements@0.14.0/dist/styles.css">
+        <link rel="stylesheet" href="../css/light.css">
+        <link rel="stylesheet" href="../assets/fonts.css">
+        <link rel="stylesheet" href="../css/styles.css">
+        <link rel="stylesheet" href="../css/custom.css">
+
+        <script defer src="../components/wj.js"></script>
+        <script defer src="../components/base.js"></script>
+        <script defer src="../components/idsk-header-bar/header-bar.js"></script>
+        <script defer src="../components/idsk-feedback-bar/feedback-bar.js"></script>
+        <script defer src="../components/idsk-header/header.js"></script>
+        <script defer src="../components/idsk-footer/footer.js"></script>
+        <script defer src="../scripts/zalozky.js"></script>
+    </head>
+    <body>
+        <a class="skip" href="#obsah"><span>Preskočiť na hlavný obsah</span></a>
+        <idsk-header active="komponenty.html"></idsk-header>
+        <main id="obsah" tabindex="-1">
+            <div id="example" data-page="1.23">
+                <div class="wrap example-heading">
+                    <wje-breadcrumbs aria-label="Poloha na stránke">
+                        <wje-breadcrumb href="../index.html">Domov</wje-breadcrumb>
+                        <wje-breadcrumb href="katalog.html">Ukážky IDSK</wje-breadcrumb>
+                        <wje-breadcrumb href="komponenty.html">Komponenty</wje-breadcrumb>
+                        <wje-breadcrumb aria-current="page">Záložky</wje-breadcrumb>
+                    </wje-breadcrumbs>
+                    <h1 tabindex="-1">Záložky</h1>
+                </div>
+                <div id="example-body" class="wrap">
+                    <div class="demo-stack">
+                        <h2>Klientske centrum</h2>
+                        <wje-tab-group variant="top" aria-label="Informácie o klientskom centre">
+                            <span slot="more-trigger">
+                                Ďalšie
+                                <wje-icon name="chevron-down" aria-hidden="true"></wje-icon>
+                            </span>
+                            <wje-tab slot="nav" panel="visit" active>Adresa</wje-tab>
+                            <wje-tab slot="nav" panel="times">Úradné hodiny</wje-tab>
+                            <wje-tab slot="nav" panel="agenda">Služby</wje-tab>
+                            <wje-tab slot="nav" panel="access">Bezbariérový prístup</wje-tab>
+                            <wje-tab slot="nav" panel="booking" disabled>Rezervácie (pripravujeme)</wje-tab>
+                            <wje-tab-panel name="visit">
+                                <p>
+                                    <strong>Mestský úrad Lipový Brod</strong>
+                                    <br>
+                                    Lipové námestie 1
+                                    <br>
+                                    Bezbariérový vstup je z parku.
+                                </p>
+                            </wje-tab-panel>
+                            <wje-tab-panel name="times">
+                                <dl>
+                                    <dt>Pondelok</dt>
+                                    <dd>8.00 – 15.00</dd>
+                                    <dt>Utorok</dt>
+                                    <dd>8.00 – 15.00</dd>
+                                    <dt>Streda</dt>
+                                    <dd>8.00 – 17.00</dd>
+                                    <dt>Štvrtok</dt>
+                                    <dd>Nestránkový deň</dd>
+                                    <dt>Piatok</dt>
+                                    <dd>8.00 – 12.00</dd>
+                                </dl>
+                            </wje-tab-panel>
+                            <wje-tab-panel name="agenda">
+                                <div class="demo-stack">
+                                    <article>
+                                        <h3><a href="pobyt.html">Trvalý pobyt</a></h3>
+                                        <p>Prihlásenie na novú adresu a potvrdenie o pobyte.</p>
+                                    </article>
+                                    <article>
+                                        <h3><a href="parkovanie.html">Parkovanie</a></h3>
+                                        <p>Rezidentská karta a parkovanie pre návštevy.</p>
+                                    </article>
+                                    <article>
+                                        <h3><a href="odpad.html">Odvoz odpadu</a></h3>
+                                        <p>Termíny zberu, výmena nádoby a triedenie odpadu.</p>
+                                    </article>
+                                </div>
+                            </wje-tab-panel>
+                            <wje-tab-panel name="access">
+                                <p>
+                                    Od parkoviska pri parku vedie k vchodu rampa. Informačný pult aj podateľňa sú na
+                                    prízemí.
+                                </p>
+                            </wje-tab-panel>
+                            <wje-tab-panel name="booking">
+                                <p>Online rezervácie zatiaľ nie sú dostupné.</p>
+                            </wje-tab-panel>
+                        </wje-tab-group>
+                    </div>
+                </div>
+            </div>
+            <aside id="example-notes" class="wrap" aria-label="Technické údaje ukážky">
+                <strong>1.23 · Záložky</strong>
+                <span>wje-tab-group, wje-tab, wje-tab-panel, wje-icon</span>
+                <a href="komponenty.html">Komponenty</a>
+                <a href="dialog.html">Ďalej · Modálne okno</a>
+            </aside>
+        </main>
+        <idsk-footer></idsk-footer>
+    </body>
+</html>

@@ -1,0 +1,24 @@
+h1, h2, h3, p, ul, dl, dd { margin: 0; color: inherit; }
+a { text-decoration: underline; text-underline-offset: .12em; }
+a:not(.skip):focus-visible { position: relative; }
+a:focus-visible::after {
+    content: "";
+    position: absolute;
+    inset: -5px;
+    border: var(--wje-input-focus-outline);
+    border-radius: 7px;
+    pointer-events: none;
+    z-index: 1;
+}
+:host p { line-height: var(--wje-line-height-normal); }
+:host a { color: var(--wje-color-primary-10); }
+:host a:hover { color: var(--wje-color-primary-9); text-decoration-thickness: 2px; }
+:host a:focus-visible { outline: none; }
+:host :is(header, footer) { font: var(--wje-font-size-medium)/1.5rem var(--wje-font-family); }
+.city-logo {display:flex;align-items:center;}
+.city-logo { margin-right: auto; gap: 18px; padding-left: 11px; min-width: 0; font: var(--wje-font-weight-bold) var(--wje-font-size-x-large)/var(--wje-line-height-loose) var(--wje-font-family); letter-spacing: 0; text-decoration: none; }
+.city-logo small { display: block; color: var(--wje-color-contrast-7); font: var(--wje-font-size-medium)/1.5rem var(--wje-font-family); letter-spacing: .5px; }
+@media(max-width:760px){
+    .city-logo { font-size: var(--wje-font-size-large); line-height: 1.625rem; }
+    .city-logo small { font-size: .875rem; line-height: 1.25rem; }
+}

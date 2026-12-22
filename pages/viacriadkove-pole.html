@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="sk-sk" data-theme="idsk">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Viacriadkové textové pole | Lipový Brod | Ukážka WJ Elements</title>
+        <link rel="icon" href="data:,">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wj-elements@0.14.0/dist/styles.css">
+        <link rel="stylesheet" href="../css/light.css">
+        <link rel="stylesheet" href="../assets/fonts.css">
+        <link rel="stylesheet" href="../css/styles.css">
+        <link rel="stylesheet" href="../css/custom.css">
+
+        <script defer src="../components/wj.js"></script>
+        <script defer src="../components/base.js"></script>
+        <script defer src="../components/idsk-header-bar/header-bar.js"></script>
+        <script defer src="../components/idsk-feedback-bar/feedback-bar.js"></script>
+        <script defer src="../components/idsk-header/header.js"></script>
+        <script defer src="../components/idsk-footer/footer.js"></script>
+        <script defer src="../scripts/forms.js"></script>
+        <script defer src="../scripts/viacriadkove-pole.js"></script>
+    </head>
+    <body>
+        <a class="skip" href="#obsah"><span>Preskočiť na hlavný obsah</span></a>
+        <idsk-header active="komponenty.html"></idsk-header>
+        <main id="obsah" tabindex="-1">
+            <div id="example" data-page="1.06">
+                <div class="wrap example-heading">
+                    <wje-breadcrumbs aria-label="Poloha na stránke">
+                        <wje-breadcrumb href="../index.html">Domov</wje-breadcrumb>
+                        <wje-breadcrumb href="katalog.html">Ukážky IDSK</wje-breadcrumb>
+                        <wje-breadcrumb href="komponenty.html">Komponenty</wje-breadcrumb>
+                        <wje-breadcrumb aria-current="page">Viacriadkové textové pole</wje-breadcrumb>
+                    </wje-breadcrumbs>
+                    <h1 tabindex="-1">Viacriadkové textové pole</h1>
+                </div>
+                <div id="example-body" class="wrap">
+                    <form class="demo-form pattern-form" novalidate>
+                        <div class="pattern-field">
+                            <div class="pattern-caption">
+                                <label for="field-fault">
+                                    Opis poruchy
+                                    <span class="pattern-required" aria-hidden="true">*</span>
+                                </label>
+                                <wje-tooltip
+                                    placement="bottom"
+                                    offset="8"
+                                    content="Uveďte aj miesto, kde ste si poškodenie všimli."
+                                >
+                                    <wje-icon
+                                        slot="anchor"
+                                        name="info-circle"
+                                        tabindex="0"
+                                        aria-label="Uveďte aj miesto, kde ste si poškodenie všimli."
+                                    ></wje-icon>
+                                </wje-tooltip>
+                            </div>
+                            <p id="hint-fault">Stručne opíšte, čo treba opraviť.</p>
+                            <wje-textarea
+                                id="field-fault"
+                                variant="standard"
+                                aria-label="Opis poruchy"
+                                name="description"
+                                rows="2"
+                                maxlength="100"
+                                counter
+                                required
+                                aria-describedby="hint-fault fault-note"
+                                message-valuemissing="Opíšte poruchu."
+                            ></wje-textarea>
+                            <wje-icon name="alert-triangle" filled aria-hidden="true"></wje-icon>
+                            <p id="fault-note">Vynechajte mená a kontaktné údaje.</p>
+                        </div>
+
+                        <div class="demo-row">
+                            <wje-button type="submit" color="primary">Zobraziť náhľad</wje-button>
+                            <wje-button type="reset" color="primary" fill="link">Vymazať</wje-button>
+                        </div>
+                        <p role="status" hidden></p>
+                        <div class="pattern-field">
+                            <div class="pattern-caption">
+                                <label for="field-city-note">
+                                    Poznámka mesta
+                                    <span class="pattern-required" aria-hidden="true">*</span>
+                                </label>
+                                <wje-tooltip
+                                    placement="bottom"
+                                    offset="8"
+                                    content="Mesto doplní výsledok kontroly podnetu."
+                                >
+                                    <wje-icon
+                                        slot="anchor"
+                                        name="info-circle"
+                                        tabindex="0"
+                                        aria-label="Mesto doplní výsledok kontroly podnetu."
+                                    ></wje-icon>
+                                </wje-tooltip>
+                            </div>
+                            <p id="hint-city-note">Poznámku vyplní pracovník úradu.</p>
+                            <wje-textarea
+                                id="field-city-note"
+                                variant="standard"
+                                aria-label="Poznámka mesta"
+                                rows="2"
+                                disabled
+                                maxlength="100"
+                                counter
+                                aria-describedby="hint-city-note city-note-info"
+                            ></wje-textarea>
+                            <p id="city-note-info">Čaká sa na kontrolu podnetu.</p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <aside id="example-notes" class="wrap" aria-label="Technické údaje ukážky">
+                <strong>1.06 · Viacriadkové textové pole</strong>
+                <span>wje-textarea, wje-tooltip, wje-icon, wje-button</span>
+                <a href="komponenty.html">Komponenty</a>
+                <a href="vyber.html">Ďalej · Rozbaľovací zoznam</a>
+            </aside>
+        </main>
+        <idsk-footer></idsk-footer>
+    </body>
+</html>

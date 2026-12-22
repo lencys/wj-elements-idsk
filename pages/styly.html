@@ -1,0 +1,1309 @@
+<!doctype html>
+<html lang="sk-sk" data-theme="idsk">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Štýly a ikony | Lipový Brod | Ukážka WJ Elements</title>
+        <link rel="icon" href="data:,">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wj-elements@0.14.0/dist/styles.css">
+        <link rel="stylesheet" href="../css/light.css">
+        <link rel="stylesheet" href="../assets/fonts.css">
+        <link rel="stylesheet" href="../css/styles.css">
+        <link rel="stylesheet" href="../css/custom.css">
+
+        <script defer src="../components/wj.js"></script>
+        <script defer src="../components/base.js"></script>
+        <script defer src="../components/idsk-header-bar/header-bar.js"></script>
+        <script defer src="../components/idsk-feedback-bar/feedback-bar.js"></script>
+        <script defer src="../components/idsk-header/header.js"></script>
+        <script defer src="../components/idsk-footer/footer.js"></script>
+        <script defer src="../scripts/styles.js"></script>
+    </head>
+    <body>
+        <a class="skip" href="#obsah"><span>Preskočiť na hlavný obsah</span></a>
+        <idsk-header active="styly.html"></idsk-header>
+        <main id="obsah" tabindex="-1">
+            <div id="example" data-page="styly">
+                <div class="wrap example-heading">
+                    <wje-breadcrumbs aria-label="Poloha na stránke">
+                        <wje-breadcrumb href="../index.html">Domov</wje-breadcrumb>
+                        <wje-breadcrumb href="katalog.html">Ukážky IDSK</wje-breadcrumb>
+                        <wje-breadcrumb aria-current="page">Štýly a ikony</wje-breadcrumb>
+                    </wje-breadcrumbs>
+                    <h1 tabindex="-1">Štýly a ikony</h1>
+                </div>
+                <div id="example-body" class="wrap">
+                    <div class="demo-stack">
+
+                        <p>
+                            Portál Lipový Brod používa dizajnové tokeny a
+                            <a href="#styly-ikony">ikony WJ Elements</a>
+                            . V tabuľkách vidíte hodnoty témy IDSK pri aktuálnej šírke obrazovky.
+                        </p>
+                        <nav class="demo-grid catalog-start" aria-label="Sekcie dizajnových tokenov">
+                            <a href="#styly-okraje">
+                                <wje-card>
+                                    <wje-card-content>
+                                        <wje-avatar aria-hidden="true">
+                                            <wje-icon slot="icon" name="box-align-top"></wje-icon>
+                                        </wje-avatar>
+                                        <wje-card-title>Okraje</wje-card-title>
+                                        <p>Hrúbka, štýl a zaoblenie rohov.</p>
+                                    </wje-card-content>
+                                </wje-card>
+                            </a>
+                            <a href="#styly-farby">
+                                <wje-card>
+                                    <wje-card-content>
+                                        <wje-avatar aria-hidden="true">
+                                            <wje-icon slot="icon" name="brush"></wje-icon>
+                                        </wje-avatar>
+                                        <wje-card-title>Farby</wje-card-title>
+                                        <p>Farebné stupnice a ich použitie.</p>
+                                    </wje-card-content>
+                                </wje-card>
+                            </a>
+                            <a href="#styly-tiene">
+                                <wje-card>
+                                    <wje-card-content>
+                                        <wje-avatar aria-hidden="true">
+                                            <wje-icon slot="icon" name="layout-dashboard"></wje-icon>
+                                        </wje-avatar>
+                                        <wje-card-title>Tiene</wje-card-title>
+                                        <p>Hlavička, menu a karty služieb.</p>
+                                    </wje-card-content>
+                                </wje-card>
+                            </a>
+                            <a href="#styly-rozostupy">
+                                <wje-card>
+                                    <wje-card-content>
+                                        <wje-avatar aria-hidden="true">
+                                            <wje-icon slot="icon" name="adjustments-horizontal"></wje-icon>
+                                        </wje-avatar>
+                                        <wje-card-title>Rozostupy</wje-card-title>
+                                        <p>Odsadenie sekcií, kariet a polí.</p>
+                                    </wje-card-content>
+                                </wje-card>
+                            </a>
+                            <a href="#styly-prechody">
+                                <wje-card>
+                                    <wje-card-content>
+                                        <wje-avatar aria-hidden="true">
+                                            <wje-icon slot="icon" name="bounce-right"></wje-icon>
+                                        </wje-avatar>
+                                        <wje-card-title>Prechody</wje-card-title>
+                                        <p>Zmena vzhľadu pri interakcii.</p>
+                                    </wje-card-content>
+                                </wje-card>
+                            </a>
+                            <a href="#styly-typografia">
+                                <wje-card>
+                                    <wje-card-content>
+                                        <wje-avatar aria-hidden="true">
+                                            <wje-icon slot="icon" name="circle-letter-a"></wje-icon>
+                                        </wje-avatar>
+                                        <wje-card-title>Typografia</wje-card-title>
+                                        <p>Písmo, veľkosti a riadkovanie.</p>
+                                    </wje-card-content>
+                                </wje-card>
+                            </a>
+                        </nav>
+                        <section class="demo-stack">
+                            <h2 id="styly-okraje" tabindex="-1">Okraje</h2>
+                            <p>Textové polia majú tmavší okraj a menej zaoblené rohy ako karty služieb.</p>
+
+                            <table class="token-table" aria-labelledby="styly-okraje">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Token</th>
+                                        <th scope="col">Hodnota</th>
+                                        <th scope="col">Ukážka</th>
+                                        <th scope="col">Popis</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <th scope="row"><code>--wje-input-border-style</code></th>
+                                        <td><code></code></td>
+                                        <td><span aria-hidden="true" data-preview="input-line"></span></td>
+                                        <td>Štýl čiary okolo textového poľa.</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row"><code>--wje-input-border-width</code></th>
+                                        <td><code></code></td>
+                                        <td><span aria-hidden="true" data-preview="input-line"></span></td>
+                                        <td>Hrúbka okraja textového poľa.</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row"><code>--wje-input-border-color</code></th>
+                                        <td><code></code></td>
+                                        <td><span aria-hidden="true" data-preview="color"></span></td>
+                                        <td>Farba okraja textového poľa.</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row"><code>--wje-input-border-radius</code></th>
+                                        <td><code></code></td>
+                                        <td><span aria-hidden="true" data-preview="input-radius"></span></td>
+                                        <td>Zaoblenie rohov textového poľa.</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row"><code>--wje-card-border-style</code></th>
+                                        <td><code></code></td>
+                                        <td><span aria-hidden="true" data-preview="card-line"></span></td>
+                                        <td>Štýl čiary okolo karty služby.</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row"><code>--wje-card-border-width</code></th>
+                                        <td><code></code></td>
+                                        <td><span aria-hidden="true" data-preview="card-line"></span></td>
+                                        <td>Hrúbka okraja karty služby.</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row"><code>--wje-card-border-color</code></th>
+                                        <td><code></code></td>
+                                        <td><span aria-hidden="true" data-preview="color"></span></td>
+                                        <td>Farba okraja karty služby.</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row"><code>--wje-card-border-radius</code></th>
+                                        <td><code></code></td>
+                                        <td><span aria-hidden="true" data-preview="card-radius"></span></td>
+                                        <td>Zaoblenie rohov karty služby.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <div class="demo-row">
+                                <a href="textove-pole.html">Textové pole</a>
+                                <a href="karticka.html">Kartička</a>
+                            </div>
+                        </section>
+                        <section class="demo-stack">
+                            <h2 id="styly-farby" tabindex="-1">Farby</h2>
+                            <p>
+                                Stupnice vychádzajú z farieb IDSK 3.2.0. Chýbajúce odtiene sme dopočítali v priestore
+                                OKLab. Pri každej vzorke vidíte názov tokenu WJ Elements a jeho hodnotu z témy
+                                light.css.
+                            </p>
+                            <div class="color-scale">
+                                <h3 id="palette-primary">Primary</h3>
+                                <p>Odkazy, tlačidlá a navigácia</p>
+                                <ul aria-labelledby="palette-primary">
+                                    <li>
+                                        <span
+                                            aria-hidden="true"
+                                            style="background-color: var(--wje-color-primary-1)"
+                                        ></span>
+                                        <code>--wje-color-primary-1</code>
+                                        <span></span>
+                                    </li>
+                                    <li>
+                                        <span
+                                            aria-hidden="true"
+                                            style="background-color: var(--wje-color-primary-2)"
+                                        ></span>
+                                        <code>--wje-color-primary-2</code>
+                                        <span></span>
+                                    </li>
+                                    <li>
+                                        <span
+                                            aria-hidden="true"
+                                            style="background-color: var(--wje-color-primary-3)"
+                                        ></span>
+                                        <code>--wje-color-primary-3</code>
+                                        <span></span>
+                                    </li>
+                                    <li>
+                                        <span
+                                            aria-hidden="true"
+                                            style="background-color: var(--wje-color-primary-4)"
+                                        ></span>
+                                        <code>--wje-color-primary-4</code>
+                                        <span></span>
+                                    </li>
+                                    <li>
+                                        <span
+                                            aria-hidden="true"
+                                            style="background-color: var(--wje-color-primary-5)"
+                                        ></span>
+                                        <code>--wje-color-primary-5</code>
+                                        <span></span>
+                                    </li>
+                                    <li>
+                                        <span
+                                            aria-hidden="true"
+                                            style="background-color: var(--wje-color-primary-6)"
+                                        ></span>
+                                        <code>--wje-color-primary-6</code>
+                                        <span></span>
+                                    </li>
+                                    <li>
+                                        <span
+                                            aria-hidden="true"
+                                            style="background-color: var(--wje-color-primary-7)"
+                                        ></span>
+                                        <code>--wje-color-primary-7</code>
+                                        <span></span>
+                                    </li>
+                                    <li>
+                                        <span
+                                            aria-hidden="true"
+                                            style="background-color: var(--wje-color-primary-8)"
+                                        ></span>
+                                        <code>--wje-color-primary-8</code>
+                                        <span></span>
+                                    </li>
+                                    <li>
+                                        <span
+                                            aria-hidden="true"
+                                            style="background-color: var(--wje-color-primary-9)"
+                                        ></span>
+                                        <code>--wje-color-primary-9</code>
+                                        <span></span>
+                                    </li>
+                                    <li>
+                                        <span
+                                            aria-hidden="true"
+                                            style="background-color: var(--wje-color-primary-10)"
+                                        ></span>
+                                        <code>--wje-color-primary-10</code>
+                                        <span></span>
+                                    </li>
+                                    <li>
+                                        <span
+                                            aria-hidden="true"
+                                            style="background-color: var(--wje-color-primary-11)"
+                                        ></span>
+                                        <code>--wje-color-primary-11</code>
+                                        <span></span>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="color-scale">
+                                <h3 id="palette-complete">Complete</h3>
+                                <p>Doplnková modrá s tmavším základom</p>
+                                <ul aria-labelledby="palette-complete">
+                                    <li>
+                                        <span
+                                            aria-hidden="true"
+                                            style="background-color: var(--wje-color-complete-1)"
+                                        ></span>
+                                        <code>--wje-color-complete-1</code>
+                                        <span></span>
+                                    </li>
+                                    <li>
+                                        <span
+                                            aria-hidden="true"
+                                            style="background-color: var(--wje-color-complete-2)"
+                                        ></span>
+                                        <code>--wje-color-complete-2</code>
+                                        <span></span>
+                                    </li>
+                                    <li>
+                                        <span
+                                            aria-hidden="true"
+                                            style="background-color: var(--wje-color-complete-3)"
+                                        ></span>
+                                        <code>--wje-color-complete-3</code>
+                                        <span></span>
+                                    </li>
+                                    <li>
+                                        <span
+                                            aria-hidden="true"
+                                            style="background-color: var(--wje-color-complete-4)"
+                                        ></span>
+                                        <code>--wje-color-complete-4</code>
+                                        <span></span>
+                                    </li>
+                                    <li>
+                                        <span
+                                            aria-hidden="true"
+                                            style="background-color: var(--wje-color-complete-5)"
+                                        ></span>
+                                        <code>--wje-color-complete-5</code>
+                                        <span></span>
+                                    </li>
+                                    <li>
+                                        <span
+                                            aria-hidden="true"
+                                            style="background-color: var(--wje-color-complete-6)"
+                                        ></span>
+                                        <code>--wje-color-complete-6</code>
+                                        <span></span>
+                                    </li>
+                                    <li>
+                                        <span
+                                            aria-hidden="true"
+                                            style="background-color: var(--wje-color-complete-7)"
+                                        ></span>
+                                        <code>--wje-color-complete-7</code>
+                                        <span></span>
+                                    </li>
+                                    <li>
+                                        <span
+                                            aria-hidden="true"
+                                            style="background-color: var(--wje-color-complete-8)"
+                                        ></span>
+                                        <code>--wje-color-complete-8</code>
+                                        <span></span>
+                                    </li>
+                                    <li>
+                                        <span
+                                            aria-hidden="true"
+                                            style="background-color: var(--wje-color-complete-9)"
+                                        ></span>
+                                        <code>--wje-color-complete-9</code>
+                                        <span></span>
+                                    </li>
+                                    <li>
+                                        <span
+                                            aria-hidden="true"
+                                            style="background-color: var(--wje-color-complete-10)"
+                                        ></span>
+                                        <code>--wje-color-complete-10</code>
+                                        <span></span>
+                                    </li>
+                                    <li>
+                                        <span
+                                            aria-hidden="true"
+                                            style="background-color: var(--wje-color-complete-11)"
+                                        ></span>
+                                        <code>--wje-color-complete-11</code>
+                                        <span></span>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="color-scale">
+                                <h3 id="palette-success">Success</h3>
+                                <p>Úspešné dokončenie a potvrdenie</p>
+                                <ul aria-labelledby="palette-success">
+                                    <li>
+                                        <span
+                                            aria-hidden="true"
+                                            style="background-color: var(--wje-color-success-1)"
+                                        ></span>
+                                        <code>--wje-color-success-1</code>
+                                        <span></span>
+                                    </li>
+                                    <li>
+                                        <span
+                                            aria-hidden="true"
+                                            style="background-color: var(--wje-color-success-2)"
+                                        ></span>
+                                        <code>--wje-color-success-2</code>
+                                        <span></span>
+                                    </li>
+                                    <li>
+                                        <span
+                                            aria-hidden="true"
+                                            style="background-color: var(--wje-color-success-3)"
+                                        ></span>
+                                        <code>--wje-color-success-3</code>
+                                        <span></span>
+                                    </li>
+                                    <li>
+                                        <span
+                                            aria-hidden="true"
+                                            style="background-color: var(--wje-color-success-4)"
+                                        ></span>
+                                        <code>--wje-color-success-4</code>
+                                        <span></span>
+                                    </li>
+                                    <li>
+                                        <span
+                                            aria-hidden="true"
+                                            style="background-color: var(--wje-color-success-5)"
+                                        ></span>
+                                        <code>--wje-color-success-5</code>
+                                        <span></span>
+                                    </li>
+                                    <li>
+                                        <span
+                                            aria-hidden="true"
+                                            style="background-color: var(--wje-color-success-6)"
+                                        ></span>
+                                        <code>--wje-color-success-6</code>
+                                        <span></span>
+                                    </li>
+                                    <li>
+                                        <span
+                                            aria-hidden="true"
+                                            style="background-color: var(--wje-color-success-7)"
+                                        ></span>
+                                        <code>--wje-color-success-7</code>
+                                        <span></span>
+                                    </li>
+                                    <li>
+                                        <span
+                                            aria-hidden="true"
+                                            style="background-color: var(--wje-color-success-8)"
+                                        ></span>
+                                        <code>--wje-color-success-8</code>
+                                        <span></span>
+                                    </li>
+                                    <li>
+                                        <span
+                                            aria-hidden="true"
+                                            style="background-color: var(--wje-color-success-9)"
+                                        ></span>
+                                        <code>--wje-color-success-9</code>
+                                        <span></span>
+                                    </li>
+                                    <li>
+                                        <span
+                                            aria-hidden="true"
+                                            style="background-color: var(--wje-color-success-10)"
+                                        ></span>
+                                        <code>--wje-color-success-10</code>
+                                        <span></span>
+                                    </li>
+                                    <li>
+                                        <span
+                                            aria-hidden="true"
+                                            style="background-color: var(--wje-color-success-11)"
+                                        ></span>
+                                        <code>--wje-color-success-11</code>
+                                        <span></span>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="color-scale">
+                                <h3 id="palette-warning">Warning</h3>
+                                <p>Upozornenia a zvýraznenie pri ovládaní klávesnicou</p>
+                                <ul aria-labelledby="palette-warning">
+                                    <li>
+                                        <span
+                                            aria-hidden="true"
+                                            style="background-color: var(--wje-color-warning-1)"
+                                        ></span>
+                                        <code>--wje-color-warning-1</code>
+                                        <span></span>
+                                    </li>
+                                    <li>
+                                        <span
+                                            aria-hidden="true"
+                                            style="background-color: var(--wje-color-warning-2)"
+                                        ></span>
+                                        <code>--wje-color-warning-2</code>
+                                        <span></span>
+                                    </li>
+                                    <li>
+                                        <span
+                                            aria-hidden="true"
+                                            style="background-color: var(--wje-color-warning-3)"
+                                        ></span>
+                                        <code>--wje-color-warning-3</code>
+                                        <span></span>
+                                    </li>
+                                    <li>
+                                        <span
+                                            aria-hidden="true"
+                                            style="background-color: var(--wje-color-warning-4)"
+                                        ></span>
+                                        <code>--wje-color-warning-4</code>
+                                        <span></span>
+                                    </li>
+                                    <li>
+                                        <span
+                                            aria-hidden="true"
+                                            style="background-color: var(--wje-color-warning-5)"
+                                        ></span>
+                                        <code>--wje-color-warning-5</code>
+                                        <span></span>
+                                    </li>
+                                    <li>
+                                        <span
+                                            aria-hidden="true"
+                                            style="background-color: var(--wje-color-warning-6)"
+                                        ></span>
+                                        <code>--wje-color-warning-6</code>
+                                        <span></span>
+                                    </li>
+                                    <li>
+                                        <span
+                                            aria-hidden="true"
+                                            style="background-color: var(--wje-color-warning-7)"
+                                        ></span>
+                                        <code>--wje-color-warning-7</code>
+                                        <span></span>
+                                    </li>
+                                    <li>
+                                        <span
+                                            aria-hidden="true"
+                                            style="background-color: var(--wje-color-warning-8)"
+                                        ></span>
+                                        <code>--wje-color-warning-8</code>
+                                        <span></span>
+                                    </li>
+                                    <li>
+                                        <span
+                                            aria-hidden="true"
+                                            style="background-color: var(--wje-color-warning-9)"
+                                        ></span>
+                                        <code>--wje-color-warning-9</code>
+                                        <span></span>
+                                    </li>
+                                    <li>
+                                        <span
+                                            aria-hidden="true"
+                                            style="background-color: var(--wje-color-warning-10)"
+                                        ></span>
+                                        <code>--wje-color-warning-10</code>
+                                        <span></span>
+                                    </li>
+                                    <li>
+                                        <span
+                                            aria-hidden="true"
+                                            style="background-color: var(--wje-color-warning-11)"
+                                        ></span>
+                                        <code>--wje-color-warning-11</code>
+                                        <span></span>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="color-scale">
+                                <h3 id="palette-danger">Danger</h3>
+                                <p>Chyby a mazanie</p>
+                                <ul aria-labelledby="palette-danger">
+                                    <li>
+                                        <span
+                                            aria-hidden="true"
+                                            style="background-color: var(--wje-color-danger-1)"
+                                        ></span>
+                                        <code>--wje-color-danger-1</code>
+                                        <span></span>
+                                    </li>
+                                    <li>
+                                        <span
+                                            aria-hidden="true"
+                                            style="background-color: var(--wje-color-danger-2)"
+                                        ></span>
+                                        <code>--wje-color-danger-2</code>
+                                        <span></span>
+                                    </li>
+                                    <li>
+                                        <span
+                                            aria-hidden="true"
+                                            style="background-color: var(--wje-color-danger-3)"
+                                        ></span>
+                                        <code>--wje-color-danger-3</code>
+                                        <span></span>
+                                    </li>
+                                    <li>
+                                        <span
+                                            aria-hidden="true"
+                                            style="background-color: var(--wje-color-danger-4)"
+                                        ></span>
+                                        <code>--wje-color-danger-4</code>
+                                        <span></span>
+                                    </li>
+                                    <li>
+                                        <span
+                                            aria-hidden="true"
+                                            style="background-color: var(--wje-color-danger-5)"
+                                        ></span>
+                                        <code>--wje-color-danger-5</code>
+                                        <span></span>
+                                    </li>
+                                    <li>
+                                        <span
+                                            aria-hidden="true"
+                                            style="background-color: var(--wje-color-danger-6)"
+                                        ></span>
+                                        <code>--wje-color-danger-6</code>
+                                        <span></span>
+                                    </li>
+                                    <li>
+                                        <span
+                                            aria-hidden="true"
+                                            style="background-color: var(--wje-color-danger-7)"
+                                        ></span>
+                                        <code>--wje-color-danger-7</code>
+                                        <span></span>
+                                    </li>
+                                    <li>
+                                        <span
+                                            aria-hidden="true"
+                                            style="background-color: var(--wje-color-danger-8)"
+                                        ></span>
+                                        <code>--wje-color-danger-8</code>
+                                        <span></span>
+                                    </li>
+                                    <li>
+                                        <span
+                                            aria-hidden="true"
+                                            style="background-color: var(--wje-color-danger-9)"
+                                        ></span>
+                                        <code>--wje-color-danger-9</code>
+                                        <span></span>
+                                    </li>
+                                    <li>
+                                        <span
+                                            aria-hidden="true"
+                                            style="background-color: var(--wje-color-danger-10)"
+                                        ></span>
+                                        <code>--wje-color-danger-10</code>
+                                        <span></span>
+                                    </li>
+                                    <li>
+                                        <span
+                                            aria-hidden="true"
+                                            style="background-color: var(--wje-color-danger-11)"
+                                        ></span>
+                                        <code>--wje-color-danger-11</code>
+                                        <span></span>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="color-scale">
+                                <h3 id="palette-info">Info</h3>
+                                <p>Sivá s prímesou modrej pre informačné prvky</p>
+                                <ul aria-labelledby="palette-info">
+                                    <li>
+                                        <span
+                                            aria-hidden="true"
+                                            style="background-color: var(--wje-color-info-1)"
+                                        ></span>
+                                        <code>--wje-color-info-1</code>
+                                        <span></span>
+                                    </li>
+                                    <li>
+                                        <span
+                                            aria-hidden="true"
+                                            style="background-color: var(--wje-color-info-2)"
+                                        ></span>
+                                        <code>--wje-color-info-2</code>
+                                        <span></span>
+                                    </li>
+                                    <li>
+                                        <span
+                                            aria-hidden="true"
+                                            style="background-color: var(--wje-color-info-3)"
+                                        ></span>
+                                        <code>--wje-color-info-3</code>
+                                        <span></span>
+                                    </li>
+                                    <li>
+                                        <span
+                                            aria-hidden="true"
+                                            style="background-color: var(--wje-color-info-4)"
+                                        ></span>
+                                        <code>--wje-color-info-4</code>
+                                        <span></span>
+                                    </li>
+                                    <li>
+                                        <span
+                                            aria-hidden="true"
+                                            style="background-color: var(--wje-color-info-5)"
+                                        ></span>
+                                        <code>--wje-color-info-5</code>
+                                        <span></span>
+                                    </li>
+                                    <li>
+                                        <span
+                                            aria-hidden="true"
+                                            style="background-color: var(--wje-color-info-6)"
+                                        ></span>
+                                        <code>--wje-color-info-6</code>
+                                        <span></span>
+                                    </li>
+                                    <li>
+                                        <span
+                                            aria-hidden="true"
+                                            style="background-color: var(--wje-color-info-7)"
+                                        ></span>
+                                        <code>--wje-color-info-7</code>
+                                        <span></span>
+                                    </li>
+                                    <li>
+                                        <span
+                                            aria-hidden="true"
+                                            style="background-color: var(--wje-color-info-8)"
+                                        ></span>
+                                        <code>--wje-color-info-8</code>
+                                        <span></span>
+                                    </li>
+                                    <li>
+                                        <span
+                                            aria-hidden="true"
+                                            style="background-color: var(--wje-color-info-9)"
+                                        ></span>
+                                        <code>--wje-color-info-9</code>
+                                        <span></span>
+                                    </li>
+                                    <li>
+                                        <span
+                                            aria-hidden="true"
+                                            style="background-color: var(--wje-color-info-10)"
+                                        ></span>
+                                        <code>--wje-color-info-10</code>
+                                        <span></span>
+                                    </li>
+                                    <li>
+                                        <span
+                                            aria-hidden="true"
+                                            style="background-color: var(--wje-color-info-11)"
+                                        ></span>
+                                        <code>--wje-color-info-11</code>
+                                        <span></span>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="color-scale">
+                                <h3 id="palette-contrast">Contrast</h3>
+                                <p>Text, okraje a pozadia</p>
+                                <ul aria-labelledby="palette-contrast">
+                                    <li>
+                                        <span
+                                            aria-hidden="true"
+                                            style="background-color: var(--wje-color-contrast-0)"
+                                        ></span>
+                                        <code>--wje-color-contrast-0</code>
+                                        <span></span>
+                                    </li>
+                                    <li>
+                                        <span
+                                            aria-hidden="true"
+                                            style="background-color: var(--wje-color-contrast-1)"
+                                        ></span>
+                                        <code>--wje-color-contrast-1</code>
+                                        <span></span>
+                                    </li>
+                                    <li>
+                                        <span
+                                            aria-hidden="true"
+                                            style="background-color: var(--wje-color-contrast-2)"
+                                        ></span>
+                                        <code>--wje-color-contrast-2</code>
+                                        <span></span>
+                                    </li>
+                                    <li>
+                                        <span
+                                            aria-hidden="true"
+                                            style="background-color: var(--wje-color-contrast-3)"
+                                        ></span>
+                                        <code>--wje-color-contrast-3</code>
+                                        <span></span>
+                                    </li>
+                                    <li>
+                                        <span
+                                            aria-hidden="true"
+                                            style="background-color: var(--wje-color-contrast-4)"
+                                        ></span>
+                                        <code>--wje-color-contrast-4</code>
+                                        <span></span>
+                                    </li>
+                                    <li>
+                                        <span
+                                            aria-hidden="true"
+                                            style="background-color: var(--wje-color-contrast-5)"
+                                        ></span>
+                                        <code>--wje-color-contrast-5</code>
+                                        <span></span>
+                                    </li>
+                                    <li>
+                                        <span
+                                            aria-hidden="true"
+                                            style="background-color: var(--wje-color-contrast-6)"
+                                        ></span>
+                                        <code>--wje-color-contrast-6</code>
+                                        <span></span>
+                                    </li>
+                                    <li>
+                                        <span
+                                            aria-hidden="true"
+                                            style="background-color: var(--wje-color-contrast-7)"
+                                        ></span>
+                                        <code>--wje-color-contrast-7</code>
+                                        <span></span>
+                                    </li>
+                                    <li>
+                                        <span
+                                            aria-hidden="true"
+                                            style="background-color: var(--wje-color-contrast-8)"
+                                        ></span>
+                                        <code>--wje-color-contrast-8</code>
+                                        <span></span>
+                                    </li>
+                                    <li>
+                                        <span
+                                            aria-hidden="true"
+                                            style="background-color: var(--wje-color-contrast-9)"
+                                        ></span>
+                                        <code>--wje-color-contrast-9</code>
+                                        <span></span>
+                                    </li>
+                                    <li>
+                                        <span
+                                            aria-hidden="true"
+                                            style="background-color: var(--wje-color-contrast-10)"
+                                        ></span>
+                                        <code>--wje-color-contrast-10</code>
+                                        <span></span>
+                                    </li>
+                                    <li>
+                                        <span
+                                            aria-hidden="true"
+                                            style="background-color: var(--wje-color-contrast-11)"
+                                        ></span>
+                                        <code>--wje-color-contrast-11</code>
+                                        <span></span>
+                                    </li>
+                                </ul>
+                            </div>
+                            <h3>Použitie farieb na portáli</h3>
+                            <table class="token-table" aria-labelledby="styly-farby">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Token</th>
+                                        <th scope="col">Hodnota</th>
+                                        <th scope="col">Ukážka</th>
+                                        <th scope="col">Popis</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <th scope="row"><code>--wje-color-primary-11</code></th>
+                                        <td><code></code></td>
+                                        <td><span aria-hidden="true" data-preview="color"></span></td>
+                                        <td>Pozadie hornej lišty mesta.</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row"><code>--wje-color-primary-10</code></th>
+                                        <td><code></code></td>
+                                        <td><span aria-hidden="true" data-preview="color"></span></td>
+                                        <td>Odkazy a ikony služieb.</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row"><code>--wje-color-primary-9</code></th>
+                                        <td><code></code></td>
+                                        <td><span aria-hidden="true" data-preview="color"></span></td>
+                                        <td>Pozadie primárneho tlačidla.</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row"><code>--wje-color-primary-2</code></th>
+                                        <td><code></code></td>
+                                        <td><span aria-hidden="true" data-preview="color"></span></td>
+                                        <td>Aktívna položka v bočnom menu.</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row"><code>--wje-color-contrast-11</code></th>
+                                        <td><code></code></td>
+                                        <td><span aria-hidden="true" data-preview="color"></span></td>
+                                        <td>Nadpisy a bežný text.</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row"><code>--wje-color-contrast-9</code></th>
+                                        <td><code></code></td>
+                                        <td><span aria-hidden="true" data-preview="color"></span></td>
+                                        <td>Okraje formulárových polí.</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row"><code>--wje-color-contrast-7</code></th>
+                                        <td><code></code></td>
+                                        <td><span aria-hidden="true" data-preview="color"></span></td>
+                                        <td>Doplnkový text a obrys po prejdení myšou.</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row"><code>--wje-color-contrast-5</code></th>
+                                        <td><code></code></td>
+                                        <td><span aria-hidden="true" data-preview="color"></span></td>
+                                        <td>Oddeľovacie čiary a okraje kariet.</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row"><code>--wje-color-contrast-2</code></th>
+                                        <td><code></code></td>
+                                        <td><span aria-hidden="true" data-preview="color"></span></td>
+                                        <td>Pozadie päty a hlavičky tabuľky.</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row"><code>--wje-card-background</code></th>
+                                        <td><code></code></td>
+                                        <td><span aria-hidden="true" data-preview="color"></span></td>
+                                        <td>Pozadie karty služby.</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row"><code>--wje-color-success-9</code></th>
+                                        <td><code></code></td>
+                                        <td><span aria-hidden="true" data-preview="color"></span></td>
+                                        <td>Potvrdenie úspešnej akcie.</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row"><code>--wje-color-warning-9</code></th>
+                                        <td><code></code></td>
+                                        <td><span aria-hidden="true" data-preview="color"></span></td>
+                                        <td>Upozornenie v informačnej lište.</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row"><code>--wje-color-danger-9</code></th>
+                                        <td><code></code></td>
+                                        <td><span aria-hidden="true" data-preview="color"></span></td>
+                                        <td>Chyby a povinné údaje.</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row"><code>--wje-color-warning-8</code></th>
+                                        <td><code></code></td>
+                                        <td><span aria-hidden="true" data-preview="color"></span></td>
+                                        <td>Zvýraznenie pri ovládaní klávesnicou.</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row"><code>--wje-input-focus-outline</code></th>
+                                        <td><code></code></td>
+                                        <td><span aria-hidden="true" data-preview="ring"></span></td>
+                                        <td>Obrys vybraného textového poľa.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <div class="demo-row">
+                                <wje-button color="primary" href="tlacidlo.html">Vyskúšať tlačidlá</wje-button>
+                            </div>
+                        </section>
+                        <section class="demo-stack">
+                            <h2 id="styly-tiene" tabindex="-1">Tiene</h2>
+                            <p>
+                                Tieň oddeľuje hlavičku a otvorené menu od obsahu stránky. Karty služieb majú v základnom
+                                stave iba okraj.
+                            </p>
+
+                            <table class="token-table" aria-labelledby="styly-tiene">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Token</th>
+                                        <th scope="col">Hodnota</th>
+                                        <th scope="col">Ukážka</th>
+                                        <th scope="col">Popis</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <th scope="row"><code>--wje-shadow-x-large</code></th>
+                                        <td><code></code></td>
+                                        <td><span aria-hidden="true" data-preview="shadow"></span></td>
+                                        <td>Hlavička mestského portálu.</td>
+                                    </tr>
+                                    <tr data-scope="#nav wje-menu[slot]">
+                                        <th scope="row"><code>--wje-menu-shadow</code></th>
+                                        <td><code></code></td>
+                                        <td><span aria-hidden="true" data-preview="shadow"></span></td>
+                                        <td>Rozbalené menu v hlavnej navigácii.</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row"><code>--wje-card-shadow</code></th>
+                                        <td><code></code></td>
+                                        <td><span aria-hidden="true" data-preview="shadow"></span></td>
+                                        <td>Karta služby pred prejdením myšou.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <div class="demo-row"><a href="hlavicka.html">Hlavička</a></div>
+                        </section>
+                        <section class="demo-stack">
+                            <h2 id="styly-rozostupy" tabindex="-1">Rozostupy</h2>
+                            <p>
+                                Šírka obsahu je teraz
+                                <strong data-content-width></strong>
+                                . Medzi kartami služieb je medzera
+                                <strong data-service-gap></strong>
+                                . Modré pruhy ukazujú skutočnú veľkosť odsadenia.
+                            </p>
+
+                            <table class="token-table" aria-labelledby="styly-rozostupy">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Token</th>
+                                        <th scope="col">Hodnota</th>
+                                        <th scope="col">Ukážka</th>
+                                        <th scope="col">Popis</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <th scope="row"><code>--wje-spacing-2x-small</code></th>
+                                        <td><code></code></td>
+                                        <td><span aria-hidden="true" data-preview="space"></span></td>
+                                        <td>Zvislé odsadenie malého tlačidla.</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row"><code>--wje-spacing-x-small</code></th>
+                                        <td><code></code></td>
+                                        <td><span aria-hidden="true" data-preview="space"></span></td>
+                                        <td>Zvislé odsadenie stredného tlačidla.</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row"><code>--wje-spacing-small</code></th>
+                                        <td><code></code></td>
+                                        <td><span aria-hidden="true" data-preview="space"></span></td>
+                                        <td>Zvislé odsadenie veľkého tlačidla.</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row"><code>--wje-input-padding-inline</code></th>
+                                        <td><code></code></td>
+                                        <td><span aria-hidden="true" data-preview="space"></span></td>
+                                        <td>Vzdialenosť textu od okraja poľa.</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row"><code>--wje-spacing-large</code></th>
+                                        <td><code></code></td>
+                                        <td><span aria-hidden="true" data-preview="space"></span></td>
+                                        <td>Medzera medzi kartami služieb.</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row"><code>--wje-card-content-padding</code></th>
+                                        <td><code></code></td>
+                                        <td><span aria-hidden="true" data-preview="space"></span></td>
+                                        <td>Vnútorné odsadenie karty.</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row"><code>--wje-spacing-2x-large</code></th>
+                                        <td><code></code></td>
+                                        <td><span aria-hidden="true" data-preview="space"></span></td>
+                                        <td>Odsadenie nad a pod obsahom sekcie.</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row"><code>--wje-spacing-3x-large</code></th>
+                                        <td><code></code></td>
+                                        <td><span aria-hidden="true" data-preview="space"></span></td>
+                                        <td>Odsadenie úvodnej sekcie portálu.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <div class="demo-row">
+                                <a href="razcestnikova-mriezka.html">Rázcestníková mriežka</a>
+                            </div>
+                        </section>
+                        <section class="demo-stack">
+                            <h2 id="styly-prechody" tabindex="-1">Prechody</h2>
+                            <p>
+                                Prejdite myšou na tlačidlo alebo ho vyberte klávesom Tab. Šípka sa posunie za rovnaký
+                                čas, za aký sa zmení farba okraja pri nahrávaní súboru.
+                            </p>
+
+                            <table class="token-table" aria-labelledby="styly-prechody">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Token</th>
+                                        <th scope="col">Hodnota</th>
+                                        <th scope="col">Ukážka</th>
+                                        <th scope="col">Popis</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <th scope="row"><code>--wje-transition-fast</code></th>
+                                        <td><code></code></td>
+                                        <td>
+                                            <wje-button
+                                                fill="link"
+                                                color="primary"
+                                                data-preview="transition"
+                                                href="subory.html"
+                                            >
+                                                Súbor
+                                                <wje-icon slot="end" name="arrow-right" aria-hidden="true"></wje-icon>
+                                            </wje-button>
+                                        </td>
+                                        <td>Rýchly prechod pri zmene farby okraja.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </section>
+                        <section class="demo-stack">
+                            <h2 id="styly-typografia" tabindex="-1">Typografia</h2>
+                            <p>
+                                Písmo Source Sans 3 je súčasťou šablóny. Veľkosť textu a výška riadka sa prispôsobujú
+                                šírke obrazovky.
+                            </p>
+
+                            <table class="token-table" aria-labelledby="styly-typografia">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Token</th>
+                                        <th scope="col">Hodnota</th>
+                                        <th scope="col">Ukážka</th>
+                                        <th scope="col">Popis</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <th scope="row"><code>--wje-font-family</code></th>
+                                        <td><code></code></td>
+                                        <td><span aria-hidden="true" data-preview="family">Lipový Brod</span></td>
+                                        <td>Písmo mestského portálu.</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row"><code>--wje-breadcrumb-font-size</code></th>
+                                        <td><code></code></td>
+                                        <td><span aria-hidden="true" data-preview="size">Úrad</span></td>
+                                        <td>Omrvinková navigácia.</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row"><code>--wje-font-size</code></th>
+                                        <td><code></code></td>
+                                        <td><span aria-hidden="true" data-preview="size">Úrad</span></td>
+                                        <td>Bežný text.</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row"><code>--wje-select-font-size</code></th>
+                                        <td><code></code></td>
+                                        <td><span aria-hidden="true" data-preview="size">Úrad</span></td>
+                                        <td>Hodnota a zástupný text rozbaľovacieho zoznamu.</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row"><code>--wje-line-height-normal</code></th>
+                                        <td><code></code></td>
+                                        <td>
+                                            <span aria-hidden="true" data-preview="line">
+                                                Lipový
+                                                <br>
+                                                Brod
+                                            </span>
+                                        </td>
+                                        <td>Výška riadka bežného textu.</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row"><code>--wje-font-size-x-large</code></th>
+                                        <td><code></code></td>
+                                        <td><span aria-hidden="true" data-preview="size">Úrad</span></td>
+                                        <td>Veľkosť nadpisu v akordeóne.</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row"><code>--wje-line-height-loose</code></th>
+                                        <td><code></code></td>
+                                        <td>
+                                            <span aria-hidden="true" data-preview="line">
+                                                Lipový
+                                                <br>
+                                                Brod
+                                            </span>
+                                        </td>
+                                        <td>Výška riadka nadpisu v akordeóne.</td>
+                                    </tr>
+                                    <tr data-scope='#example wje-button[href="tlacidlo.html"]'>
+                                        <th scope="row"><code>--wje-button-font-weight</code></th>
+                                        <td><code></code></td>
+                                        <td><span aria-hidden="true" data-preview="weight">Odoslať</span></td>
+                                        <td>Hrúbka písma na tlačidle.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <div class="demo-row"><a href="../index.html#hodiny">Úradné hodiny mestského úradu</a></div>
+                        </section>
+                        <section class="demo-stack">
+                            <h2 id="styly-ikony" tabindex="-1">Ikony</h2>
+                            <p>
+                                Portál používa ikony WJ Elements. Oficiálne logá a pôvodné ikony nájdete v
+                                <a href="https://www.figma.com/community/file/1715011944034601606/idsk-3-2-0">
+                                    knižnici IDSK 3.2.0
+                                </a>
+                                .
+                            </p>
+
+                            <ul class="city-icons">
+                                <li>
+                                    <wje-icon name="building-bank" aria-hidden="true"></wje-icon>
+                                    <code>building-bank</code>
+                                </li>
+                                <li>
+                                    <wje-icon name="menu-2" aria-hidden="true"></wje-icon>
+                                    <code>menu-2</code>
+                                </li>
+                                <li>
+                                    <wje-icon name="search" aria-hidden="true"></wje-icon>
+                                    <code>search</code>
+                                </li>
+                                <li>
+                                    <wje-icon name="arrow-left" aria-hidden="true"></wje-icon>
+                                    <code>arrow-left</code>
+                                </li>
+                                <li>
+                                    <wje-icon name="arrow-right" aria-hidden="true"></wje-icon>
+                                    <code>arrow-right</code>
+                                </li>
+                                <li>
+                                    <wje-icon name="arrow-up" aria-hidden="true"></wje-icon>
+                                    <code>arrow-up</code>
+                                </li>
+                                <li>
+                                    <wje-icon name="check" aria-hidden="true"></wje-icon>
+                                    <code>check</code>
+                                </li>
+                                <li>
+                                    <wje-icon name="x" aria-hidden="true"></wje-icon>
+                                    <code>x</code>
+                                </li>
+                                <li>
+                                    <wje-icon name="info-circle" aria-hidden="true"></wje-icon>
+                                    <code>info-circle</code>
+                                </li>
+                                <li>
+                                    <wje-icon name="alert-triangle" aria-hidden="true"></wje-icon>
+                                    <code>alert-triangle</code>
+                                </li>
+                                <li>
+                                    <wje-icon name="circle-check" aria-hidden="true"></wje-icon>
+                                    <code>circle-check</code>
+                                </li>
+                                <li>
+                                    <wje-icon name="circle-x" aria-hidden="true"></wje-icon>
+                                    <code>circle-x</code>
+                                </li>
+                                <li>
+                                    <wje-icon name="file" aria-hidden="true"></wje-icon>
+                                    <code>file</code>
+                                </li>
+                                <li>
+                                    <wje-icon name="paperclip" aria-hidden="true"></wje-icon>
+                                    <code>paperclip</code>
+                                </li>
+                                <li>
+                                    <wje-icon name="chevron-down" aria-hidden="true"></wje-icon>
+                                    <code>chevron-down</code>
+                                </li>
+                                <li>
+                                    <wje-icon name="plus" aria-hidden="true"></wje-icon>
+                                    <code>plus</code>
+                                </li>
+                                <li>
+                                    <wje-icon name="trash" aria-hidden="true"></wje-icon>
+                                    <code>trash</code>
+                                </li>
+                                <li>
+                                    <wje-icon name="edit" aria-hidden="true"></wje-icon>
+                                    <code>edit</code>
+                                </li>
+                                <li>
+                                    <wje-icon name="home" aria-hidden="true"></wje-icon>
+                                    <code>home</code>
+                                </li>
+                                <li>
+                                    <wje-icon name="car" aria-hidden="true"></wje-icon>
+                                    <code>car</code>
+                                </li>
+                                <li>
+                                    <wje-icon name="file-certificate" aria-hidden="true"></wje-icon>
+                                    <code>file-certificate</code>
+                                </li>
+                                <li>
+                                    <wje-icon name="receipt" aria-hidden="true"></wje-icon>
+                                    <code>receipt</code>
+                                </li>
+                                <li>
+                                    <wje-icon name="building-community" aria-hidden="true"></wje-icon>
+                                    <code>building-community</code>
+                                </li>
+                                <li>
+                                    <wje-icon name="school" aria-hidden="true"></wje-icon>
+                                    <code>school</code>
+                                </li>
+                                <li>
+                                    <wje-icon name="heart-handshake" aria-hidden="true"></wje-icon>
+                                    <code>heart-handshake</code>
+                                </li>
+                            </ul>
+                        </section>
+                    </div>
+                </div>
+            </div>
+        </main>
+        <idsk-footer></idsk-footer>
+    </body>
+</html>

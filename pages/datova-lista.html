@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="sk-sk" data-theme="idsk">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Dátová lišta | Lipový Brod | Ukážka WJ Elements</title>
+        <link rel="icon" href="data:,">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wj-elements@0.14.0/dist/styles.css">
+        <link rel="stylesheet" href="../css/light.css">
+        <link rel="stylesheet" href="../assets/fonts.css">
+        <link rel="stylesheet" href="../css/styles.css">
+        <link rel="stylesheet" href="../css/custom.css">
+
+        <script defer src="../components/wj.js"></script>
+        <script defer src="../components/base.js"></script>
+        <script defer src="../components/idsk-header-bar/header-bar.js"></script>
+        <script defer src="../components/idsk-feedback-bar/feedback-bar.js"></script>
+        <script defer src="../components/idsk-header/header.js"></script>
+        <script defer src="../components/idsk-footer/footer.js"></script>
+        <script defer src="../scripts/datova-lista.js"></script>
+    </head>
+    <body>
+        <a class="skip" href="#obsah"><span>Preskočiť na hlavný obsah</span></a>
+        <idsk-header active="komponenty.html"></idsk-header>
+        <main id="obsah" tabindex="-1">
+            <div id="example" data-page="1.19">
+                <div class="wrap example-heading">
+                    <wje-breadcrumbs aria-label="Poloha na stránke">
+                        <wje-breadcrumb href="../index.html">Domov</wje-breadcrumb>
+                        <wje-breadcrumb href="katalog.html">Ukážky IDSK</wje-breadcrumb>
+                        <wje-breadcrumb href="komponenty.html">Komponenty</wje-breadcrumb>
+                        <wje-breadcrumb aria-current="page">Dátová lišta</wje-breadcrumb>
+                    </wje-breadcrumbs>
+                    <h1 tabindex="-1">Dátová lišta</h1>
+                </div>
+                <div id="example-body" class="wrap">
+                    <div class="demo-stack">
+                        <wje-card class="data-panel">
+                            <wje-card-content>
+                                <div class="data-row">
+                                    <div>
+                                        <h2>
+                                            <wje-icon name="mail" aria-hidden="true"></wje-icon>
+                                            Adresa na doručovanie
+                                        </h2>
+                                        <p>Na túto adresu vám príde rozhodnutie.</p>
+                                    </div>
+                                    <dl>
+                                        <div>
+                                            <dt>Ulica a číslo:</dt>
+                                            <dd>Lipová 12</dd>
+                                        </div>
+                                        <div>
+                                            <dt>Obec:</dt>
+                                            <dd>Lipový Brod</dd>
+                                        </div>
+                                        <div>
+                                            <dt>PSČ:</dt>
+                                            <dd>900 01</dd>
+                                        </div>
+                                    </dl>
+                                    <div class="demo-row">
+                                        <wje-button fill="link" color="primary" data-edit>Upraviť</wje-button>
+                                        <wje-button fill="link" color="danger" data-remove>
+                                            <wje-icon name="trash" slot="start"></wje-icon>
+                                            Odstrániť
+                                        </wje-button>
+                                    </div>
+                                </div>
+                                <form class="demo-form" novalidate hidden>
+                                    <h2>Upraviť adresu</h2>
+                                    <p class="required-legend" aria-hidden="true">
+                                        Povinné polia sú označené hviezdičkou (
+                                        <span>*</span>
+                                        ).
+                                    </p>
+                                    <wje-input
+                                        variant="standard"
+                                        name="street"
+                                        label="Ulica a číslo"
+                                        required
+                                    ></wje-input>
+                                    <wje-input variant="standard" name="town" label="Obec" required></wje-input>
+                                    <wje-input variant="standard" name="zip" label="PSČ" required></wje-input>
+                                    <div class="demo-row">
+                                        <wje-button color="primary" type="submit">Uložiť</wje-button>
+                                        <wje-button color="primary" fill="outline" type="button" data-cancel>
+                                            Zrušiť
+                                        </wje-button>
+                                    </div>
+                                    <p role="alert" hidden>Vyplňte ulicu a číslo, obec aj PSČ.</p>
+                                </form>
+                                <div class="demo-row" hidden>
+                                    <p>Adresa bola odstránená.</p>
+                                    <wje-button fill="outline" color="primary" data-undo>Obnoviť adresu</wje-button>
+                                </div>
+                            </wje-card-content>
+                        </wje-card>
+                        <wje-card class="data-panel">
+                            <wje-card-content>
+                                <div class="data-row">
+                                    <div>
+                                        <h2>
+                                            <wje-icon name="file-text" aria-hidden="true"></wje-icon>
+                                            Údaje o žiadosti
+                                        </h2>
+                                        <p>Tieto údaje prideľuje mestský úrad.</p>
+                                    </div>
+                                    <dl>
+                                        <div>
+                                            <dt>Číslo žiadosti:</dt>
+                                            <dd>LB-2026-0042</dd>
+                                        </div>
+                                        <div>
+                                            <dt>Dátum prijatia:</dt>
+                                            <dd>15. 4. 2026</dd>
+                                        </div>
+                                        <div>
+                                            <dt>Stav:</dt>
+                                            <dd>Vybavuje sa</dd>
+                                        </div>
+                                    </dl>
+                                </div>
+                            </wje-card-content>
+                        </wje-card>
+                    </div>
+                </div>
+            </div>
+            <aside id="example-notes" class="wrap" aria-label="Technické údaje ukážky">
+                <strong>1.19 · Dátová lišta</strong>
+                <span>wje-card, wje-card-content, wje-input, wje-button, wje-icon</span>
+                <a href="komponenty.html">Komponenty</a>
+                <a href="vysvetlivka.html">Ďalej · Vysvetlivka</a>
+            </aside>
+        </main>
+        <idsk-footer></idsk-footer>
+    </body>
+</html>

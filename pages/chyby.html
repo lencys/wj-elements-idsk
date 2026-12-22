@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="sk-sk" data-theme="idsk">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Prehľad s chybovými hláseniami | Lipový Brod | Ukážka WJ Elements</title>
+        <link rel="icon" href="data:,">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wj-elements@0.14.0/dist/styles.css">
+        <link rel="stylesheet" href="../css/light.css">
+        <link rel="stylesheet" href="../assets/fonts.css">
+        <link rel="stylesheet" href="../css/styles.css">
+        <link rel="stylesheet" href="../css/custom.css">
+
+        <script defer src="../components/wj.js"></script>
+        <script defer src="../components/base.js"></script>
+        <script defer src="../components/idsk-header-bar/header-bar.js"></script>
+        <script defer src="../components/idsk-feedback-bar/feedback-bar.js"></script>
+        <script defer src="../components/idsk-header/header.js"></script>
+        <script defer src="../components/idsk-footer/footer.js"></script>
+        <script defer src="../components/idsk-error-summary/error-summary.js"></script>
+        <script defer src="../scripts/forms.js"></script>
+        <script defer src="../scripts/chyby.js"></script>
+    </head>
+    <body>
+        <a class="skip" href="#obsah"><span>Preskočiť na hlavný obsah</span></a>
+        <idsk-header active="komponenty.html"></idsk-header>
+        <main id="obsah" tabindex="-1">
+            <div id="example" data-page="1.10">
+                <div class="wrap example-heading">
+                    <wje-breadcrumbs aria-label="Poloha na stránke">
+                        <wje-breadcrumb href="../index.html">Domov</wje-breadcrumb>
+                        <wje-breadcrumb href="katalog.html">Ukážky IDSK</wje-breadcrumb>
+                        <wje-breadcrumb href="komponenty.html">Komponenty</wje-breadcrumb>
+                        <wje-breadcrumb aria-current="page">Prehľad s chybovými hláseniami</wje-breadcrumb>
+                    </wje-breadcrumbs>
+                    <h1 tabindex="-1">Prehľad s chybovými hláseniami</h1>
+                </div>
+                <div id="example-body" class="wrap">
+                    <form class="demo-form" autocomplete="off" novalidate>
+                        <p>
+                            Skontrolujte prázdny formulár. Odkazy v súhrne vás presunú priamo na polia, ktoré treba
+                            doplniť.
+                        </p>
+                        <idsk-error-summary role="alert" hidden tabindex="-1"></idsk-error-summary>
+                        <wje-input
+                            variant="standard"
+                            id="issue-title"
+                            name="title"
+                            label="Čo treba opraviť?"
+                            required
+                            placeholder="Nesvieti lampa"
+                            message-valuemissing="Napíšte, čo treba opraviť."
+                        ></wje-input>
+                        <wje-input
+                            variant="standard"
+                            id="issue-place"
+                            name="place"
+                            label="Kde je porucha?"
+                            required
+                            placeholder="Lipová 12"
+                            message-valuemissing="Uveďte miesto poruchy."
+                        ></wje-input>
+                        <wje-textarea
+                            variant="standard"
+                            id="issue-detail"
+                            name="description"
+                            rows="2"
+                            label="Opis poruchy"
+                            required
+                            placeholder="Pri priechode pre chodcov je po zotmení tma."
+                            message-valuemissing="Opíšte poruchu."
+                        ></wje-textarea>
+                        <div class="demo-row">
+                            <wje-button color="primary" type="submit">Skontrolovať údaje</wje-button>
+                            <wje-button color="primary" type="reset" fill="link">Vymazať</wje-button>
+                        </div>
+                        <p role="status" hidden></p>
+                    </form>
+                </div>
+            </div>
+            <aside id="example-notes" class="wrap" aria-label="Technické údaje ukážky">
+                <strong>1.10 · Prehľad s chybovými hláseniami</strong>
+                <span>idsk-error-summary, wje-input, wje-textarea, wje-button, wje-icon</span>
+                <a href="komponenty.html">Komponenty</a>
+                <a href="subory.html">Ďalej · Pole na nahratie súboru</a>
+            </aside>
+        </main>
+        <idsk-footer></idsk-footer>
+    </body>
+</html>

@@ -2,17 +2,17 @@
 <rss version="2.0">
     <channel>
         <title>Oznamy mesta Lipový Brod (ukážka)</title>
-        <link>https://lencys.github.io/wj-elements-idsk/#oznamy</link>
+        <link>https://lencys.github.io/wj-elements-idsk/pages/oznamy.html</link>
         <description>Ukážkové oznamy fiktívneho mesta Lipový Brod.</description>
         <language>sk</language>
         <item>
             <title>Opravy v uliciach</title>
-            <link>https://lencys.github.io/wj-elements-idsk/#podnety</link>
+            <link>https://lencys.github.io/wj-elements-idsk/pages/podnety.html</link>
             <guid>https://lencys.github.io/wj-elements-idsk/#podnety</guid>
         </item>
         <item>
             <title>Výmena nádoby na odpad</title>
-            <link>https://lencys.github.io/wj-elements-idsk/#odpad</link>
+            <link>https://lencys.github.io/wj-elements-idsk/pages/odpad.html</link>
             <guid>https://lencys.github.io/wj-elements-idsk/#odpad</guid>
         </item>
     </channel>

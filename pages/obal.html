@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="sk-sk" data-theme="idsk">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Obal stránky | Lipový Brod | Ukážka WJ Elements</title>
+        <link rel="icon" href="data:,">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wj-elements@0.14.0/dist/styles.css">
+        <link rel="stylesheet" href="../css/light.css">
+        <link rel="stylesheet" href="../assets/fonts.css">
+        <link rel="stylesheet" href="../css/styles.css">
+        <link rel="stylesheet" href="../css/custom.css">
+
+        <script defer src="../components/wj.js"></script>
+        <script defer src="../components/base.js"></script>
+        <script defer src="../components/idsk-header-bar/header-bar.js"></script>
+        <script defer src="../components/idsk-feedback-bar/feedback-bar.js"></script>
+        <script defer src="../components/idsk-header/header.js"></script>
+        <script defer src="../components/idsk-footer/footer.js"></script>
+    </head>
+    <body>
+        <a class="skip" href="#obsah"><span>Preskočiť na hlavný obsah</span></a>
+        <idsk-header active="vzory.html"></idsk-header>
+        <main id="obsah" tabindex="-1">
+            <div id="example" data-page="2.01" class="template">
+                <div class="wrap example-heading">
+                    <wje-breadcrumbs aria-label="Poloha na stránke">
+                        <wje-breadcrumb href="../index.html">Domov</wje-breadcrumb>
+                        <wje-breadcrumb href="katalog.html">Ukážky IDSK</wje-breadcrumb>
+                        <wje-breadcrumb href="vzory.html">Vzory</wje-breadcrumb>
+                        <wje-breadcrumb aria-current="page">Obal stránky</wje-breadcrumb>
+                    </wje-breadcrumbs>
+                    <h1 tabindex="-1">Obal stránky</h1>
+                </div>
+                <div id="example-body" class="wrap">
+                    <div class="pattern-columns">
+                        <section class="demo-stack">
+                            <h2>Klientske centrum v Lipovom Brode</h2>
+                            <p>
+                                Na prízemí radnice si vybavíte zmenu pobytu, parkovaciu kartu aj výmenu nádoby na odpad.
+                                Poradové číslo si vezmite pri vstupe.
+                            </p>
+                            <div class="demo-row">
+                                <wje-button color="primary" href="kroky.html">
+                                    Vybrať termín návštevy
+                                </wje-button>
+                                <a href="../index.html#sluzby">Všetky služby</a>
+                            </div>
+                        </section>
+                        <aside>
+                            <wje-card>
+                                <wje-card-content>
+                                    <h3>Ako sa k nám dostanete</h3>
+                                    <p>Lipové námestie 1, Lipový Brod. Bezbariérový vstup je zo strany parku.</p>
+                                    <a href="../index.html#hodiny">Úradné hodiny</a>
+                                </wje-card-content>
+                            </wje-card>
+                        </aside>
+                    </div>
+                </div>
+            </div>
+            <aside id="example-notes" class="wrap" aria-label="Technické údaje ukážky">
+                <strong>2.01 · Obal stránky</strong>
+                <span>wje-menu, wje-menu-item, wje-breadcrumbs, wje-card, wje-button</span>
+                <a href="vzory.html">Vzory</a>
+                <a href="sekcia.html">Ďalej · Základná sekcia</a>
+            </aside>
+        </main>
+        <idsk-footer></idsk-footer>
+    </body>
+</html>

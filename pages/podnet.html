@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="sk-sk" data-theme="idsk">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Pridať podnet | Lipový Brod | Ukážka WJ Elements</title>
+        <link rel="icon" href="data:,">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wj-elements@0.14.0/dist/styles.css">
+        <link rel="stylesheet" href="../css/light.css">
+        <link rel="stylesheet" href="../assets/fonts.css">
+        <link rel="stylesheet" href="../css/styles.css">
+        <link rel="stylesheet" href="../css/custom.css">
+
+        <script defer src="../components/wj.js"></script>
+        <script defer src="../components/base.js"></script>
+        <script defer src="../components/idsk-header-bar/header-bar.js"></script>
+        <script defer src="../components/idsk-feedback-bar/feedback-bar.js"></script>
+        <script defer src="../components/idsk-header/header.js"></script>
+        <script defer src="../components/idsk-footer/footer.js"></script>
+        <script defer src="../components/idsk-error-summary/error-summary.js"></script>
+        <script defer src="../scripts/session.js"></script>
+        <script defer src="../scripts/podnet.js"></script>
+    </head>
+    <body>
+        <a class="skip" href="#obsah"><span>Preskočiť na hlavný obsah</span></a>
+        <idsk-header active="podnet.html"></idsk-header>
+        <main id="obsah" tabindex="-1">
+            <section id="podnet" class="wrap">
+                <wje-breadcrumbs aria-label="Poloha na stránke">
+                    <wje-breadcrumb href="../index.html">Domov</wje-breadcrumb>
+                    <wje-breadcrumb href="podnety.html">Podnety pre mesto</wje-breadcrumb>
+                    <wje-breadcrumb aria-current="page">Pridať podnet</wje-breadcrumb>
+                </wje-breadcrumbs>
+                <h1 tabindex="-1">Pridať podnet</h1>
+                <p class="lead">Všimli ste si poškodenú lavičku alebo nefunkčnú lampu? Opíšte, čo sa stalo a kde.</p>
+                <div class="report-layout">
+                    <form id="report" novalidate autocomplete="off">
+                        <p>Polia označené hviezdičkou sú povinné.</p>
+                        <idsk-error-summary role="alert" hidden tabindex="-1"></idsk-error-summary>
+                        <wje-input
+                            name="title"
+                            id="report-title"
+                            variant="standard"
+                            label="Názov podnetu"
+                            required
+                            placeholder="Nefunguje lampa pri moste"
+                            maxlength="100"
+                            message-valuemissing="Napíšte krátky názov podnetu."
+                        ></wje-input>
+                        <wje-radio-group
+                            label="Oblasť podnetu"
+                            name="category"
+                            id="report-category"
+                            required
+                            message-valuemissing="Vyberte oblasť podnetu."
+                        >
+                            <wje-radio value="cesty">Cesty a chodníky</wje-radio>
+                            <wje-radio value="svetlo">Verejné osvetlenie</wje-radio>
+                            <wje-radio value="zelen">Čistota a zeleň</wje-radio>
+                            <wje-radio value="ine">Iné</wje-radio>
+                        </wje-radio-group>
+                        <wje-input
+                            name="location"
+                            id="report-location"
+                            variant="standard"
+                            label="Miesto"
+                            required
+                            placeholder="Ulica, číslo domu alebo orientačný bod"
+                            maxlength="120"
+                            message-valuemissing="Uveďte, kde ste si problém všimli."
+                        ></wje-input>
+                        <wje-textarea
+                            name="description"
+                            id="report-description"
+                            variant="standard"
+                            label="Opis podnetu"
+                            required
+                            rows="5"
+                            counter
+                            placeholder="Čo by bolo potrebné opraviť alebo zmeniť?"
+                            message-valuemissing="Stručne opíšte problém."
+                        ></wje-textarea>
+                        <div>
+                            <h2 id="file-label">Príloha (nepovinná)</h2>
+                            <p id="file-help">Jedna fotografia vo formáte JPG alebo PNG, najviac 5 MB.</p>
+                            <p id="file-error" role="alert" hidden></p>
+                            <wje-file-upload
+                                auto-process-files="false"
+                                max-files="1"
+                                max-file-size="5"
+                                accepted-types="image/jpeg,image/png"
+                                label="Vybrať fotografiu"
+                                aria-labelledby="file-label"
+                                aria-describedby="file-help"
+                            >
+                                <span slot="button">
+                                    <wje-icon name="paperclip" aria-hidden="true"></wje-icon>
+                                    Vybrať fotografiu
+                                </span>
+                                <p data-file-prompt>Presuňte fotografiu sem alebo ju vyberte zo zariadenia.</p>
+                                <p data-file-limit>Ak chcete vybrať inú fotografiu, najprv odstráňte prílohu.</p>
+                            </wje-file-upload>
+                            <div class="attachment-info" hidden>
+                                <span></span>
+                                <wje-button type="button" fill="outline" color="primary">Odstrániť prílohu</wje-button>
+                            </div>
+                        </div>
+                        <div class="actions">
+                            <wje-button color="primary" type="submit">Pridať do zoznamu</wje-button>
+                            <a href="podnety.html">Späť na zoznam</a>
+                        </div>
+                        <p role="alert" tabindex="-1" hidden data-storage-error>
+                            Údaje sa do tejto karty nepodarilo uložiť. Povoľte úložisko prehliadača alebo skúste menšiu
+                            prílohu.
+                        </p>
+                    </form>
+                    <aside>
+                        <h2>Ako funguje ukážka</h2>
+                        <p>
+                            Podnet a fotografiu uvidíte len vy v tejto karte. Po zatvorení karty zmiznú. Mesto ich
+                            nedostane.
+                        </p>
+                        <p>Na vyskúšanie použite vymyslené údaje a fotografiu bez ľudí a osobných údajov.</p>
+                        <a href="podnety.html">Pozrieť podnety</a>
+                    </aside>
+                </div>
+            </section>
+        </main>
+        <idsk-footer></idsk-footer>
+    </body>
+</html>
