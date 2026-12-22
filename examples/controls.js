@@ -403,7 +403,7 @@
             }
         },
         '1.07': {
-            gap: 'Vybraná hodnota a zástupný text majú vnútri WJ pevne nastavených 14 px s !important. IDSK používa 16 alebo 19 px podľa šírky obrazovky. Cez part selected-text sa veľkosť nezmení.',
+            gap: 'WJ má vo výbere pevných 14 px. Téma cez font-size-adjust prispôsobuje výšku písmen veľkostiam 19 px na počítači a 16 px na mobile. Chýba samostatná chybová ikona pri šípke.',
             uses: 'wje-select, wje-option, wje-tooltip, wje-icon, wje-button',
             html() {
                 return `<form class="demo-form pattern-form" novalidate>
@@ -446,7 +446,6 @@
             }
         },
         '1.08': {
-            gap: 'Štvorček má vo WJ pevný okraj 1 px. IDSK používa 2 px.',
             uses: 'wje-checkbox, wje-button',
             html: `
                 <form class="demo-form">
@@ -472,7 +471,6 @@
         },
         '1.09': {
             uses: 'wje-radio-group, wje-radio, wje-button',
-            gap: 'WJ označuje výber hrubším prstencom. IDSK má v strede samostatnú bodku.',
             html: `
                 <form class="demo-form">
                     <wje-radio-group class="city-choices" name="travel" label="Ako prídete na úrad?">

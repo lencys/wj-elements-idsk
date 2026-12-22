@@ -118,8 +118,8 @@ Some components declare their own defaults on the host. Set the button padding o
 | `wje-card` and `wje-card-content` | 2 px border, 10 px corners, 20 px content padding, no shadow | Set the host and its `::part(native)` to 100% height to align the signposts. |
 | `wje-accordion-item` | Border, background and content color follow the theme | The headline part sets padding and the slotted heading supplies typography. |
 | `wje-menu` and `wje-menu-item` | The panel opens 5 px below the trigger. The 25 px chevron rotates upwards. | Set `--wje-menu-margin-top: 5px` on the nested menu. The gap stays inside the popup so the pointer can reach the links. Hover adds a 5 px grey outer shadow. The 3 px orange focus outline starts 2 px outside the trigger. Both are visible when the menu opens under the pointer. The submenu has a blue inset focus outline. |
-| `wje-radio-group` and `wje-radio` | 40 px radio buttons, 2 px unselected border and a 24 px bold heading | The selected indicator uses the WJ ring. The reference uses a center dot. |
-| `wje-select` and `wje-checkbox` | 48 px status selector and 40 px checkbox | The checkbox shrinks to 24 px below 768 px. The selected text in the dropdown stays at 14 px. |
+| `wje-radio-group` and `wje-radio` | 40 px radio buttons, 2 px unselected border and a 24 px bold heading | The theme draws a 20 px center dot on desktop and a 10 px dot on mobile. |
+| `wje-select` and `wje-checkbox` | 48 px status selector and 40 px checkbox | The checkbox shrinks to 24 px below 768 px. The theme adjusts the cap height of the fixed 14 px select text to match the IDSK type scale. |
 
 The report page keeps one form and one picker. After a successful submission, `form.reset()` restores the fields without replacing their DOM nodes. The reset listener also calls `removeFile(file)` for the pending attachment. The report retains the original File in memory for the download link.
 
@@ -127,6 +127,6 @@ The header labels the demo. Long breadcrumbs wrap on mobile. The examples share 
 
 ## Credits
 
-The state emblem in the header and the monochrome MIRRI SR logo in the footer come from the [IDSK 3.2.0 Figma Community file](https://www.figma.com/community/file/1715011944034601606/idsk-3-2-0), sections 1.01 and 1.02. The code license excludes these marks. Use your own identity when adapting this example.
+The header and footer share the same state emblem from the [IDSK 3.2.0 Figma Community file](https://www.figma.com/community/file/1715011944034601606/idsk-3-2-0), section 1.01. The code license excludes this emblem. Use your own identity when adapting this example.
 
 The [WJ Elements](https://github.com/lencys/wj-elements) runtime is [MIT licensed](assets/WJ-Elements-LICENSE.txt). [Source Sans 3](https://fontsource.org/fonts/source-sans-3) comes from Fontsource Variable 5.3.2, with [SIL Open Font License 1.1](assets/Source-Sans-3-OFL.txt). The main illustration was generated for this example with AI. The two SVG landscapes were drawn for the portal template. The demo code is available under the [MIT license](LICENSE).

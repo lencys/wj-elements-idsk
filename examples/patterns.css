@@ -108,7 +108,6 @@
 #example[data-page="2.16"] .pattern-form { max-width: 827px; }
 #example[data-page="2.16"] .pattern-group { gap: 10px; }
 #example[data-page="2.16"] wje-checkbox { min-width: 0; width: 100%; max-width: 802px; }
-#example[data-page="2.16"] .pattern-required { align-self: start; }
 
 [data-theme="idsk"] #example :is(.pattern-group, .pattern-heading, .pattern-form) :is(h2,h3) {
     font-size: var(--wje-font-size-x-large);
@@ -151,16 +150,10 @@
     border-inline-start: 5px solid var(--wje-input-color-invalid);
     padding-inline-start: 15px;
 }
-[data-theme="idsk"] #example[data-page="2.16"] .pattern-group:has(wje-checkbox[invalid]) { padding-inline-start: 20px; }
-[data-theme="idsk"] #example[data-page="2.16"] wje-checkbox > span:first-child { color: var(--wje-color-contrast-11); anchor-name: --declaration; }
-/* The inline error extends the checkbox. Keep the focus ring centred on the label. */
-@supports (top: anchor(--declaration center)) {
-    [data-theme="idsk"] #example[data-page="2.16"] wje-checkbox::after { top: anchor(--declaration center); }
+[data-theme="idsk"] #example[data-page="2.16"] wje-checkbox > span:first-child {
+    color: var(--wje-color-contrast-11);
+    margin-inline-start: 2px;
 }
-@supports not (top: anchor(--declaration center)) {
-    [data-theme="idsk"] #example[data-page="2.16"] wje-checkbox[invalid]::after { width: 100%; height: 100%; }
-}
-[data-theme="idsk"] #example[data-page="2.16"] [slot="error"] { font-size: var(--wje-font-size); line-height: var(--wje-line-height-normal); }
 [data-theme="idsk"] #example .pattern-form [role="alert"]:focus { outline: none; }
 [data-theme="idsk"] #example .pattern-field p { color: var(--wje-color-contrast-7); }
 [data-theme="idsk"] #example :is(.pattern-form, .visit-form) wje-tooltip wje-icon { color: var(--wje-color-primary-10); border-radius: 50%; }

@@ -348,9 +348,7 @@
             <div class="pattern-group" role="group" aria-labelledby="waste" aria-describedby="waste-hint" data-error="Vyberte aspoň jeden druh odpadu.">
                 <wje-checkbox name="waste" value="Papier v pondelok">Papier ${help('Modrá nádoba na papier a kartón.')}</wje-checkbox>
                 <wje-checkbox name="waste" value="Plasty v stredu">Plasty a kovy ${help('Žltá nádoba na obaly a plechovky.')}</wje-checkbox>
-            </div>`, 'Zobraziť termíny', data => data.getAll('waste').filter(value => value !== 'off').join('. '), {
-                gap: 'Rozmer políčka sa dá nastaviť. Hrúbku jeho 1 px okraja WJ zatiaľ nesprístupňuje.'
-            }),
+            </div>`, 'Zobraziť termíny', data => data.getAll('waste').filter(value => value !== 'off').join('. ')),
         '2.06': preview('wje-input, wje-textarea, wje-select, wje-option, wje-tooltip, wje-icon', `
             <div class="pattern-intro">
                 <h2>Podnet pre mesto ${help('V tejto ukážke sa nič neodosiela.')}</h2>
@@ -382,7 +380,7 @@
                 setup(form) {
                     form.querySelector('wje-textarea').maxLength = 100;
                 },
-                gap: 'Rozbaľovací zoznam zobrazuje vybranú hodnotu písmom s pevnou veľkosťou 14 px.'
+                gap: 'WJ má vo výbere pevných 14 px. Téma cez font-size-adjust prispôsobuje výšku písmen veľkostiam 19 px na počítači a 16 px na mobile.'
             }),
         '2.07': preview('wje-checkbox, wje-select, wje-option, wje-input', `
             <h2>Adresa</h2>
@@ -412,7 +410,7 @@
                 return `${street} ${number}, ${data.get('postcode')} ${town}, ${data.get('country')}`;
             }, {
                 setup: streetOptions,
-                gap: 'Vo wje-select má zvolená hodnota aj zástupný text pevnú veľkosť 14 px. Predloha používa 19 px na počítači a 16 px na mobile.'
+                gap: 'WJ má vo výbere pevných 14 px. Téma cez font-size-adjust prispôsobuje výšku písmen veľkostiam 19 px na počítači a 16 px na mobile.'
             }),
         '2.08': preview('wje-input', `
             <h2>Kontaktné údaje</h2>
@@ -659,8 +657,6 @@
                 <span>Skontroloval som údaje o poškodení lavičky a potvrdzujem ich správnosť. Rozumiem, že v tejto ukážke sa podnet mestu neodošle.</span>
                 ${required}
                 <div slot="error" role="alert"></div>
-            </wje-checkbox>`, 'Potvrdiť vyhlásenie', data => data.get('confirmed') === 'yes' && 'Vyhlásenie ste potvrdili iba v tejto ukážke.', {
-                gap: 'Pri viacriadkovom texte je políčko vo wje-checkbox zarovnané na stred. Predloha ho zarovnáva k prvému riadku.'
-            })
+            </wje-checkbox>`, 'Potvrdiť vyhlásenie', data => data.get('confirmed') === 'yes' && 'Vyhlásenie ste potvrdili iba v tejto ukážke.')
     });
 })();

@@ -269,7 +269,7 @@
     --wje-breadcrumb-font-size: var(--wje-font-size-medium);
     --wje-breadcrumb-active-font-weight: var(--wje-font-weight-normal);
     --wje-breadcrumb-active-font-size: var(--wje-breadcrumb-font-size);
-    --wje-breadcrumb-line-height: var(--wje-line-height-normal);
+    --wje-breadcrumb-line-height: 1.5rem;
     --wje-breadcrumb-native-line-height: var(--wje-breadcrumb-line-height);
     --wje-breadcrumb-native-margin: 0;
     --wje-breadcrumb-native-padding: var(--wje-spacing-3x-small) var(--wje-spacing-small);

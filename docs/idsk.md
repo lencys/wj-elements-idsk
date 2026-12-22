@@ -2,7 +2,7 @@
 
 [Všetky ukážky](https://lencys.github.io/wj-elements-idsk/#katalog) · [Komponenty](https://lencys.github.io/wj-elements-idsk/#komponenty) · [Vzory](https://lencys.github.io/wj-elements-idsk/#vzory) · [Šablóny](https://lencys.github.io/wj-elements-idsk/#sablony) · [Rozdiely](https://lencys.github.io/wj-elements-idsk/#rozdiely)
 
-Katalóg má 32 komponentov, 16 vzorov a 10 šablón podľa [IDSK 3.2.0 vo Figme](https://www.figma.com/community/file/1715011944034601606/idsk-3-2-0). Každá položka sa dá otvoriť samostatne. Prejdite napríklad z [portálu](https://lencys.github.io/wj-elements-idsk/#idsk-3-09) na [rezerváciu](https://lencys.github.io/wj-elements-idsk/#idsk-3-06) a odošlite prázdny formulár. Kliknutím na chybu sa vrátite na príslušné pole. Prepínač v hlavičke zachová rozpracované údaje pri zmene témy.
+Katalóg má 32 komponentov, 16 vzorov a 10 šablón podľa [IDSK 3.2.0 vo Figme](https://www.figma.com/community/file/1715011944034601606/idsk-3-2-0). Každá položka sa dá otvoriť samostatne. Prejdite napríklad z [portálu](https://lencys.github.io/wj-elements-idsk/#idsk-3-09) na [rezerváciu](https://lencys.github.io/wj-elements-idsk/#idsk-3-06) a odošlite prázdny formulár. Kliknutím na chybu sa vrátite na príslušné pole. Pri presune medzi krokmi zostanú rozpracované údaje zachované.
 
 ## Čo by pomohlo doplniť do WJ Elements
 
@@ -10,13 +10,10 @@ Uvedené úpravy sú návrhy pre ďalšiu verziu. Predvolené hodnoty WJ by mali
 
 | Kde | Čo je viditeľné | Najmenšia navrhovaná zmena |
 | --- | --- | --- |
-| [1.07 Výber](https://lencys.github.io/wj-elements-idsk/#idsk-1-07), 2.06, 2.07, 3.02, 3.06 | Hodnota a zástupný text majú 14 px s `!important`. IDSK má 19 px na počítači a 16 px na mobile. | Sprístupniť spoločný token veľkosti písma hodnoty a zástupného textu. Zachovať miesto pre stavovú ikonu pri šípke. |
-| [1.08 Zaškrtávanie](https://lencys.github.io/wj-elements-idsk/#idsk-1-08), 2.05, 2.16 | Políčko má okraj 1 px, vzor 2 px. Dlhý popis ho centruje. IDSK ho zarovnáva k prvému riadku. | Pridať hrúbku okraja a zarovnanie ovládača. Sprístupniť samostatnú časť políčka pre obrys fokusu. |
-| [1.09 Rádio](https://lencys.github.io/wj-elements-idsk/#idsk-1-09), 2.04 | Rozmery aj typografiu možno zmeniť. Pri výbere má WJ hrubý prstenec, IDSK má stredovú bodku. | Voliteľný indikátor s vlastným rozmerom a farbou. Na obrys sprístupniť samostatný kruh. |
+| [1.07 Výber](https://lencys.github.io/wj-elements-idsk/#idsk-1-07), 2.06, 2.07, 3.02, 3.06 | WJ má vo výbere pevných 14 px. Téma cez font-size-adjust prispôsobuje výšku písmen veľkostiam 19 px na počítači a 16 px na mobile. | Sprístupniť spoločný token veľkosti písma hodnoty a zástupného textu. Zachovať miesto pre stavovú ikonu pri šípke. |
 | [1.11 Súbory](https://lencys.github.io/wj-elements-idsk/#idsk-1-11) | Vnorené tlačidlo si pri zameraní ponecháva natívny obrys. Chýba jednotný stav `disabled`. | Preniesť zakázanie na výber, pretiahnutie aj klávesnicu. Sprístupniť ovládanie fokusu tlačidla. Pridávanie a odoberanie už funguje. |
 | [1.23 Záložky](https://lencys.github.io/wj-elements-idsk/#idsk-1-23) | Pri nedostatku miesta sa zobrazí ponuka s tromi bodkami. IDSK má názov a šípku. | Voliteľný slot alebo atribút pre názov a ikonu ponuky. |
 | [1.29 Stránkovanie](https://lencys.github.io/wj-elements-idsk/#idsk-1-29) | Odlišné symboly a skracovanie dlhých radov strán. | Sloty pre predchádzajúcu a ďalšiu stranu, prípadne počet susedných strán. |
-| [1.20 Vysvetlivka](https://lencys.github.io/wj-elements-idsk/#idsk-1-20) | Kliknutie a dotyk fungujú cez tlačidlo a `wje-popup`. Tvar hrotu sa líši. | Voliteľné nastavenie tvaru hrotu má nižšiu prioritu. |
 
 ## Čo funguje už dnes
 
@@ -26,7 +23,7 @@ Uvedené úpravy sú návrhy pre ďalšiu verziu. Predvolené hodnoty WJ by mali
 - `idsk-error-summary` prijíma zoznam dvojíc poľa a správy. Zameria súhrn a každý odkaz presunie fokus na neplatný prvok. Používa ho podnet aj rezervácia.
 - `idsk-title-fields` spája `wje-select` a `wje-button`. Atribút `position` vyberie tituly pred menom alebo za ním. Obe vlastné značky sú v `examples/idsk-elements.js`.
 - Krokovník skladá ukazovateľ priebehu, akordeón a odkazy. Informačné lišty skladajú trvalo otvorený `wje-toast` s ikonou, nadpisom a obsahom. Oznamovacia lišta používa kartu. Tabuľka používa sémantické HTML a ovládanie WJ. Rozloženie sekcií zabezpečuje CSS.
-- Ilustrácie a texty sú mestské. Štátny znak aj logo MIRRI SR pochádzajú z predlohy IDSK. Ide o neoficiálnu ukážku. Identita, e-mail, podnety, súhlasy, rezervácia aj zmena zastupovania sú simulované. Fotografie zostanú v prehliadači.
+- Ilustrácie a texty sú mestské. Štátny znak v hlavičke aj päte pochádza z predlohy IDSK. Ide o neoficiálnu ukážku. Identita, e-mail, podnety, súhlasy, rezervácia aj zmena zastupovania sú simulované. Fotografie zostanú v prehliadači.
 
 ## Spoločná hlavička a päta
 
@@ -60,7 +57,7 @@ Počet podkladov z Figmy – 8
 - **Pred úpravou** — Bol k dispozícii iba presun na spoločnú pätu. Chýbali stĺpcové varianty navigácie.
 - **Po úprave** — Pribudla zjednodušená päta aj navigácia v dvoch, troch a štyroch stĺpcoch s odkazmi a identitou mesta. Na mobile je predvolene zjednodušená.
 - **Kontrola** — V oboch prehliadačoch sa pri každej z piatich volieb zobrazil správny počet skupín. Presun na pätu nastavil fokus na jej prvý odkaz.
-- **Odlišnosť** — Päta používa logo MIRRI SR z predlohy, názvy prevádzkovateľa a správcu sú ukážkové.
+- **Identita** — Päta používa rovnaký znak a názov mestského úradu ako hlavička portálu. Odkaz vedie na domovskú stránku.
 
 ### [1.03 Tlačidlo](https://lencys.github.io/wj-elements-idsk/#idsk-1-03)
 
@@ -105,7 +102,7 @@ Počet podkladov z Figmy – 34
 - **Pred úpravou** — Výber dňa nemal príklad povinnej voľby, chyby a zakázaného poľa.
 - **Po úprave** — Pribudli nápoveda, pomocné texty, kontrola povinnej hodnoty, nedostupný deň, reakcia na výber, vymazanie a zakázané pracovisko.
 - **Kontrola** — V oboch prehliadačoch som overil chybu prázdnej voľby, otvorenie ponuky, stredu s údajom 8.00 – 17.00 a reset na prázdny výber. Ďalšia kontrola v Chrome zahŕňala 24 stavov poľa podľa predlohy na šírkach 320 a 1 420 px.
-- **Odlišnosť** — WJ má hodnotu a zástupný text pevne nastavené na 14 px s !important. IDSK používa 16 alebo 19 px. Chýba samostatný slot na chybovú ikonu vedľa šípky.
+- **Odlišnosť** — WJ má vo výbere pevných 14 px. Téma cez font-size-adjust prispôsobuje výšku písmen veľkostiam 19 px na počítači a 16 px na mobile. Chýba samostatný slot na chybovú ikonu vedľa šípky.
 
 ### [1.08 Zaškrtávacie pole](https://lencys.github.io/wj-elements-idsk/#idsk-1-08)
 
@@ -114,7 +111,7 @@ Počet podkladov z Figmy – 14
 - **Pred úpravou** — Jednoduchý zoznam bez opisov nepokrýval zakázané začiarknuté ani nezačiarknuté možnosti.
 - **Po úprave** — Ku každej voliteľnej téme pribudol pomocný text. Doplnené sú oba zakázané stavy a prehľad vybraných tém.
 - **Kontrola** — Začiarknutie prvej témy, náhľad a vymazanie fungovali v Chrome aj WebKite. Vizuálne overené obe zakázané možnosti a kombinácia hover a focus na štvorčeku.
-- **Odlišnosť** — Štvorček WJ má pevný okraj 1 px oproti 2 px v predlohe.
+- **Štýl** — Téma dopĺňa 2 px okraj. Výber a ovládanie klávesnicou obsluhuje WJ.
 
 ### [1.09 Prepínacie pole](https://lencys.github.io/wj-elements-idsk/#idsk-1-09)
 
@@ -123,7 +120,7 @@ Počet podkladov z Figmy – 14
 - **Pred úpravou** — Chýbali doplnkové texty a statické príklady oboch zakázaných stavov.
 - **Po úprave** — Voľby spôsobu dopravy majú pomocné texty. Výber zobrazí pokyn k návšteve. Ukážka obsahuje zakázanú možnosť s výberom aj bez neho.
 - **Kontrola** — Overený výber Pešo, výsledný pokyn a vymazanie v oboch prehliadačoch. Vizuálne overené oba zakázané stavy aj kombinácia hover a focus na krúžku.
-- **Odlišnosť** — WJ kreslí vybranú možnosť hrubším prstencom. IDSK má samostatnú stredovú bodku.
+- **Štýl** — Stredová bodka vybranej možnosti má priemer 20 px na počítači a 10 px na mobile.
 
 ### [1.10 Prehľad s chybovými hláseniami](https://lencys.github.io/wj-elements-idsk/#idsk-1-10)
 
@@ -186,7 +183,7 @@ Počet podkladov z Figmy – 8
 - **Pred úpravou** — Dostupný bol len jeden modrý oznam so zatváraním.
 - **Po úprave** — Chyba, upozornenie, úspech a informácia majú farebne odlíšené pozadia, ikony, odkazy, zatvorenie a obnovenie. Na mobile je obsah pod ikonou a krížikom.
 - **Kontrola** — V oboch prehliadačoch som zatvoril jednotlivo všetky štyri lišty a overil ich hromadné obnovenie.
-- **Odlišnosť** — Ikony sú zo sady WJ. Oznamy v katalógu sú obmedzené na šírku obsahového stĺpca.
+- **Odlišnosť** — Ikony sú zo sady WJ. Pozadie siaha po okraje stránky, obsah má šírku do 1 120 px a text do 740 px.
 
 ### [1.17 Kartička](https://lencys.github.io/wj-elements-idsk/#idsk-1-17)
 
@@ -220,7 +217,7 @@ Počet podkladov z Figmy – 12
 - **Pred úpravou** — Vysvetlenie sa ukazovalo iba pod odkazom. Dotyk mohol aktivovať aj navigáciu.
 - **Po úprave** — Samostatná ikona otvára wje-popup v štyroch smeroch. Na mobile sa bublina prispôsobí šírke displeja a voľnému miestu. Sezónna karta má neaktívnu ikonu.
 - **Kontrola** — Overil som zákaz aktivácie piatej ikony, pri štyroch polohách otvorenie, okraje displeja a Escape. Pri 390 px som overil aj opakovaný dotyk a medzerník.
-- **Odlišnosť** — Otvorenie kliknutím a dotykom zabezpečuje kombinácia wje-button a wje-popup. Tvar šípky sa mierne líši.
+- **Štýl** — Hrot v slote `arrow` má rozmer 24 × 21 px a otáča sa podľa umiestnenia bubliny.
 
 ### [1.21 Oddeľovač](https://lencys.github.io/wj-elements-idsk/#idsk-1-21)
 
@@ -370,7 +367,7 @@ Počet podkladov z Figmy – 4
 - **Pred úpravou** — Tri možnosti nemali označenie povinnosti, vysvetlivky ani skupinovú chybu.
 - **Po úprave** — Dve nezávislé políčka so spoločným nadpisom, popisom, pomocou a hlásením pri prázdnom výbere.
 - **Kontrola** — Prázdny a dvojitý výber, reset, otvorenie a zatvorenie pomoci. V Chrome a WebKite rozmer 40 a 24 px, overený hover aj fokus.
-- **Odlišnosť** — Políčko WJ má pevný okraj 1 px. IDSK má 2 px.
+- **Štýl** — Zaškrtávacie políčka používajú spoločný 2 px okraj témy.
 
 ### [2.06 Skupina vstupných polí](https://lencys.github.io/wj-elements-idsk/#idsk-2-06)
 
@@ -379,7 +376,7 @@ Počet podkladov z Figmy – 2
 - **Pred úpravou** — Príklad obsahoval iba tri krátke polia na meno a titul.
 - **Po úprave** — Skupina obsahuje miesto, viacriadkový opis a výber oblasti. Popisy, pomôcky, doplnkové texty a limit 100 znakov zodpovedajú skladbe predlohy.
 - **Kontrola** — Polia široké 400, 640 a 400 px, na mobile 290 px. V Chrome aj WebKite zadaných 115 znakov, prijatých 100, po resete 0/100. Overená kontrola a výsledok.
-- **Odlišnosť** — Výber používa pevnú veľkosť textu 14 px.
+- **Odlišnosť** — WJ má vo výbere pevných 14 px. Téma cez font-size-adjust prispôsobuje výšku písmen veľkostiam 19 px na počítači a 16 px na mobile.
 
 ### [2.07 Adresa](https://lencys.github.io/wj-elements-idsk/#idsk-2-07)
 
@@ -388,7 +385,7 @@ Počet podkladov z Figmy – 4
 - **Pred úpravou** — Chýbala krajina, výber obce, dve čísla domu a režim bez ulice.
 - **Po úprave** — Krajina a obec používajú wje-select. Bez ulice sa skryje ulica aj orientačné číslo a súpisné číslo sa stane povinné.
 - **Kontrola** — Oba režimy, skryté polia vo FormData, nesprávne PSČ a reset. Súpisné číslo 199 alebo 400 px, orientačné 181 px. Na mobile polia po 290 px.
-- **Odlišnosť** — Vybraná hodnota aj zástupný text vo wje-select majú pevných 14 px. Zoznam ukazuje Slovensko a tri vzorové obce.
+- **Odlišnosť** — WJ má vo výbere pevných 14 px. Téma cez font-size-adjust prispôsobuje výšku písmen veľkostiam 19 px na počítači a 16 px na mobile. Zoznam ukazuje Slovensko a tri vzorové obce.
 
 ### [2.08 Kontaktné informácie](https://lencys.github.io/wj-elements-idsk/#idsk-2-08)
 
@@ -467,9 +464,8 @@ Počet podkladov z Figmy – 6
 Počet podkladov z Figmy – 2
 
 - **Pred úpravou** — Okolo jedného políčka boli ďalšie nadpisy a samostatný blok chyby.
-- **Po úprave** — Viacriadkové vyhlásenie s povinnou hviezdičkou a jednou chybou pod ním. Pri chybe pribúda ľavý pás a celkové odsadenie 25 px.
-- **Kontrola** — Prázdne odoslanie, potvrdenie, reset a kláves medzera. V Chrome a WebKite bol obrys na strede textu aj pri chybe a šírke 320 px.
-- **Odlišnosť** — WJ zarovnáva políčko na stred textu namiesto prvého riadka. Bez CSS anchor má pri chybe obrys celá skupina. Tento náhradný stav sa v testovaných prehliadačoch neuplatnil.
+- **Po úprave** — Políčko je pri prvom riadku vyhlásenia. Pri chybe pribúda ľavý pás a celkové odsadenie 20 px.
+- **Kontrola** — V Chrome a WebKite zostáva obrys na políčku aj po zobrazení chyby. Overené kliknutie na text aj políčko, výber medzerníkom a zrušenie výberu pri šírkach 320 a 1 420 px.
 
 ## 3. Šablóny
 

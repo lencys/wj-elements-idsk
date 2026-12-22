@@ -28,8 +28,6 @@
 #example[data-page="3.02"] .demo-form { max-width: 740px; }
 #example[data-page="3.02"] wje-input { max-width: 400px; }
 #example .visit-form { padding-block: 40px; gap: var(--wje-spacing-2x-large); }
-#example .visit-form .city-steps wje-accordion-item { margin-bottom: 0; }
-#example .visit-form .city-steps [slot="headline"] wje-icon { background: var(--wje-color-white); width: 45px; height: 43px; }
 #example .visit-form:not(.visit-summary) .city-steps { margin-bottom: var(--wje-spacing-large); }
 #example .visit-form .lead { text-wrap: wrap; }
 #example .visit-form .mandatory { padding-block: 8px; }
@@ -40,7 +38,7 @@
 #example .visit-form .lead, #example .demo-form .lead { margin: 0; }
 .visit-form .pattern-options { display: grid; justify-items: start; border: 0; min-width: 0; padding: 0; margin: 0; gap: var(--wje-spacing-large); }
 .visit-form legend { font-size: var(--wje-font-size-x-large); font-weight: var(--wje-font-weight-bold); padding: 0; margin-bottom: var(--wje-spacing-large); }
-.visit-form [name="declaration"] { max-width: 800px; }
+.visit-form [name="declaration"] { min-width: 0; max-width: min(100%, 800px); }
 .visit-form :is(wje-select, wje-input) { width: min(100%, 400px); }
 .visit-form :is(.visit-fields, [data-photo]) { max-width: 640px; }
 .visit-form .visit-actions { margin-top: var(--wje-spacing-2x-large); justify-content: space-between; }
@@ -50,7 +48,6 @@
 #example .visit-summary .visit-secondary { gap: var(--wje-spacing-large); }
 @media (max-width: 729px) {
     #example .visit-form { padding-block: var(--wje-spacing-large); }
-    #example .visit-form .city-steps [slot="headline"] wje-icon { height: 35px; }
     #example .visit-form:not(.visit-summary) .city-steps { margin-bottom: 0; }
     [data-theme="idsk"] #example .visit-form .mandatory { font-size: .875rem; line-height: 1.25rem; }
     #example .visit-form .visit-actions { margin-top: 10px; }

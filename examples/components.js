@@ -229,7 +229,6 @@
         },
         '1.20': {
             uses: 'wje-popup, wje-button, wje-icon',
-            gap: 'Bublinu otvára wje-popup cez informačné tlačidlo. Jej šípka má mierne odlišný tvar od predlohy IDSK.',
             html: `
                 <div class="demo-stack parking-tips">
                     <h2>Parkovacie karty</h2>
