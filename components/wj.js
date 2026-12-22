@@ -4,9 +4,9 @@ for (const field of document.querySelectorAll('wje-textarea[counter][maxlength]'
     field.maxLength = Number(field.getAttribute('maxlength'));
 }
 
-const wjReady = import('https://cdn.jsdelivr.net/npm/wj-elements@0.14.0/dist/wje-master.js').then(
-    ({ Localizer }) => {
-        Localizer.registerTranslation({
+const wjElements = import('https://cdn.jsdelivr.net/npm/wj-elements@0.14.0/dist/wje-master.js').then(
+    elements => {
+        elements.Localizer.registerTranslation({
             code: 'sk-sk',
             'wj.stepper.button.previous': 'Späť',
             'wj.stepper.button.next': 'Ďalej',
@@ -19,8 +19,22 @@ const wjReady = import('https://cdn.jsdelivr.net/npm/wj-elements@0.14.0/dist/wje
             'wj.file.upload.error.max.files': 'Vybrali ste priveľa súborov. Skontrolujte uvedený limit.',
             'wj.file.upload.error.invalid.type': 'Vyberte fotografiu vo formáte JPG alebo PNG.'
         });
+        return elements;
     }
 );
+
+// The page can use the IDSK methods and shadow content after the first WJ draw.
+const wjReady = wjElements.then(async () => {
+    const hosts = [...document.querySelectorAll(':not(:defined)')].filter(el => el.localName.startsWith('idsk-'));
+    await Promise.all(hosts.map(async host => {
+        await customElements.whenDefined(host.localName);
+        await host.updateComplete;
+    }));
+});
+
+/** @param {string} text Service or catalogue text.
+ * @returns {string} Lowercase search text without diacritics.
+ */
 function normalizeSearch(text) {
     return text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
 }

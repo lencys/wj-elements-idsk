@@ -1,12 +1,31 @@
-customElements.define(
-    'idsk-header',
-    class extends HTMLElement {
-        connectedCallback() {
-            if (this.shadowRoot) return;
+wjElements.then(({ WJElement }) => {
+    /**
+     * @summary Municipal header with service search, navigation and a mobile profile drawer.
+     * @attribute {string} active - Relative URL of the current menu destination.
+     * @attribute {boolean} service - Use the service header and display its sample profile.
+     * @augments WJElement
+     * @tag idsk-header
+     */
+    class IdskHeader extends WJElement {
+        className = 'IdskHeader';
+
+        /** @returns {string[]} Attributes that update the rendered component. */
+        static get observedAttributes() {
+            return [];
+        }
+
+        /** Let WJElement create the open shadow root. */
+        setupAttributes() {
+            this.isShadowRoot = 'open';
+        }
+
+        /** Render the header markup and its local stylesheet.
+         * @returns {DocumentFragment}
+         */
+        draw() {
             const site = new URL('../', idskBase).href;
-            const root = attachIdskShadow(
-                this,
-                `
+            let template = document.createElement('template');
+            template.innerHTML = `
                 <header>
                     <idsk-header-bar></idsk-header-bar>
                     <div class="wrap city-head">
@@ -282,44 +301,73 @@ customElements.define(
                         </wje-menu>
                     </nav>
                 </wje-sliding-container>
-                `
-            );
-            for (const link of root.querySelectorAll('nav wje-menu-item[href]')) {
-                const href = link.getAttribute('href');
-                if (href === new URL(this.getAttribute('active') || location.href, document.baseURI).href)
-                    link.setAttribute('aria-current', 'page');
+            `;
+            template.content.prepend(idskStyle(this));
+            return template.content;
+        }
+
+        /** Set the active links and enable search, navigation and profile actions.
+         * @param {ShadowRoot} root Header content.
+         */
+        afterDraw(root) {
+            this.listeners = new AbortController();
+            const active = new URL(this.getAttribute('active') || location.href, document.baseURI).href;
+            for (let link of root.querySelectorAll('nav wje-menu-item[href]')) {
+                if (link.getAttribute('href') === active) link.setAttribute('aria-current', 'page');
             }
-            const header = root.querySelector('header');
-            const menu = root.querySelector('#menu');
-            const mobile = root.querySelector('#mobile');
-            setupHeaderDropdown(header.querySelector('.city-tools wje-dropdown'));
+            this.header = root.querySelector('header');
+            this.menu = root.querySelector('#menu');
+            this.mobile = root.querySelector('#mobile');
+            this.opener = this.menu;
+            this.profile = root.querySelector('#mobile-profile');
+            this.login = root.querySelector('#demo-login');
+            this.actions = root.querySelector('#drawer-actions');
+            this.representation = this.profile.querySelector('dd:last-child');
+            this.profileButton = this.header.querySelector('[data-profile]');
+            this.loginButton = this.header.querySelector('[data-login]');
+            this.navigation = this.header.querySelector('#nav wje-menu-item[manual]');
+            setupHeaderDropdown(this.header.querySelector('.city-tools wje-dropdown'));
+            this.setupSearch(root);
+            this.setupProfile();
+            this.setupMenu(root);
+        }
 
-            const search = header.querySelector('form');
-            const query = search.querySelector('wje-input');
-            const submit = search.querySelector('wje-button');
-            const suggestions = search.querySelector('wje-menu');
+        /** Remove document and media listeners when the header is redrawn or removed. */
+        beforeDisconnect() {
+            this.listeners?.abort();
+            this.restoreBackground();
+        }
 
-            const searchFor = value => {
-                const target = new URL('index.html', site);
-                if (value.trim()) target.searchParams.set('q', value.trim());
-                target.hash = 'sluzby';
-                location.assign(target);
-            };
+        /** Enable suggestions on desktop and submit either search to the service directory.
+         * @param {ShadowRoot} root Header content.
+         */
+        setupSearch(root) {
+            let search = this.header.querySelector('form');
+            let query = search.querySelector('wje-input');
+            let submit = search.querySelector('wje-button');
+            let suggestions = search.querySelector('wje-menu');
+            let drawer = root.querySelector('#drawer-search');
+            let field = drawer.querySelector('wje-input');
+
+            /** Limit the suggestion menu to five matching municipal services. */
             function suggestServices() {
-                const words = normalizeSearch(query.value.trim()).split(/\s+/);
+                let words = normalizeSearch(query.value.trim()).split(/\s+/);
                 let matched = 0;
-                for (const item of suggestions.children) {
-                    const text = normalizeSearch(item.textContent + ' ' + item.dataset.keywords);
+                for (let item of suggestions.children) {
+                    let text = normalizeSearch(item.textContent + ' ' + item.dataset.keywords);
                     item.hidden = matched >= 5 || !words.every(word => text.includes(word));
                     if (!item.hidden) matched++;
                 }
                 suggestions.toggleAttribute('active', matched > 0);
             }
+
+            /** Hide the suggestions and restore the search button. */
             function closeSearch() {
                 query.hidden = true;
                 suggestions.removeAttribute('active');
                 submit.setAttribute('aria-expanded', 'false');
             }
+
             search.onsubmit = event => {
                 event.preventDefault();
                 if (query.hidden) {
@@ -327,20 +375,16 @@ customElements.define(
                     submit.setAttribute('aria-expanded', 'true');
                     suggestServices();
                     query.focus();
-                    return;
+                } else {
+                    this.searchFor(query.value);
                 }
-                searchFor(query.value);
             };
             query.addEventListener('wje-input:input', suggestServices);
             search.onkeydown = event => {
                 if (event.key === 'Escape') {
                     closeSearch();
                     submit.focus();
-                } else if (
-                    event.target === query &&
-                    !event.isComposing &&
-                    ['Enter', 'ArrowDown'].includes(event.key)
-                ) {
+                } else if (event.target === query && !event.isComposing && ['Enter', 'ArrowDown'].includes(event.key)) {
                     event.preventDefault();
                     if (event.key === 'Enter') search.requestSubmit();
                     else suggestions.querySelector('wje-menu-item:not([hidden])')?.focus();
@@ -351,114 +395,139 @@ customElements.define(
             };
             document.addEventListener('pointerdown', event => {
                 if (!query.hidden && !event.composedPath().includes(search)) closeSearch();
-            });
+            }, { signal: this.listeners.signal });
             search.onclick = event => {
                 if (event.target.closest('wje-menu-item')) closeSearch();
             };
-            const drawerSearch = root.querySelector('#drawer-search');
-            drawerSearch.onsubmit = event => {
+            drawer.onsubmit = event => {
                 event.preventDefault();
-                restoreFocus = false;
-                mobile.close();
-                searchFor(drawerSearch.querySelector('wje-input').value);
+                this.restoreFocus = false;
+                this.mobile.close();
+                this.searchFor(field.value);
             };
-            drawerSearch.onkeydown = event => {
-                if (event.key === 'Enter' && !event.isComposing && event.target.matches('wje-input')) {
+            drawer.onkeydown = event => {
+                if (event.key === 'Enter' && !event.isComposing && event.target === field) {
                     event.preventDefault();
-                    drawerSearch.requestSubmit();
+                    drawer.requestSubmit();
                 }
             };
-            const dismiss = root.querySelector('#close');
-            const background = [header, ...document.querySelectorAll('body > :is(main,.skip,idsk-footer)')];
-            let restoreFocus = false;
-            let opener = menu;
-            const profile = root.querySelector('#mobile-profile');
-            const login = root.querySelector('#demo-login');
-            const representation = profile.querySelector('dd:last-child');
+        }
 
-            function showProfile(signedIn) {
-                login.hidden = signedIn;
-                profile.hidden = !signedIn;
-                root.querySelector('#drawer-actions').hidden = !signedIn;
-                representation.textContent = 'Vo vlastnom mene';
+        /** @param {string} value Service name or keywords from either search form. */
+        searchFor(value) {
+            let target = new URL('../index.html', idskBase);
+            if (value.trim()) target.searchParams.set('q', value.trim());
+            target.hash = 'sluzby';
+            location.assign(target);
+        }
+
+        /** Connect the demo login, logout and representation controls. */
+        setupProfile() {
+            this.login.onclick = () => {
+                this.signIn(true);
+                this.showProfile(true);
+                this.profile.querySelector('wje-button').focus();
+            };
+            this.profile.querySelector('[data-switch-user]').onclick = () => {
+                this.representation.textContent =
+                    this.representation.textContent === 'Vo vlastnom mene' ? 'Združenie Lipka' : 'Vo vlastnom mene';
+            };
+            this.profile.querySelector('[data-sign-out]').onclick = () => {
+                this.signIn(false);
+                this.showProfile(false);
+                this.login.focus();
+            };
+            this.loginButton.onclick = () => {
+                this.signIn(true);
+                this.openMenu(this.profileButton, true);
+            };
+            this.profileButton.onclick = () => this.openMenu(this.profileButton, true);
+        }
+
+        /** @param {boolean} signedIn Show the sample profile and additional actions. */
+        showProfile(signedIn) {
+            this.login.hidden = signedIn;
+            this.profile.hidden = !signedIn;
+            this.actions.hidden = !signedIn;
+            this.representation.textContent = 'Vo vlastnom mene';
+        }
+
+        /** @param {boolean} signedIn Update the desktop action and focus target. */
+        signIn(signedIn) {
+            this.header.dataset.signedIn = String(signedIn);
+            if (this.header.contains(this.opener) && this.opener !== this.menu) {
+                this.opener = signedIn ? this.profileButton : this.loginButton;
             }
+        }
 
-            function signIn(signedIn) {
-                header.dataset.signedIn = String(signedIn);
-                if (header.contains(opener) && opener !== menu)
-                    opener = header.querySelector(signedIn ? '[data-profile]' : '[data-login]');
-            }
+        /** Open the shared drawer from the header or a component example.
+         * @param {HTMLElement} button Control to refocus after closing.
+         * @param {boolean} [signedIn] Show the demo profile.
+         */
+        openMenu(button, signedIn = false) {
+            this.opener = button;
+            this.showProfile(signedIn);
+            this.mobile.open();
+        }
 
-            login.onclick = () => {
-                signIn(true);
-                showProfile(true);
-                profile.querySelector('wje-button').focus();
-            };
-            profile.querySelector('[data-switch-user]').onclick = () => {
-                representation.textContent =
-                    representation.textContent === 'Vo vlastnom mene'
-                        ? 'Združenie Lipka'
-                        : 'Vo vlastnom mene';
-            };
-            profile.querySelector('[data-sign-out]').onclick = () => {
-                signIn(false);
-                showProfile(false);
-                login.focus();
-            };
+        /** Open the navigation appropriate for the current viewport. */
+        showNavigation() {
+            if (this.menu.offsetWidth) return this.menu.click();
+            this.navigation.scrollIntoView({ block: 'center' });
+            this.navigation.focus();
+            this.navigation.click();
+        }
 
-            const openMenu = (this.openMenu = (button, signedIn = false) => {
-                opener = button;
-                showProfile(signedIn);
-                mobile.open();
-            });
-            header.querySelector('[data-login]').onclick = () => {
-                signIn(true);
-                openMenu(header.querySelector('[data-profile]'), true);
+        /** Restore only the elements disabled by this drawer. */
+        restoreBackground() {
+            for (let part of this.background || []) part.inert = false;
+            this.background = [];
+        }
+
+        /** Manage drawer focus, keyboard dismissal and the mobile breakpoint.
+         * @param {ShadowRoot} root Header content.
+         */
+        setupMenu(root) {
+            let dismiss = root.querySelector('#close');
+            let mobile = this.mobile;
+            let menu = this.menu;
+            let signal = this.listeners.signal;
+            menu.onclick = () => {
+                let signedIn = this.header.dataset.signedIn;
+                this.openMenu(menu, signedIn === 'true' || (!signedIn && this.hasAttribute('service')));
             };
-            header.querySelector('[data-profile]').onclick = event => openMenu(event.currentTarget, true);
-            this.showNavigation = () => {
-                if (menu.offsetWidth) return menu.click();
-                const item = header.querySelector('#nav wje-menu-item[manual]');
-                item.scrollIntoView({ block: 'center' });
-                item.focus();
-                item.click();
-            };
-            menu.onclick = () =>
-                openMenu(
-                    menu,
-                    header.dataset.signedIn === 'true' ||
-                        (!header.dataset.signedIn && this.hasAttribute('service'))
-                );
             mobile.addEventListener('wje-sliding-container:beforeOpen', () => {
-                restoreFocus = true;
+                this.restoreFocus = true;
                 menu.setAttribute('aria-expanded', 'true');
-                for (const part of background) part.inert = true;
+                this.background = [this.header, ...document.querySelectorAll('body > :is(main,.skip,idsk-footer):not([inert])')];
+                for (let part of this.background) part.inert = true;
             });
             mobile.addEventListener('wje-sliding-container:open', () => {
                 if (!mobile.contains(root.activeElement) || root.activeElement === mobile) dismiss.focus();
             });
             mobile.addEventListener('wje-sliding-container:beforeClose', () => {
                 menu.setAttribute('aria-expanded', 'false');
-                for (const part of background) part.inert = false;
+                this.restoreBackground();
             });
             mobile.addEventListener('wje-sliding-container:afterClose', () => {
-                profile.hidden = true;
-                if (restoreFocus) opener.focus();
+                this.profile.hidden = true;
+                if (this.restoreFocus) this.opener.focus();
             });
             dismiss.addEventListener('click', () => mobile.close());
             mobile.addEventListener('click', event => {
                 if (event.target.closest('[href]')) {
-                    restoreFocus = false;
+                    this.restoreFocus = false;
                     mobile.close();
                 }
             });
             matchMedia('(max-width: 760px)').addEventListener('change', event => {
                 if (!event.matches) mobile.close();
-            });
-
+            }, { signal });
             document.addEventListener('keydown', event => {
                 if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') mobile.close();
-            });
+            }, { signal });
         }
     }
-);
+
+    WJElement.define('idsk-header', IdskHeader);
+});

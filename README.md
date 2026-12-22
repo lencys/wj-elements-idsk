@@ -111,7 +111,11 @@ For interactive forms, see [the reservation](pages/rezervacia.html) and [its val
 
 ### Using the IDSK elements
 
-Load [WJ Elements](components/wj.js), [the shared shadow helper](components/base.js) and the component scripts with `defer` in the order shown in [index.html](index.html). The [header](components/idsk-header/header.js) includes `idsk-header-bar`. The [footer](components/idsk-footer/footer.js) includes `idsk-feedback-bar`. Each of the eight elements in [components/](components/) has its own `styles.css`, uses an open shadow root and inherits the page’s WJ tokens. Include additional components only where needed.
+Load [WJ Elements](components/wj.js), [the shared CSS and menu helpers](components/base.js) and the component scripts with `defer` in the order shown in [index.html](index.html). The [header](components/idsk-header/header.js) includes `idsk-header-bar`. The [footer](components/idsk-footer/footer.js) includes `idsk-feedback-bar`. Include additional components only where needed.
+
+All eight [IDSK components](components/) extend `WJElement` from the same CDN module as the standard controls. Each component registers with `WJElement.define()`, requests an open shadow root in `setupAttributes()` and returns a fragment from `draw()`. The fragment includes a link to the component’s local `styles.css`, so editing CSS also works when opening the files directly. The page’s WJ tokens cascade into the shadow root. For a small example, see [the notification banner](components/idsk-notification-banner/notification-banner.js).
+
+Use `afterDraw()` for handlers that need the rendered controls and `beforeDisconnect()` to release observers or global listeners. Page scripts can wait for `wjReady` before using component methods. For a newly inserted component, wait for its `updateComplete` promise.
 
 Give `idsk-stepper` one link per step, ending with the summary. Set `current` to the step number, starting at 1. Add `expanded` to open the list. The component renders the WJ accordion, progress bar and step markers in its shadow root. The links keep their native navigation and click handlers.
 
@@ -172,6 +176,10 @@ Some components declare their own defaults on the host. Set the button padding o
 The [report list](pages/podnety.html) includes five sample records and a template for new entries. [The filters](scripts/podnety.js) operate on both. The page creates a local download link for each attachment.
 
 The header labels the demo. Long breadcrumbs wrap on mobile. The examples share one back-to-top button, one feedback bar and one footer.
+
+## Checking component changes
+
+The optional [browser tests](tests/components.test.cjs) verify all eight WJ subclasses, their shadow roots, the stepper links, notification icon and footer layout. With Node.js, Playwright and its Chromium and WebKit browsers installed, run `node --test tests/components.test.cjs`. The tests use the same jsDelivr assets as the demo.
 
 ## Credits
 

@@ -1,38 +1,69 @@
-class IdskErrorSummary extends HTMLElement {
-    constructor() {
-        super();
-        attachIdskShadow(
-            this,
-            `
-            <wje-icon name="alert-triangle" aria-hidden="true"></wje-icon>
-            <div>
-                <h2>Skontrolujte vyplnené údaje</h2>
-                <p>Vyberte chybu a prejdite na pole, ktoré treba opraviť.</p>
-            </div>
-            <ul></ul>`
-        );
-    }
+wjElements.then(({ WJElement }) => {
+    /**
+     * @summary List form validation errors with links to the affected controls.
+     * @augments WJElement
+     * @tag idsk-error-summary
+     */
+    class IdskErrorSummary extends WJElement {
+        className = 'IdskErrorSummary';
 
-    show(problems) {
-        this.hidden = !problems.length;
-        const list = this.shadowRoot.querySelector('ul');
-        list.replaceChildren();
-        if (this.hidden) return;
-        for (const [field, message] of problems) {
-            const item = document.createElement('li');
-            const link = document.createElement('a');
-            link.textContent = message;
-            link.href = '#' + field.id;
-            link.onclick = event => {
-                event.preventDefault();
-                field.scrollIntoView({ block: 'center' });
-                (field.querySelector('wje-radio[checked], wje-radio') || field).focus();
-            };
-            item.append(link);
-            list.append(item);
+        /** @returns {string[]} Attributes that update the rendered component. */
+        static get observedAttributes() {
+            return [];
         }
-        this.focus();
-    }
-}
 
-customElements.define('idsk-error-summary', IdskErrorSummary);
+        /** Let WJElement create the open shadow root. */
+        setupAttributes() {
+            this.isShadowRoot = 'open';
+        }
+
+        /** Create the summary once and retain the list for subsequent form submissions.
+         * @returns {DocumentFragment}
+         */
+        draw() {
+            let fragment = new DocumentFragment();
+            let icon = document.createElement('wje-icon');
+            icon.setAttribute('name', 'alert-triangle');
+            icon.setAttribute('aria-hidden', 'true');
+
+            let intro = document.createElement('div');
+            let title = document.createElement('h2');
+            title.textContent = 'Skontrolujte vyplnené údaje';
+            let description = document.createElement('p');
+            description.textContent = 'Vyberte chybu a prejdite na pole, ktoré treba opraviť.';
+            intro.append(title, description);
+            let list = document.createElement('ul');
+            fragment.append(idskStyle(this), icon, intro, list);
+
+            this.list = list;
+            return fragment;
+        }
+
+        /** List failed checks, or hide the summary after successful validation.
+         * @param {Array<[HTMLElement, string]>} problems Field and validation message pairs.
+         */
+        show(problems) {
+            this.hidden = !problems.length;
+            this.list.replaceChildren();
+            if (this.hidden) return;
+            let fragment = new DocumentFragment();
+            for (let [field, message] of problems) {
+                let item = document.createElement('li');
+                let link = document.createElement('a');
+                link.textContent = message;
+                link.href = '#' + field.id;
+                link.addEventListener('click', event => {
+                    event.preventDefault();
+                    field.scrollIntoView({ block: 'center' });
+                    (field.querySelector('wje-radio[checked], wje-radio') || field).focus();
+                });
+                item.append(link);
+                fragment.append(item);
+            }
+            this.list.append(fragment);
+            this.focus();
+        }
+    }
+
+    WJElement.define('idsk-error-summary', IdskErrorSummary);
+});

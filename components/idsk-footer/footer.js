@@ -1,13 +1,30 @@
-customElements.define(
-    'idsk-footer',
-    class extends HTMLElement {
-        static observedAttributes = ['columns'];
-        connectedCallback() {
-            if (this.shadowRoot) return;
+wjElements.then(({ WJElement }) => {
+    /**
+     * @summary Shared footer with back-to-top, feedback and navigation.
+     * @attribute {number} columns - Number of optional navigation groups to show.
+     * @augments WJElement
+     * @tag idsk-footer
+     */
+    class IdskFooter extends WJElement {
+        className = 'IdskFooter';
+
+        /** @returns {string[]} Attributes that update the rendered component. */
+        static get observedAttributes() {
+            return ['columns'];
+        }
+
+        /** Let WJElement create the open shadow root. */
+        setupAttributes() {
+            this.isShadowRoot = 'open';
+        }
+
+        /** Render the footer markup and its local stylesheet.
+         * @returns {DocumentFragment}
+         */
+        draw() {
             const site = new URL('../', idskBase).href;
-            const root = attachIdskShadow(
-                this,
-                `
+            let template = document.createElement('template');
+            template.innerHTML = `
                 <div class="wrap back-row">
                     <wje-button id="back-top" color="primary">
                         <wje-icon name="arrow-up" slot="start"></wje-icon>
@@ -73,27 +90,50 @@ customElements.define(
                         </div>
                     </div>
                 </footer>
-                `
-            );
-            root.querySelector('#back-top').onclick = () => {
+            `;
+            template.content.prepend(idskStyle(this));
+            return template.content;
+        }
+
+        /** Wire the back-to-top button and apply the initial column count.
+         * @param {ShadowRoot} root Footer content.
+         */
+        afterDraw(root) {
+            this.feedbackBar = root.querySelector('idsk-feedback-bar');
+            this.groups = root.querySelector('.footer-columns');
+            this.links = root.querySelector('nav:last-of-type a');
+            this.firstGroupLink = this.groups.querySelector('a');
+            this.updateColumns();
+            root.querySelector('#back-top').addEventListener('click', () => {
                 document.querySelector('.skip')?.focus({ preventScroll: true });
                 window.scrollTo(0, 0);
-            };
-            this.attributeChangedCallback();
+            });
         }
+
+        /** @returns {HTMLElement} The shared feedback bar for page actions. */
         get feedback() {
-            return this.shadowRoot.querySelector('idsk-feedback-bar');
+            return this.feedbackBar;
         }
+
+        /** Focus the first visible navigation link. */
         focusLinks() {
             this.scrollIntoView();
-            this.shadowRoot.querySelector('nav:not([hidden]) a').focus({ preventScroll: true });
+            let link = this.groups.hidden ? this.links : this.firstGroupLink;
+            link.focus({ preventScroll: true });
         }
+
+        /** Keep any draft feedback when switching the navigation layout. */
         attributeChangedCallback() {
-            if (!this.shadowRoot) return;
-            const nav = this.shadowRoot.querySelector('.footer-columns');
-            const count = Number(this.getAttribute('columns'));
-            nav.hidden = !count;
-            Array.from(nav.children).forEach((group, i) => (group.hidden = i >= count));
+            if (this.groups) this.updateColumns();
+        }
+
+        /** Hide the optional link groups beyond the selected column count. */
+        updateColumns() {
+            let count = Number(this.getAttribute('columns'));
+            this.groups.hidden = !count;
+            Array.from(this.groups.children).forEach((group, i) => (group.hidden = i >= count));
         }
     }
-);
+
+    WJElement.define('idsk-footer', IdskFooter);
+});
