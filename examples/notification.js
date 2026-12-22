@@ -1,18 +1,20 @@
 class IdskNotificationBanner extends HTMLElement {
-    connectedCallback() {
-        if (this.firstElementChild?.matches('wje-toast')) return;
+    static observedAttributes = ['type'];
 
-        const icons = { error: 'alert-triangle', warning: 'alert-octagon', success: 'circle-check' };
-        const icon = icons[this.getAttribute('type')] || 'info-circle';
-        const content = document.createElement('div');
-        content.append(...this.childNodes);
-
-        // Keep the toast inline and the original heading, links and lists in its default slot.
-        this.innerHTML = `
+    constructor() {
+        super();
+        attachIdskShadow(this, ['notification'], `
             <wje-toast open duration="0" headline="">
-                <div><wje-icon name="${icon}" filled aria-hidden="true"></wje-icon></div>
-            </wje-toast>`;
-        this.querySelector('div').append(content);
+                <div class="banner">
+                    <wje-icon name="info-circle" filled aria-hidden="true"></wje-icon>
+                    <div class="content"><slot></slot></div>
+                </div>
+            </wje-toast>`);
+    }
+
+    attributeChangedCallback(name, previous, type) {
+        const icons = { error: 'alert-triangle', warning: 'alert-octagon', success: 'circle-check' };
+        this.shadowRoot.querySelector('wje-icon').setAttribute('name', icons[type] || 'info-circle');
     }
 }
 

@@ -503,7 +503,7 @@
             html: `
                 <form class="demo-form" autocomplete="off" novalidate>
                     <p>Skontrolujte prázdny formulár. Odkazy v súhrne vás presunú priamo na polia, ktoré treba doplniť.</p>
-                    <idsk-error-summary class="errors" role="alert" hidden tabindex="-1"></idsk-error-summary>
+                    <idsk-error-summary role="alert" hidden tabindex="-1"></idsk-error-summary>
                     <wje-input variant="standard" id="issue-title" name="title" label="Čo treba opraviť?" required
                         placeholder="Nesvieti lampa" message-valuemissing="Napíšte, čo treba opraviť."></wje-input>
                     <wje-input variant="standard" id="issue-place" name="place" label="Kde je porucha?" required
@@ -696,7 +696,7 @@
             }
         },
         '1.14': {
-            uses: 'idsk-notification-banner, wje-toast, wje-icon',
+            uses: 'idsk-notification-banner',
             html: `
                 <div class="demo-stack city-notices">
                     ${[messages[3], messages[0], messages[1], messages[2]].map(([kind, , title, text, page, label]) => `
@@ -714,9 +714,7 @@
                 <wje-button color="primary" fill="link" data-edit>Vyskúšať hodnotenie znova</wje-button>`,
             setup(root) {
                 root.querySelector('[data-edit]').onclick = () => {
-                    const bar = document.querySelector('#feedback');
-                    bar.reset();
-                    bar.querySelector('[data-yes]').focus();
+                    document.querySelector('#feedback').reset({ focus: true });
                 };
             }
         },

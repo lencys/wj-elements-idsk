@@ -22,9 +22,6 @@
 [data-theme="idsk"] #drawer-search wje-button { margin-left: -2px; min-height: 41px; }
 
 /* Repeated fields, visit form and summary */
-#example idsk-title-fields { gap: var(--wje-spacing-large); }
-#example .title-input { align-items: end; gap: 5px 20px; }
-.title-input wje-select { width: min(100%, 400px); }
 #example[data-page="3.02"] .demo-form { max-width: 740px; }
 #example[data-page="3.02"] wje-input { max-width: 400px; }
 #example .visit-form { padding-block: 40px; gap: var(--wje-spacing-2x-large); }
@@ -32,7 +29,6 @@
 #example .visit-form .lead { text-wrap: wrap; }
 #example .visit-form .mandatory { padding-block: 8px; }
 #example .visit-form .pattern-options > * + * { margin-top: 0; }
-#example .visit-form idsk-notification-banner p, #example[data-page="3.05"] idsk-notification-banner p { max-width: 740px; }
 #example .visit-form .visit-actions wje-button::part(native) { min-height: 49px; }
 #example .visit-form .visit-actions wje-button[fill="outline"]::part(native):not(:hover) { text-decoration: none; }
 #example .visit-form .lead, #example .demo-form .lead { margin: 0; }
@@ -115,6 +111,7 @@
 #example .result-actions wje-button:not([fill="link"])::part(native) { text-decoration: none; }
 #example .result-actions wje-button:not([fill="link"])::part(native):hover { text-decoration: underline; }
 #example .visit-result h1 span { white-space: nowrap; }
+#example[data-page="3.04"] .visit-result ul > li { padding-left: 0; line-height: inherit; }
 /* The service frame changes its recommended actions on small screens. */
 body:not([data-service]) #example .service-tip { display: none; }
 @media (min-width: 730px) {
@@ -187,6 +184,5 @@ body:not([data-service]) #example .service-tip { display: none; }
     #example .visit-contact { flex-direction: column; align-items: start; }
     #example .visit-contact wje-img { align-self: center; }
     #example .visit-contact wje-button { width: 100%; }
-    #example .title-input { flex-direction: column; align-items: start; }
     [data-theme="idsk"] #example :is(.visit-form h1, .example-heading h1) { font-size: 1.5rem; line-height: 2.1875rem; }
 }

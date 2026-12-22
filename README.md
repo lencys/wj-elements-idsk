@@ -35,7 +35,7 @@ Remove this one line from [index.html](index.html) to drop the optional notes fr
 
 [Desktop 404](docs/404.png) · [Mobile 404](docs/404-mobile.png) · [Desktop 404 without notes](docs/404-clean.png)
 
-[The information banner](examples/notification.js) uses an inline `wje-toast` with `open` and `duration="0"` so its recommendations stay visible. [The feedback bar](examples/feedback.js) combines WJ buttons and a text area. Try **Áno**, **Nie** or **Oznámte chybu**. The answers stay in this example. The shared [header](page.js) labels the fictional site and offers language choices for its information bar.
+[The information banner](examples/notification.js) uses an inline `wje-toast` with `open` and `duration="0"` so its recommendations stay visible. [The feedback bar](examples/feedback.js) combines WJ buttons and a text area. Try **Áno**, **Nie** or **Oznámte chybu**. The answers stay in this example. The shared [header](examples/header-bar.js) labels the fictional site and offers language choices for its information bar.
 
 ## Find a service
 
@@ -62,7 +62,8 @@ The [desktop menu](docs/menu.png) uses `wje-menu variant="megamenu"`. Each dropd
 
 - [light.css](light.css) adapts the WJ Elements 0.13.1 light theme. Edit colors, typography, spacing, responsive sizes and component defaults here. This local file replaces the CDN light theme.
 - [styles.css](styles.css) applies these tokens to the document, headings, links and page layout.
-- [custom.css](custom.css) sets scoped tokens for the town components and WJ variants. The CSS files in `examples/` handle individual layouts and interactions.
+- [element-controls.css](examples/element-controls.css) applies the same WJ button and field rules to the document and to the IDSK components that use them.
+- [custom.css](custom.css) sets scoped tokens for WJ variants on the page. Each custom element loads its own layout and interaction styles inside its shadow root.
 
 Open [Štýly a ikony](index.html#styly) to inspect the seven color scales, token values, samples and icons. [The guide](examples/styles.js) reads CSS values from the page and the relevant components. Resize the window to see the responsive values change.
 
@@ -79,8 +80,8 @@ For example, the primary button uses the theme color and a few host-specific set
     --wje-button-border-radius: var(--wje-border-radius-medium);
 }
 
-/* custom.css */
-[data-theme="idsk"] wje-button {
+/* examples/element-controls.css */
+:is([data-theme="idsk"], :host) wje-button {
     --wje-font-size: var(--wje-font-size-medium);
     --wje-button-font-weight: var(--wje-font-weight-bold);
     --wje-button-line-height: 24px;
@@ -93,10 +94,26 @@ For example, the primary button uses the theme color and a few host-specific set
 
 [The catalogue](examples/catalog.js) mounts one example at a time. Its plain scripts register examples for [controls](examples/controls.js), [other components](examples/components.js), [patterns](examples/patterns.js) and [templates](examples/templates.js). The corresponding CSS files sit next to the scripts. A fragment such as `#idsk-3-09` works from a ZIP and on GitHub Pages. Unknown fragments display a sample 404 view. A static host still determines the HTTP status.
 
-[Two small custom elements](examples/idsk-elements.js) combine the existing WJ controls in the light DOM. Use `idsk-title-fields` with `position="pred"` or `position="za"` for repeatable [titles before or after a name](https://lencys.github.io/wj-elements-idsk/#idsk-3-02). Read its `value` array. The [error summary](https://lencys.github.io/wj-elements-idsk/#idsk-1-10) takes field and message pairs and moves focus back to the selected field.
+### Using the IDSK elements
+
+Load [idsk-elements.js](examples/idsk-elements.js) before the scripts for the [header bar](examples/header-bar.js), [feedback bar](examples/feedback.js) and [notification banner](examples/notification.js). It registers the error summary and title fields and resolves the local styles relative to the script URL. All five elements use open shadow roots and inherit the WJ tokens from the page.
+
+Use the default slot of `idsk-notification-banner` for the heading, description and optional link or list. The component renders the persistent WJ toast and icon internally. Set `type` to `info`, `success`, `warning` or `error`.
 
 ```html
-<idsk-error-summary class="errors" role="alert" hidden tabindex="-1"></idsk-error-summary>
+<idsk-notification-banner type="success">
+    <h2>Rezerváciu sme prijali</h2>
+    <p>Príďte päť minút pred termínom.</p>
+    <a href="#kontakt">Kontakt na mestský úrad</a>
+</idsk-notification-banner>
+```
+
+Open the feedback form with `showReport()`. Use `reset()` to restore the initial state or `reset({ focus: true })` to focus the first response.
+
+Use `idsk-title-fields` with `position="pred"` or `position="za"` for repeatable [titles before or after a name](https://lencys.github.io/wj-elements-idsk/#idsk-3-02). Read its `value` array. The [error summary](https://lencys.github.io/wj-elements-idsk/#idsk-1-10) takes field and message pairs and moves focus back to the selected field.
+
+```html
+<idsk-error-summary role="alert" hidden tabindex="-1"></idsk-error-summary>
 <wje-input id="street" variant="standard" label="Ulica" required></wje-input>
 ```
 
@@ -106,7 +123,7 @@ const errors = document.querySelector('idsk-error-summary');
 errors.show(street.value.trim() ? [] : [[street, 'Zadajte ulicu.']]);
 ```
 
-Some components declare their own defaults on the host. Set the button padding on `wje-button` and the accordion variables on `wje-accordion-item`. The WJ bundle stays unchanged. The theme uses public `::part()` selectors for details such as the focus target and card sizing. It never writes into Shadow DOM.
+Some components declare their own defaults on the host. Set the button padding on `wje-button` and the accordion variables on `wje-accordion-item`. The WJ bundle stays unchanged. The theme uses public `::part()` selectors for details such as the focus target and card sizing. The IDSK elements manage their own shadow roots and use the public WJ APIs.
 
 ## What the token API covers
 

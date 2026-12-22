@@ -1,13 +1,19 @@
-idsk-notification-banner {
-    display: block;
+:host {
     width: 100%;
     text-align: left;
+    --wje-icon-color: var(--wje-color-primary-9);
+    --wje-icon-size: 25px;
 }
-idsk-notification-banner > wje-toast {
+:host([type="error"]) { --wje-icon-color: var(--wje-color-danger-9); }
+:host([type="warning"]) { --wje-icon-color: var(--wje-color-warning-9); --wje-icon-size: 24px; }
+:host([type="success"]) { --wje-icon-color: var(--wje-color-success-9); }
+wje-toast {
+    --wje-toast-stack-z: auto;
+    --wje-toast-stack-layout-duration: 0s;
     width: 100%;
     margin: 0;
 }
-idsk-notification-banner > wje-toast::part(native) {
+wje-toast::part(native) {
     display: grid;
     padding: 18px 28px 18px 25px;
     border: 2px solid var(--wje-icon-color);
@@ -16,24 +22,26 @@ idsk-notification-banner > wje-toast::part(native) {
     background: var(--wje-color-white);
     color: var(--wje-color-contrast-11);
 }
-idsk-notification-banner > wje-toast > div {
+.banner {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
     align-items: center;
     gap: var(--wje-spacing-large);
     font: var(--wje-font-size)/var(--wje-line-height-normal) var(--wje-font-family);
 }
-idsk-notification-banner > wje-toast > div > div { display: grid; justify-items: start; gap: 10px; }
-[data-theme="idsk"] idsk-notification-banner h2 {
+.content { display: grid; justify-items: start; gap: 10px; }
+/* Page rules take precedence on slotted content. Keep the IDSK heading and link metrics. */
+::slotted(h2) {
     margin: 0;
-    font: var(--wje-font-weight-bold) var(--wje-font-size-x-large)/var(--wje-line-height-loose) var(--wje-font-family);
+    font: var(--wje-font-weight-bold) var(--wje-font-size-x-large)/var(--wje-line-height-loose) var(--wje-font-family) !important;
+    letter-spacing: 0 !important;
 }
-idsk-notification-banner ul { padding-left: 1.5em; }
-idsk-notification-banner li { padding-left: 0; line-height: inherit; }
-idsk-notification-banner a { font-weight: var(--wje-font-weight-normal); }
-[data-theme="idsk"] idsk-notification-banner a:hover { color: var(--wje-color-primary-10); }
+::slotted(p) { max-width: 740px; }
+::slotted(ul) { padding-left: 1.5em; }
+::slotted(a) { font-weight: var(--wje-font-weight-normal) !important; }
+::slotted(a:hover) { color: var(--wje-color-primary-10) !important; }
 
 @media (max-width: 729px) {
-    idsk-notification-banner > wje-toast > div { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-    [data-theme="idsk"] idsk-notification-banner h2 { letter-spacing: .5px; }
+    .banner { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    ::slotted(h2) { letter-spacing: .5px !important; }
 }

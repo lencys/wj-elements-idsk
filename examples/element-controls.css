@@ -1,0 +1,212 @@
+/* Keep button typography local so nested controls retain their own metrics. */
+:is([data-theme="idsk"], :host) wje-button {
+    --wje-button-font-weight: var(--wje-font-weight-bold);
+    --wje-button-line-height: 24px;
+    --wje-font-size: var(--wje-font-size-medium);
+    --wje-padding-start: var(--wje-spacing-small);
+    --wje-padding-end: var(--wje-spacing-small);
+    --wje-padding-top: var(--wje-spacing-x-small);
+    --wje-padding-bottom: var(--wje-spacing-x-small);
+}
+:is([data-theme="idsk"], :host) wje-button[fill] {
+    --wje-color-primary-1: var(--wje-color-white);
+    --wje-color-primary-9: var(--wje-color-primary-10);
+    --wje-button-border-width: 2px;
+}
+@media (hover: hover) {
+    :is([data-theme="idsk"], :host) wje-button:not([disabled])::part(native):hover {
+        transition: none;
+        box-shadow: 0 0 0 5px var(--wje-color-contrast-7);
+        text-decoration: underline 2px;
+        text-decoration-skip-ink: none;
+    }
+    :is([data-theme="idsk"], :host) wje-button[fill="link"]::part(native):hover {
+        text-decoration-thickness: 3px;
+    }
+}
+:is([data-theme="idsk"], :host) wje-button::part(native) { white-space: normal; }
+:is([data-theme="idsk"], :host) wje-button::part(native):focus-visible {
+    outline: var(--wje-input-focus-outline);
+    outline-offset: var(--wje-input-focus-outline-offset);
+}
+:is([data-theme="idsk"], :host) wje-button[color="danger"][fill] { --wje-color-danger-1: var(--wje-color-white); }
+:is([data-theme="idsk"], :host) wje-button[color="success"][fill] { --wje-color-success-1: var(--wje-color-white); }
+:is([data-theme="idsk"], :host) wje-button[fill="link"]::part(native) { text-decoration: underline; text-underline-offset: .15em; }
+:is([data-theme="idsk"], :host) wje-button[fill]:not([disabled])::part(native):active { background: var(--wje-color-primary-2); }
+:is([data-theme="idsk"], :host) wje-button[color="danger"][fill]::part(native):active { background: var(--wje-color-danger-2); }
+:is([data-theme="idsk"], :host) wje-button[color="success"][fill]::part(native):active { background: var(--wje-color-success-2); }
+:is([data-theme="idsk"], :host) wje-select[required]::part(label)::after {
+    color: var(--wje-input-color-invalid);
+    content: var(--wje-input-required-label-symbol);
+}
+:is([data-theme="idsk"], :host) wje-input::part(input) { letter-spacing: .5px; }
+:is([data-theme="idsk"], :host) wje-input::part(input)::placeholder { color: var(--wje-color-contrast-7); opacity: 1; }
+:is([data-theme="idsk"], :host) :is(wje-select, wje-input)[disabled]::part(label),
+:is([data-theme="idsk"], :host) wje-input[disabled]::part(input),
+:is([data-theme="idsk"], :host) wje-select[disabled]::part(input-wrapper),
+:is([data-theme="idsk"], :host) wje-select[disabled]::part(selected-text) {
+    opacity: 1;
+    color: var(--wje-border-color);
+    border-color: var(--wje-border-color);
+}
+:is([data-theme="idsk"], :host) wje-select::part(input-wrapper) {
+    border-radius: var(--wje-select-border-radius);
+    padding-inline: calc(var(--wje-input-padding-inline) - var(--wje-select-border-width));
+    --wje-icon-size: 20px;
+}
+/* WJ 0.13.1 fixes selected-text at 14px !important. Match Source Sans 3 cap height at 19/16px. */
+:is([data-theme="idsk"], :host) wje-select::part(selected-text) {
+    font-size-adjust: cap-height calc(.66 * 19 / 14);
+    letter-spacing: .5px;
+}
+@media (max-width: 729px) {
+    :is([data-theme="idsk"], :host) wje-select::part(selected-text) { font-size-adjust: cap-height calc(.66 * 16 / 14); }
+}
+:is([data-theme="idsk"], :host) wje-select:not([disabled])::part(selected-text)::before { color: var(--wje-color-contrast-7); }
+:is([data-theme="idsk"], :host) wje-select::part(options-wrapper) {
+    border-width: var(--wje-select-border-width);
+    box-shadow: var(--wje-shadow-2x-large);
+}
+:is([data-theme="idsk"], :host) wje-select > wje-option {
+    color: var(--wje-color-primary-10);
+    font-size: var(--wje-font-size-medium);
+    line-height: 1.5rem;
+    --wje-option-padding-top: var(--wje-spacing-small);
+    --wje-option-padding-bottom: var(--wje-spacing-small);
+}
+:is([data-theme="idsk"], :host) wje-select > wje-option[disabled] {
+    color: var(--wje-border-color);
+    opacity: 1;
+    background: var(--wje-color-white);
+}
+:is([data-theme="idsk"], :host) wje-select:not([multiple]) > wje-option::part(native) { padding-inline: 18px; }
+:is([data-theme="idsk"], :host) wje-select:not([multiple]) > wje-option::part(check) { display: none; }
+:is([data-theme="idsk"], :host) wje-select:not([multiple]) > wje-option[selected]::part(native) {
+    background: var(--wje-color-primary-2);
+}
+:is([data-theme="idsk"], :host) wje-select:not([multiple]) > wje-option[selected]::part(native)::before {
+    content: "";
+    position: absolute;
+    inset: 5px auto 5px 5px;
+    width: 3px;
+    background: currentColor;
+}
+:is([data-theme="idsk"], :host) wje-select > wje-option:focus-visible::part(native) { outline: 3px solid currentColor; outline-offset: -3px; }
+:is([data-theme="idsk"], :host) wje-textarea::part(input) {
+    letter-spacing: .5px;
+    font-size: var(--wje-font-size);
+    line-height: var(--wje-line-height-normal);
+    resize: vertical;
+}
+/* WJ 0.13.1 puts the counter after the error slot. Keep it in the bottom
+   of the resizable wrapper, outside the scrolling text. */
+:is([data-theme="idsk"], :host) wje-textarea[counter] {
+    --wje-textarea-padding: 8px calc(var(--wje-input-padding-inline) - var(--wje-textarea-border-width)) 0;
+    display: flex;
+    flex-direction: column-reverse;
+    isolation: isolate;
+    box-sizing: border-box;
+    padding: 0 27px var(--wje-spacing-2x-small) 0;
+    text-align: end;
+    color: var(--wje-color-contrast-7);
+    font-size: var(--wje-font-size-medium);
+    line-height: 1.5rem;
+}
+:is([data-theme="idsk"], :host) wje-textarea[counter]::part(native) { display: contents; }
+:is([data-theme="idsk"], :host) wje-textarea[counter]::part(label) {
+    order: 2;
+    color: var(--wje-textarea-color);
+    text-align: start;
+    letter-spacing: .5px;
+}
+:is([data-theme="idsk"], :host) wje-textarea[counter]::part(wrapper) {
+    order: 1;
+    z-index: -1;
+    background: var(--wje-textarea-background-color);
+    width: calc(100% + 27px);
+    min-height: 100px;
+    margin-bottom: calc(-1lh - var(--wje-spacing-2x-small));
+    padding-bottom: calc(1lh + var(--wje-spacing-2x-small) - var(--wje-textarea-border-width));
+    overflow: hidden;
+    resize: vertical;
+    text-align: start;
+}
+/* Keep the browser's resize target under the six IDSK grip marks. */
+:is([data-theme="idsk"], :host) wje-textarea[counter]::before {
+    content: "";
+    order: 1;
+    align-self: flex-end;
+    position: relative;
+    margin: -2.4px -22px 0 0;
+    top: 1lh;
+    width: 2.4px;
+    height: 2.4px;
+    background: currentColor;
+    box-shadow: -4.8px 0, -9.6px 0, 0 -4.8px, -4.8px -4.8px, 0 -9.6px,
+        0 0 0 12px var(--wje-textarea-background-color);
+    clip-path: inset(-12px -3px -3px -12px);
+    pointer-events: none;
+}
+:is([data-theme="idsk"], :host) wje-textarea[counter]::part(input) {
+    height: 100%;
+    resize: none;
+}
+:is([data-theme="idsk"], :host) wje-textarea[counter][invalid] { padding-block-end: 0; }
+:is([data-theme="idsk"], :host) wje-textarea[counter] [slot="error"] {
+    /* The standard error slot already adds .25rem on both sides. */
+    margin-block: calc(2 * var(--wje-spacing-2x-small) - .25rem) -.25rem;
+    text-align: start;
+    font-size: var(--wje-font-size);
+    line-height: var(--wje-line-height-normal);
+    letter-spacing: .5px;
+}
+:is([data-theme="idsk"], :host) wje-textarea[disabled][counter] {
+    --wje-textarea-color: var(--wje-border-color);
+    color: var(--wje-border-color);
+}
+:is([data-theme="idsk"], :host) wje-textarea[disabled]::part(wrapper) { resize: none; }
+@media (max-width: 729px) {
+    :is([data-theme="idsk"], :host) wje-textarea[counter] {
+        font-size: .875rem;
+        line-height: 1.25rem;
+        letter-spacing: .15px;
+    }
+    :is([data-theme="idsk"], :host) wje-textarea[counter]::part(wrapper) { min-height: 110px; }
+}
+@media (hover: hover) {
+    :is([data-theme="idsk"], :host) wje-input:not([disabled])::part(input):hover,
+    :is([data-theme="idsk"], :host) wje-textarea:not([disabled])::part(wrapper):hover,
+    :is([data-theme="idsk"], :host) :is(wje-radio, wje-checkbox):not([disabled]):hover::after {
+        box-shadow: 0 0 0 5px var(--wje-color-contrast-7);
+    }
+    :is([data-theme="idsk"], :host) wje-select:not([disabled])::part(input-wrapper):hover {
+        box-shadow: 0 0 0 var(--wje-select-border-width) var(--wje-select-border-color),
+            0 0 0 calc(5px + var(--wje-select-border-width)) var(--wje-color-contrast-7);
+    }
+    :is([data-theme="idsk"], :host) wje-option:hover {
+        --wje-option-highlighted: var(--wje-color-contrast-2);
+        text-decoration: underline 2px;
+        text-decoration-skip-ink: none;
+    }
+}
+:is([data-theme="idsk"], :host) wje-textarea::part(wrapper):focus-within,
+:is([data-theme="idsk"], :host) :is(wje-radio, wje-checkbox):focus-within::after,
+:is([data-theme="idsk"], :host) wje-file-upload::part(upload-button):focus-within {
+    outline: var(--wje-input-focus-outline);
+    outline-offset: var(--wje-input-focus-outline-offset);
+}
+:is([data-theme="idsk"], :host) wje-select:is(:focus-within, [aria-expanded="true"])::part(input-wrapper) {
+    outline: var(--wje-input-focus-outline);
+    outline-offset: calc(var(--wje-select-border-width) + 2px);
+}
+:is([data-theme="idsk"], :host) :is(wje-textarea, wje-select)[disabled] {
+    --wje-textarea-border-color: var(--wje-border-color);
+    --wje-select-border-color: var(--wje-border-color);
+}
+:is([data-theme="idsk"], :host) :is(wje-input, wje-textarea, wje-select)[invalid] {
+    --wje-input-border-color: var(--wje-input-color-invalid);
+    --wje-input-border-color-focus: var(--wje-input-color-invalid);
+    --wje-textarea-border-color-focus: var(--wje-input-color-invalid);
+    --wje-select-border-color: var(--wje-input-color-invalid);
+    --wje-textarea-border-color: var(--wje-input-color-invalid);
+}

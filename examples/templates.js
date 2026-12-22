@@ -43,10 +43,10 @@
             uses: 'idsk-title-fields, wje-select, wje-option, wje-input, wje-button',
             html: `<form class="demo-form" autocomplete="off">
                 <p class="lead">Ak používate viac titulov, vyberte každý z nich v samostatnom poli. Použite vymyslené meno.</p>
-                <idsk-title-fields class="demo-stack" position="pred"></idsk-title-fields>
+                <idsk-title-fields position="pred"></idsk-title-fields>
                 <wje-input variant="standard" label="Meno" name="first" value="Jana"></wje-input>
                 <wje-input variant="standard" label="Priezvisko" name="last" value="Lipová"></wje-input>
-                <idsk-title-fields class="demo-stack" position="za"></idsk-title-fields>
+                <idsk-title-fields position="za"></idsk-title-fields>
                 <div class="pattern-navigation">
                     <wje-button color="primary" fill="outline" href="#sablony"><wje-icon name="arrow-left" slot="start"></wje-icon>Späť</wje-button>
                     <wje-button color="primary" type="submit">Zobraziť celé meno</wje-button>
@@ -57,7 +57,7 @@
                 const form = root.querySelector('form');
                 const status = root.querySelector('[role="status"]');
                 const [before, after] = root.querySelectorAll('idsk-title-fields');
-                for (const event of ['change', 'wje-select:change', 'wje-input:input']) {
+                for (const event of ['change', 'wje-input:input']) {
                     form.addEventListener(event, () => status.textContent = '');
                 }
                 form.onsubmit = event => {
@@ -103,7 +103,7 @@
         },
         '3.04': {
             full: true,
-            uses: 'idsk-notification-banner, wje-toast, wje-icon, wje-button',
+            uses: 'idsk-notification-banner, wje-icon, wje-button',
             html: `<section class="wrap visit-result">
                 <wje-icon class="result-icon" name="x" aria-hidden="true"></wje-icon>
                 <h1 tabindex="-1">Stránka sa nenašla <span>(Chyba 404)</span></h1>
@@ -195,7 +195,7 @@
                 </div>
                 ${mandatory}
                 ${notice('Skúšobná rezervácia', '<p>Použite vymyslené údaje. Rezerváciu si môžete vyskúšať vrátane kontroly a odoslania. Údaje zostanú v tejto karte do obnovenia stránky.</p><a href="#hodiny">Úradné hodiny</a>')}
-                <idsk-error-summary class="errors" role="alert" hidden tabindex="-1"></idsk-error-summary>
+                <idsk-error-summary role="alert" hidden tabindex="-1"></idsk-error-summary>
                 <wje-radio-group id="visit-time" name="time" required label="Kedy chcete prísť?" message-valuemissing="Vyberte termín návštevy.">
                     ${Object.entries(timeSlots).map(([key,label]) => `<wje-radio value="${key}">${label}</wje-radio>`).join('')}
                 </wje-radio-group>
@@ -235,7 +235,7 @@
                 }
                 form.onsubmit = event => {
                     event.preventDefault();
-                    const errors = form.querySelector('.errors');
+                    const errors = form.querySelector('idsk-error-summary');
                     const problems = [];
                     if (!fields.time.checkValidity()) problems.push([fields.time, 'Vyberte termín návštevy.']);
                     if (!fields.person.checkValidity() || !fields.person.value.trim()) problems.push([fields.person, 'Zadajte meno a priezvisko.']);

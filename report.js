@@ -1,5 +1,5 @@
 const reportForm = document.querySelector('#report');
-const errors = reportForm.querySelector('.errors');
+const errors = reportForm.querySelector('idsk-error-summary');
 const fields = [...reportForm.querySelectorAll('[required]')];
 const attachment = reportForm.querySelector('wje-file-upload');
 const fileError = reportForm.querySelector('#file-error');

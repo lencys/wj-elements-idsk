@@ -1,0 +1,10 @@
+:host { display: block; font-family: var(--wje-font-family); letter-spacing: .5px; }
+:host([hidden]), [hidden] { display: none !important; }
+h1, h2, h3, p, ul { margin: 0; color: inherit; }
+a { color: var(--wje-color-primary-10); text-underline-offset: .12em; }
+a:hover { color: var(--wje-color-primary-9); text-decoration-thickness: 2px; }
+a:focus-visible { outline: var(--wje-input-focus-outline); outline-offset: var(--wje-input-focus-outline-offset); }
+.wrap { width: min(1120px, 100% - 60px); margin-inline: auto; }
+@media (max-width: 760px) {
+    .wrap { width: calc(100% - 30px); }
+}

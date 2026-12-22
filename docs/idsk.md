@@ -20,9 +20,11 @@ Uvedené úpravy sú návrhy pre ďalšiu verziu. Predvolené hodnoty WJ by mali
 - [light.css](../light.css) obsahuje farby, písmo, rozostupy a predvolené tokeny komponentov WJ Elements. [styles.css](../styles.css) upravuje HTML a rozloženie stránky. [custom.css](../custom.css) nastavuje tokeny pre konkrétne komponenty a ich varianty. [Štýly a ikony](../index.html#styly) zobrazujú aktuálne hodnoty vrátane všetkých siedmich farebných stupníc.
 - Základné farby pochádzajú z IDSK 3.2.0. Medzistupne v `light.css` sme pre túto šablónu vypočítali lineárnou interpoláciou v priestore OKLab. Stupnice Primary a Complete používajú rovnakých šesť modrých odtieňov na rôznych pozíciách. Info kombinuje na každom stupni 85 % farby Contrast a 15 % farby Primary.
 - V hlavnej navigácii má sivý obrys pri ukázaní myšou 5 px a farbu `#757575`. Oranžový fokus má 3 px, farbu `#d96e00` a posun 2 px. Pri súčasnom stave ostáva viditeľná sivá aj oranžová. Otvorená položka má modrú spodnú čiaru. V podmenu má položka modrý vnútorný obrys a podčiarknutie. Chybné pole si ponechá červený okraj `#c3112b` aj pri fokuse.
+- Päť vlastných prvkov `idsk-*` používa otvorený Shadow DOM. Každý načíta vlastný štýl a dedí tokeny z `light.css`. Dokument a prvky s tlačidlami alebo formulármi zdieľajú [štýly ovládacích prvkov](../examples/element-controls.css).
+- Do [informačnej lišty](../examples/notification.js) stačí vložiť nadpis, text a voliteľný odkaz alebo zoznam. Atribút `type` určuje stav. Ikonu a trvalo otvorený `wje-toast` vytvára komponent vo svojom Shadow DOM.
 - `idsk-error-summary` prijíma zoznam dvojíc poľa a správy. Zameria súhrn a každý odkaz presunie fokus na neplatný prvok. Používa ho podnet aj rezervácia.
 - `idsk-title-fields` spája `wje-select` a `wje-button`. Atribút `position` vyberie tituly pred menom alebo za ním. Obe vlastné značky sú v `examples/idsk-elements.js`.
-- Krokovník skladá ukazovateľ priebehu, akordeón a odkazy. Informačné lišty skladajú trvalo otvorený `wje-toast` s ikonou, nadpisom a obsahom. Oznamovacia lišta používa kartu. Tabuľka používa sémantické HTML a ovládanie WJ. Rozloženie sekcií zabezpečuje CSS.
+- Krokovník skladá ukazovateľ priebehu, akordeón a odkazy. Oznamovacia lišta používa kartu. Tabuľka používa sémantické HTML a ovládanie WJ. Rozloženie sekcií zabezpečuje CSS.
 - Ilustrácie a texty sú mestské. Štátny znak v hlavičke aj päte pochádza z predlohy IDSK. Ide o neoficiálnu ukážku. Identita, e-mail, podnety, súhlasy, rezervácia aj zmena zastupovania sú simulované. Fotografie zostanú v prehliadači.
 
 ## Spoločná hlavička a päta
