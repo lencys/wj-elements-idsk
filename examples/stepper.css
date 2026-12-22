@@ -16,13 +16,16 @@ wje-accordion-item::part(toggle) { display: none; }
 wje-accordion-item::part(headline) {
     display: block;
     padding: 0;
-    border: 0;
+    border: var(--wje-border-width) solid var(--wje-accordion-border);
     background: var(--wje-accordion-background);
     border-radius: var(--wje-accordion-border-radius);
-    outline: 1px solid var(--wje-border-color);
-    outline-offset: -1px;
+    outline: none;
 }
-wje-accordion-item.expanded::part(headline) { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+wje-accordion-item.expanded::part(headline) {
+    border-bottom: 0;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+}
 wje-accordion-item::part(headline):focus-visible::after {
     content: "";
     position: absolute;
@@ -39,23 +42,43 @@ wje-accordion-item::part(headline):focus-visible::after {
     display: flex;
     align-items: center;
     gap: var(--wje-spacing-large);
-    padding-right: 20px;
+    /* The button sits flush with the outside of the header border. */
+    margin: calc(-1 * var(--wje-border-width));
+    padding-right: var(--wje-spacing-large);
     font: inherit;
     font-weight: var(--wje-font-weight-normal);
     letter-spacing: .5px;
 }
+.expanded [slot="headline"] { margin-bottom: 0; }
+[slot="headline"] > span { display: flex; gap: 10px; line-height: var(--wje-line-height-normal); }
 wje-icon { --wje-icon-size: 24px; }
 [slot="headline"] wje-icon {
+    --wje-icon-size: 22px;
     display: grid;
     place-items: center;
+    flex: none;
     width: 45px;
     height: 45px;
     color: var(--wje-color-primary-10);
+    background: var(--wje-color-white);
     border: 2px solid currentColor;
-    border-radius: var(--wje-border-radius-medium);
+    border-radius: var(--wje-border-radius-medium) 0 0 var(--wje-border-radius-medium);
 }
-[slot="headline"] wje-icon::part(svg) { width: var(--wje-icon-size); height: var(--wje-icon-size); }
-.expanded [slot="headline"] wje-icon { transform: rotate(180deg); background: var(--wje-color-primary-2); }
+[slot="headline"] wje-icon::part(svg) {
+    width: var(--wje-icon-size);
+    height: var(--wje-icon-size);
+    stroke-width: 2.25;
+    stroke-linecap: butt;
+    stroke-linejoin: miter;
+}
+.expanded [slot="headline"] wje-icon {
+    background: var(--wje-color-primary-2);
+    border-bottom-left-radius: 0;
+    /* Keep the chevron centred. The panel supplies the single dividing line. */
+    border-bottom: 0;
+    padding-bottom: 2px;
+}
+.expanded [slot="headline"] wje-icon::part(svg) { transform: rotate(180deg); }
 wje-progress-bar {
     --wje-progress-bar-background-color: var(--wje-color-white);
     --wje-progress-bar-color: var(--wje-color-primary-10);
@@ -116,5 +139,6 @@ li:last-child ::slotted(a) { min-height: 58px; }
 }
 @media (max-width: 760px) {
     [slot="headline"] { gap: 15px; }
+    [slot="headline"] > span { gap: var(--wje-spacing-2x-small); }
     [slot="headline"] wje-icon { height: 37px; }
 }

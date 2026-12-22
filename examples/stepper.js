@@ -8,7 +8,7 @@ class IdskStepper extends HTMLElement {
                 <wje-accordion-item>
                     <span slot="headline">
                         <wje-icon name="chevron-down" aria-hidden="true"></wje-icon>
-                        <span></span>
+                        <span>Krok <span></span></span>
                         <wje-progress-bar aria-label="Priebeh formulára" stroke="10" linecap="round" progress="0"></wje-progress-bar>
                     </span>
                     <nav slot="content" aria-label="Kroky formulára">
@@ -74,7 +74,7 @@ class IdskStepper extends HTMLElement {
         const count = this.links.length;
         const requested = parseInt(this.getAttribute('current'), 10) || 1;
         const current = Math.min(count, Math.max(1, requested));
-        this.shadowRoot.querySelector('[slot="headline"] span').textContent = `Krok ${current}/${count}`;
+        this.shadowRoot.querySelector('[slot="headline"] span span').textContent = `${current}/${count}`;
         const progress = count ? Math.round(100 * current / count) : 0;
         this.shadowRoot.querySelector('wje-progress-bar').setAttribute('progress', progress);
 
