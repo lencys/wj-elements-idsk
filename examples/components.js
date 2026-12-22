@@ -301,12 +301,12 @@
             }
         },
         '1.23': {
-            uses: 'wje-tab-group, wje-tab, wje-tab-panel',
-            gap: 'Pri nedostatku miesta WJ presunie ďalšie záložky do menu s tromi bodkami. IDSK má rozbaľovaciu záložku s názvom a šípkou.',
+            uses: 'wje-tab-group, wje-tab, wje-tab-panel, wje-icon',
             html: `
                 <div class="demo-stack">
                     <h2>Klientske centrum</h2>
                     <wje-tab-group variant="top" aria-label="Informácie o klientskom centre">
+                        <span slot="more-trigger">Ďalšie <wje-icon name="chevron-down" aria-hidden="true"></wje-icon></span>
                         <wje-tab slot="nav" panel="visit" active>Adresa</wje-tab>
                         <wje-tab slot="nav" panel="times">Úradné hodiny</wje-tab>
                         <wje-tab slot="nav" panel="agenda">Služby</wje-tab>
@@ -610,15 +610,17 @@
             }
         },
         '1.29': {
-            uses: 'wje-pagination, wje-input, wje-button, wje-select, wje-option',
-            gap: 'WJ používa tlačidlá so symbolmi ‹ a ›. IDSK má šípky ← a →. Pri dlhých zoznamoch sa môže líšiť aj počet viditeľných strán.',
+            uses: 'wje-pagination, wje-input, wje-button, wje-select, wje-option, wje-icon',
             html: `
                 <div class="demo-stack collection-dates">
                     <h2 tabindex="-1">Odvoz odpadu v roku 2027</h2>
                     <p role="status"></p>
                     <ul data-results></ul>
                     <div class="page-controls">
-                        <wje-pagination total-items="120" max-pages="4" page-size="10" aria-label="Stránkovanie"></wje-pagination>
+                        <wje-pagination total-items="120" page-size="10" aria-label="Stránkovanie">
+                            <wje-icon slot="previous-icon" name="arrow-left" aria-hidden="true"></wje-icon>
+                            <wje-icon slot="next-icon" name="arrow-right" aria-hidden="true"></wje-icon>
+                        </wje-pagination>
                         <form novalidate>
                             <label for="jump-page">Vybrať stranu</label>
                             <wje-input variant="standard" id="jump-page" aria-label="Vybrať stranu" inputmode="numeric" placeholder="Napr. 7">

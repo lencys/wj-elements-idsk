@@ -7,7 +7,7 @@ function attachIdskShadow(host, styles, markup) {
     for (const name of ['element-base', ...styles]) {
         const link = document.createElement('link');
         link.rel = 'stylesheet';
-        link.href = new URL(name + '.css?v=20261222-4', idskScriptURL).href;
+        link.href = new URL(name + '.css?v=20261222-5', idskScriptURL).href;
         root.append(link);
     }
     return root;

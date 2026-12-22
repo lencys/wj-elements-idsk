@@ -1,19 +1,19 @@
-# Lipový Brod vo WJ Elements 0.13.1
+# Lipový Brod vo WJ Elements 0.14.0
 
 [Všetky ukážky](https://lencys.github.io/wj-elements-idsk/#katalog) · [Komponenty](https://lencys.github.io/wj-elements-idsk/#komponenty) · [Vzory](https://lencys.github.io/wj-elements-idsk/#vzory) · [Šablóny](https://lencys.github.io/wj-elements-idsk/#sablony) · [Rozdiely](https://lencys.github.io/wj-elements-idsk/#rozdiely)
 
 Katalóg má 32 komponentov, 16 vzorov a 10 šablón podľa [IDSK 3.2.0 vo Figme](https://www.figma.com/community/file/1715011944034601606/idsk-3-2-0). Každá položka sa dá otvoriť samostatne. Prejdite napríklad z [portálu](https://lencys.github.io/wj-elements-idsk/#idsk-3-09) na [rezerváciu](https://lencys.github.io/wj-elements-idsk/#idsk-3-06) a odošlite prázdny formulár. Kliknutím na chybu sa vrátite na príslušné pole. Pri presune medzi krokmi zostanú rozpracované údaje zachované.
 
-## Čo by pomohlo doplniť do WJ Elements
+<a id="čo-by-pomohlo-doplniť-do-wj-elements"></a>
 
-Uvedené úpravy sú návrhy pre ďalšiu verziu. Predvolené hodnoty WJ by mali zostať zachované. Bez zásahu do vnútra komponentov sa dajú vyskladať všetky stránky. Pri týchto detailoch sme cez verejné tokeny, sloty a CSS časti nedosiahli rovnaký výsledok.
+## Ako šablóna používa nové možnosti WJ Elements 0.14.0
 
-| Kde | Čo je viditeľné | Najmenšia navrhovaná zmena |
+| Ukážka | Čo si môžete vyskúšať | Ako to funguje |
 | --- | --- | --- |
-| [1.07 Výber](https://lencys.github.io/wj-elements-idsk/#idsk-1-07), 2.06, 2.07, 3.02, 3.06 | WJ má vo výbere pevných 14 px. Téma cez font-size-adjust prispôsobuje výšku písmen veľkostiam 19 px na počítači a 16 px na mobile. | Sprístupniť spoločný token veľkosti písma hodnoty a zástupného textu. Zachovať miesto pre stavovú ikonu pri šípke. |
-| [1.11 Súbory](https://lencys.github.io/wj-elements-idsk/#idsk-1-11) | Vnorené tlačidlo si pri zameraní ponecháva natívny obrys. Chýba jednotný stav `disabled`. | Preniesť zakázanie na výber, pretiahnutie aj klávesnicu. Sprístupniť ovládanie fokusu tlačidla. Pridávanie a odoberanie už funguje. |
-| [1.23 Záložky](https://lencys.github.io/wj-elements-idsk/#idsk-1-23) | Pri nedostatku miesta sa zobrazí ponuka s tromi bodkami. IDSK má názov a šípku. | Voliteľný slot alebo atribút pre názov a ikonu ponuky. |
-| [1.29 Stránkovanie](https://lencys.github.io/wj-elements-idsk/#idsk-1-29) | Odlišné symboly a skracovanie dlhých radov strán. | Sloty pre predchádzajúcu a ďalšiu stranu, prípadne počet susedných strán. |
+| [1.07 Výber](https://lencys.github.io/wj-elements-idsk/#idsk-1-07), 2.06, 2.07, 3.02, 3.06 | Zúžte okno. Písmo hodnoty aj zástupného textu sa zmenší z 19 px na 16 px. | `--wje-select-font-size` preberá hodnotu `var(--wje-font-size)`. Pri chybe povinného výberu zobrazí slot `status-icon` ikonu vedľa šípky. |
+| [1.11 Súbory](https://lencys.github.io/wj-elements-idsk/#idsk-1-11) | Prejdite na tlačidlo klávesom Tab. Po pridaní troch fotografií sa výber aj pretiahnutie ďalších súborov vypnú. Odobratím fotografie ich znova povolíte. | Slot `button` obsahuje ikonu a text. Téma nastaví obrys cez `::part(upload-button-native):focus-visible`. Atribút `disabled` zachová vybrané prílohy. |
+| [1.23 Záložky](https://lencys.github.io/wj-elements-idsk/#idsk-1-23) | Pri zúžení okna otvorte ponuku **Ďalšie** a vyberte záložku, ktorá sa nezmestila do riadka. | Slot `more-trigger` určuje názov a šípku tlačidla ponuky. |
+| [1.29 Stránkovanie](https://lencys.github.io/wj-elements-idsk/#idsk-1-29) | Na šiestej strane z dvanástich vidíte na počítači čísla 4 až 8 a na mobile 5 až 7. Prvá a posledná strana zostávajú dostupné. | Šablóna mení `sibling-count` z 2 na 1. Sloty `previous-icon` a `next-icon` zobrazujú šípky ← a →. |
 
 ## Čo funguje už dnes
 
@@ -105,7 +105,7 @@ Počet podkladov z Figmy – 34
 - **Pred úpravou** — Výber dňa nemal príklad povinnej voľby, chyby a zakázaného poľa.
 - **Po úprave** — Pribudli nápoveda, pomocné texty, kontrola povinnej hodnoty, nedostupný deň, reakcia na výber, vymazanie a zakázané pracovisko.
 - **Kontrola** — V oboch prehliadačoch som overil chybu prázdnej voľby, otvorenie ponuky, stredu s údajom 8.00 – 17.00 a reset na prázdny výber. Ďalšia kontrola v Chrome zahŕňala 24 stavov poľa podľa predlohy na šírkach 320 a 1 420 px.
-- **Odlišnosť** — WJ má vo výbere pevných 14 px. Téma cez font-size-adjust prispôsobuje výšku písmen veľkostiam 19 px na počítači a 16 px na mobile. Chýba samostatný slot na chybovú ikonu vedľa šípky.
+- **Štýl** — Pri odoslaní prázdneho poľa sa vedľa šípky zobrazí chybová ikona v slote `status-icon`. Po výbere dňa zmizne.
 
 ### [1.08 Zaškrtávacie pole](https://lencys.github.io/wj-elements-idsk/#idsk-1-08)
 
@@ -141,7 +141,7 @@ Počet podkladov z Figmy – 23
 - **Pred úpravou** — Ukážka zobrazovala názov fotografie a jej odstránenie. Chýbalo odlíšenie plochy na presun súboru od jednoduchého výberu a náhľad.
 - **Po úprave** — Jednoduchý výber aj plocha na presun súborov umožňujú pridať tri fotografie. Každá má náhľad, priebeh čítania a samostatné odstránenie. Rezervácia využíva rovnakú ukážku s jednou prílohou.
 - **Kontrola** — Chrome a WebKit. Dve PNG a jeden odmietnutý TXT, prekročenie limitu, tretí súbor, odstránenie prostredného a doplnenie ďalšieho. V 3.06 – 3.08 overená jedna príloha, jej názov v súhrne aj odstránenie.
-- **Odlišnosť** — Súbory zostávajú v prehliadači. Priebeh ukazuje ich čítanie. WJ neposkytuje stav disabled ani vlastný obsah tlačidla. Vnorené tlačidlo si zachováva aj natívny fokus.
+- **Odlišnosť** — Súbory zostávajú v prehliadači. Priebeh ukazuje ich čítanie. Po dosiahnutí limitu zostanú náhľady aj tlačidlá na odstránenie dostupné.
 
 ### [1.12 Akordeón](https://lencys.github.io/wj-elements-idsk/#idsk-1-12)
 
@@ -243,9 +243,8 @@ Počet podkladov z Figmy – 7
 Počet podkladov z Figmy – 44
 
 - **Pred úpravou** — Tri krátke záložky neukazovali pretečenie ani orámovanie aktívneho panelu.
-- **Po úprave** — Štyri aktívne možnosti a zakázaná záložka Rezervácie majú orámovanie, zvýraznenie výberu, hover a fokus. Pri nedostatku miesta sa ďalšie položky presúvajú do menu.
+- **Po úprave** — Štyri dostupné možnosti a zakázaná záložka Rezervácie majú orámovanie, zvýraznenie výberu, hover a fokus. Záložky, ktoré sa nezmestia do riadka, sa presunú do ponuky **Ďalšie** so šípkou nadol.
 - **Kontrola** — Overil som zmenu panelu klikom, šípkou, Home a End. Rezervácie nešlo aktivovať ani klikom ani cez End. Na 320 px som cez menu otvoril Bezbariérový prístup.
-- **Odlišnosť** — WJ označuje menu tromi bodkami. IDSK má rozbaľovaciu záložku s textom a šípkou.
 
 ### [1.24 Modálne okno](https://lencys.github.io/wj-elements-idsk/#idsk-1-24)
 
@@ -296,9 +295,9 @@ Počet podkladov z Figmy – 39
 Počet podkladov z Figmy – 62
 
 - **Pred úpravou** — Krátky zoznam bez priamej voľby strany a veľkosti dávky po zmene strany strácal fokus.
-- **Po úprave** — Na 120 termínoch funguje číslovanie, preskočenie na zvolenú stranu, chyba pri neplatnom čísle a voľba počtu položiek. Fokus po zmene prejde na nadpis výsledkov.
+- **Po úprave** — Na 120 termínoch funguje číslovanie, preskočenie na zvolenú stranu, chyba pri neplatnom čísle a voľba počtu položiek. Medzi stranami sa dá prechádzať šípkami ← a →. Na mobile sa rad čísel skráti. Fokus po zmene strany prejde na nadpis výsledkov.
 - **Kontrola** — Overil som druhú aj poslednú stranu, odmietnutie strany 17 z 12 a zmenu z 10 na 20 položiek. Enter v poli na 390 px otvoril štvrtú stranu s termínmi 31 až 40.
-- **Odlišnosť** — WJ používa symboly ‹ a › namiesto šípok ← a → a inak skracuje dlhý rad strán. Aktuálna strana sa neukladá do URL.
+- **Odlišnosť** — Aktuálna strana sa neukladá do URL.
 
 ### [1.30 Tlačidlo Späť hore](https://lencys.github.io/wj-elements-idsk/#idsk-1-30)
 
@@ -379,7 +378,7 @@ Počet podkladov z Figmy – 2
 - **Pred úpravou** — Príklad obsahoval iba tri krátke polia na meno a titul.
 - **Po úprave** — Skupina obsahuje miesto, viacriadkový opis a výber oblasti. Popisy, pomôcky, doplnkové texty a limit 100 znakov zodpovedajú skladbe predlohy.
 - **Kontrola** — Polia široké 400, 640 a 400 px, na mobile 290 px. V Chrome aj WebKite zadaných 115 znakov, prijatých 100, po resete 0/100. Overená kontrola a výsledok.
-- **Odlišnosť** — WJ má vo výbere pevných 14 px. Téma cez font-size-adjust prispôsobuje výšku písmen veľkostiam 19 px na počítači a 16 px na mobile.
+- **Štýl** — Výber oblasti používa rovnakú veľkosť písma a chybovú ikonu ako povinný výber dňa v 1.07.
 
 ### [2.07 Adresa](https://lencys.github.io/wj-elements-idsk/#idsk-2-07)
 
@@ -388,7 +387,7 @@ Počet podkladov z Figmy – 4
 - **Pred úpravou** — Chýbala krajina, výber obce, dve čísla domu a režim bez ulice.
 - **Po úprave** — Krajina a obec používajú wje-select. Bez ulice sa skryje ulica aj orientačné číslo a súpisné číslo sa stane povinné.
 - **Kontrola** — Oba režimy, skryté polia vo FormData, nesprávne PSČ a reset. Súpisné číslo 199 alebo 400 px, orientačné 181 px. Na mobile polia po 290 px.
-- **Odlišnosť** — WJ má vo výbere pevných 14 px. Téma cez font-size-adjust prispôsobuje výšku písmen veľkostiam 19 px na počítači a 16 px na mobile. Zoznam ukazuje Slovensko a tri vzorové obce.
+- **Odlišnosť** — Zoznam ukazuje Slovensko a tri vzorové obce.
 
 ### [2.08 Kontaktné informácie](https://lencys.github.io/wj-elements-idsk/#idsk-2-08)
 
@@ -442,7 +441,7 @@ Počet podkladov z Figmy – 7
 - **Pred úpravou** — Tri jednoduché karty nemali ilustráciu, dátum, horizontálny variant ani stránkovanie.
 - **Po úprave** — Na počítači je jedna vodorovná karta a dve trojice zvislých. Na mobile začína zoznam tromi kartami. Pridané vodorovné riadky, Zobraziť viac a stránkovanie.
 - **Kontrola** — Chrome a WebKit. Overené rozbalenie, zbalenie, prepínanie riadkov na počítači, ďalšia strana, zmena počtu kariet, hover a fokus.
-- **Odlišnosť** — Ukážka má 10 oznamov. Počet strán a voľby veľkosti strany vychádzajú z údajov. Šípky stránkovania používa WJ.
+- **Odlišnosť** — Ukážka má 10 oznamov. Počet strán a voľby veľkosti strany vychádzajú z údajov.
 
 ### [2.14 Rázcestníková mriežka](https://lencys.github.io/wj-elements-idsk/#idsk-2-14)
 
@@ -488,7 +487,7 @@ Počet podkladov z Figmy – 16
 - **Pred úpravou** — Titul sa zadával do textového poľa. V návrhu je samostatný výber pred menom a za menom.
 - **Po úprave** — Dva idsk-title-fields skladajú wje-select a tlačidlá. Riadky možno pridávať a odoberať. Odstránenie sa zobrazí až pri viacerých riadkoch.
 - **Kontrola** — Výber Ing. a PhD., pridanie riadkov na oboch stranách, odstránenie titulu a kontrola výsledného mena.
-- **Odlišnosť** — Zoznam titulov je ilustračný. Platí rovnaké obmedzenie typografie výberu ako pri 1.07.
+- **Odlišnosť** — Zoznam titulov je ilustračný.
 
 ### [3.03 Nastavenia cookies](https://lencys.github.io/wj-elements-idsk/#idsk-3-03)
 
@@ -524,7 +523,7 @@ Počet podkladov z Figmy – 2
 - **Pred úpravou** — Skupinám chýbalo členenie podľa formulárovej stránky. Vyhlásenie bolo až v súhrne.
 - **Po úprave** — Formulár zdieľa krokovník, označovanie povinných polí, nápovedu, výber termínu, prílohu a vyhlásenie. idsk-error-summary vracia používateľa na chybné pole.
 - **Kontrola** — Štyri povinné údaje, odkaz na chybné meno, výber termínu, zmena prílohy a návrat zo súhrnu.
-- **Odlišnosť** — Preberá rozdiely WJ pri výbere, rádiu, zaškrtávaní a nahrávaní. Príloha je jedna fotografia.
+- **Odlišnosť** — Označenie prepínača a zaškrtávacieho políčka vychádza z WJ Elements. Priložiť možno jednu fotografiu. Ak ju chcete nahradiť, najprv ju odoberte.
 
 ### [3.07 Dynamický krok bez obsahu](https://lencys.github.io/wj-elements-idsk/#idsk-3-07)
 

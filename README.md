@@ -19,7 +19,7 @@ The separate notes below each example list its building blocks and link to relat
 
 ## Run it without a build step
 
-Download and extract the ZIP, then open `index.html` in your browser. The page loads **WJ Elements 0.13.1** from jsDelivr, so you need an internet connection. You can edit the HTML and CSS and refresh the page directly.
+Download and extract the ZIP, then open `index.html` in your browser. The page loads **WJ Elements 0.14.0** from jsDelivr, so you need an internet connection. You can edit the HTML and CSS and refresh the page directly.
 
 This is an independent theming experiment based on selected patterns from [IDSK](https://idsk.gov.sk/) and the [3.2.0 Figma library](https://www.figma.com/community/file/1715011944034601606/idsk-3-2-0). It has no government affiliation and makes no claim of IDSK or accessibility compliance.
 
@@ -60,7 +60,7 @@ The [desktop menu](docs/menu.png) uses `wje-menu variant="megamenu"`. Each dropd
 
 [HTML](index.html) contains the content and WJ components. Load the base stylesheet from WJ Elements first, then the local stylesheets in the order shown in the HTML. Keep the font files next to [fonts.css](assets/fonts.css) and set `<html data-theme="idsk">`.
 
-- [light.css](light.css) adapts the WJ Elements 0.13.1 light theme. Edit colors, typography, spacing, responsive sizes and component defaults here. This local file replaces the CDN light theme.
+- [light.css](light.css) adapts the WJ Elements 0.14.0 light theme. Edit colors, typography, spacing, responsive sizes and component defaults here. This local file replaces the CDN light theme.
 - [styles.css](styles.css) applies these tokens to the document, headings, links and page layout.
 - [element-controls.css](examples/element-controls.css) applies the same WJ button and field rules to the document and to the IDSK components that use them.
 - [custom.css](custom.css) sets scoped tokens for WJ variants on the page. Each custom element loads its own layout and interaction styles inside its shadow root.
@@ -148,7 +148,11 @@ Some components declare their own defaults on the host. Set the button padding o
 | `wje-accordion-item` | Border, background and content color follow the theme | The headline part sets padding and the slotted heading supplies typography. |
 | `wje-menu` and `wje-menu-item` | The panel opens 5 px below the trigger. The 25 px chevron rotates upwards. | Set `--wje-menu-margin-top: 5px` on the nested menu. The gap stays inside the popup so the pointer can reach the links. Hover adds a 5 px grey outer shadow. The 3 px orange focus outline starts 2 px outside the trigger. Both are visible when the menu opens under the pointer. The submenu has a blue inset focus outline. |
 | `wje-radio-group` and `wje-radio` | 40 px radio buttons, 2 px unselected border and a 24 px bold heading | The theme draws a 20 px center dot on desktop and a 10 px dot on mobile. |
-| `wje-select` and `wje-checkbox` | 48 px status selector and 40 px checkbox | The checkbox shrinks to 24 px below 768 px. The theme adjusts the cap height of the fixed 14 px select text to match the IDSK type scale. |
+| [`wje-select`](https://lencys.github.io/wj-elements-idsk/#idsk-1-07) | 48 px field with 19 px text | Set `--wje-select-font-size` to `var(--wje-font-size)` to scale the value and placeholder to 16 px on mobile. Required fields use the `status-icon` slot for an error icon beside the arrow. |
+| `wje-checkbox` | 40 px checkbox | The checkbox shrinks to 24 px below 768 px. |
+| [`wje-file-upload`](https://lencys.github.io/wj-elements-idsk/#idsk-1-11) | File picker with an icon and label | The `button` slot supplies the content. Style keyboard focus with `::part(upload-button-native):focus-visible`. At the file limit, `disabled` blocks new selections and drops until you remove a file. |
+| [`wje-tab-group`](https://lencys.github.io/wj-elements-idsk/#idsk-1-23) | Tabs for municipal services | When space runs out, the `more-trigger` slot displays **Ďalšie** and a down arrow on the menu button. |
+| [`wje-pagination`](https://lencys.github.io/wj-elements-idsk/#idsk-1-29) | Left and right arrows with two page numbers on each side of the current page | Use `previous-icon` and `next-icon` for the arrows. The template reduces `sibling-count` from 2 to 1 on mobile and keeps the first and last pages visible. |
 
 The report page keeps one form and one picker. After a successful submission, `form.reset()` restores the fields without replacing their DOM nodes. The reset listener also calls `removeFile(file)` for the pending attachment. The report retains the original File in memory for the download link.
 

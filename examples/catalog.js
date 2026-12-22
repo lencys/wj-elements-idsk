@@ -92,6 +92,14 @@ const exampleLink = code => '#idsk-' + code.replace('.', '-');
 const exampleCodes = Object.keys(exampleNames);
 const groupFor = code => Object.keys(exampleGroups).find(key => exampleGroups[key].prefix === code[0]);
 const exampleView = document.querySelector('#example');
+const narrowPages = matchMedia('(max-width: 760px)');
+
+function updatePageRange() {
+    for (const pager of exampleView.querySelectorAll('wje-pagination')) {
+        pager.siblingCount = narrowPages.matches ? 1 : 2;
+    }
+}
+narrowPages.addEventListener('change', updatePageRange);
 
 function catalogPage(key) {
     if (Object.hasOwn(footerPages, key)) return { html: `<div class="demo-stack statement">${footerPages[key][1]}</div>` };
@@ -124,7 +132,7 @@ function catalogPage(key) {
                     <wje-icon name="${icon}"></wje-icon><h3>${name}</h3><p>${caption}</p>
                 </wje-card-content></wje-card></a>`).join('')}</div>` : ''}
             ${key === 'sablony' || overview ? `<div class="demo-row"><a href="#domov">Úvod so službami</a><a href="#matrika">Podstránka služby</a><a href="#podnet">Podnet s prílohou</a><a href="#podnety">Zoznam podnetov</a></div>` : ''}
-            ${differences ? `<p>Všetky uvedené príklady sa dajú otvoriť. Tu sú konkrétne rozdiely, ktoré zostali po vyskladaní prvkov WJ Elements 0.13.1 a použití verejných štýlov. Zoznam nie je auditom prístupnosti.</p>` : `
+            ${differences ? `<p>WJ Elements 0.14.0 dopĺňa možnosti, ktoré chýbali pri štyroch ukážkach. Prehľad opisuje úpravy šablóny. Úplná zhoda s návrhom ani prístupnosť neboli predmetom auditu.</p>` : `
                 ${exampleGroups[key] ? `<p class="lead">${exampleGroups[key].description}</p>` : ''}
                 <div class="demo-row catalog-tools"><wje-input variant="standard" label="Vyhľadať ukážku" placeholder="Napríklad akordeón alebo 1.12" autocomplete="off"></wje-input>
                 <a href="#styly">Štýly a ikony</a><a href="#rozdiely">Rozdiely oproti IDSK</a></div>
@@ -132,6 +140,11 @@ function catalogPage(key) {
             ${list}
             ${overview ? '<div class="demo-row"><a href="https://github.com/lencys/wj-elements-idsk">Zdrojový kód ukážky</a><a href="https://github.com/lencys/wj-elements-idsk/archive/refs/heads/main.zip">Stiahnuť ZIP</a><a href="https://elements.webjet.sk/">WJ Elements</a></div>' : ''}
             ${differences ? `<section class="demo-stack statement">
+                <h2>Úpravy vo verzii 0.14.0</h2>
+                <p><a href="#idsk-1-07">Rozbaľovací zoznam</a> používa veľkosť písma témy a pri chybe zobrazí ikonu vedľa šípky.</p>
+                <p><a href="#idsk-1-11">Výber súborov</a> sa po dosiahnutí limitu vypne. Po odstránení prílohy sa znova sprístupní.</p>
+                <p><a href="#idsk-1-23">Záložky</a>, ktoré sa nezmestia do riadka, nájdete v ponuke Ďalšie so šípkou.</p>
+                <p><a href="#idsk-1-29">Stránkovanie</a> používa šípky a na mobile zobrazuje menej čísel okolo aktuálnej strany.</p>
                 <h2>Čo sa podarilo vyskladať</h2>
                 <p><a href="#idsk-1-10"><code>idsk-error-summary</code></a> prepojí chyby s poľami. <a href="#idsk-3-02"><code>idsk-title-fields</code></a> pridáva a odoberá riadky s titulmi pred menom a za ním.</p>
                 <p><a href="#idsk-1-13">Omrvinková navigácia</a> v téme IDSK zalamuje dlhé názvy aj na mobile.</p>
@@ -194,6 +207,7 @@ function showExample(key) {
     }
     const breadcrumb = exampleView.querySelector('.example-heading wje-breadcrumbs');
     if (breadcrumb) setTrail(breadcrumb, crumbs);
+    updatePageRange();
     page.setup?.(exampleView.querySelector('#example-body'));
     document.title = title + ' | Lipový Brod | Ukážka WJ Elements';
     exampleView.querySelector('h1')?.focus({ preventScroll: true });

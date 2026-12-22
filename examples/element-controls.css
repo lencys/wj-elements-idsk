@@ -54,13 +54,11 @@
     padding-inline: calc(var(--wje-input-padding-inline) - var(--wje-select-border-width));
     --wje-icon-size: 20px;
 }
-/* WJ 0.13.1 fixes selected-text at 14px !important. Match Source Sans 3 cap height at 19/16px. */
-:is([data-theme="idsk"], :host) wje-select::part(selected-text) {
-    font-size-adjust: cap-height calc(.66 * 19 / 14);
-    letter-spacing: .5px;
-}
-@media (max-width: 729px) {
-    :is([data-theme="idsk"], :host) wje-select::part(selected-text) { font-size-adjust: cap-height calc(.66 * 16 / 14); }
+:is([data-theme="idsk"], :host) wje-select::part(selected-text) { letter-spacing: .5px; }
+wje-select:not([invalid]) > [slot="status-icon"][name="alert-triangle"] { display: none; }
+:is([data-theme="idsk"], :host) wje-select[invalid] > [slot="status-icon"] {
+    --wje-icon-color: var(--wje-input-color-invalid);
+    --wje-icon-size: 20px;
 }
 :is([data-theme="idsk"], :host) wje-select:not([disabled])::part(selected-text)::before { color: var(--wje-color-contrast-7); }
 :is([data-theme="idsk"], :host) wje-select::part(options-wrapper) {
@@ -98,7 +96,7 @@
     line-height: var(--wje-line-height-normal);
     resize: vertical;
 }
-/* WJ 0.13.1 puts the counter after the error slot. Keep it in the bottom
+/* WJ puts the counter after the error slot. Keep it in the bottom
    of the resizable wrapper, outside the scrolling text. */
 :is([data-theme="idsk"], :host) wje-textarea[counter] {
     --wje-textarea-padding: 8px calc(var(--wje-input-padding-inline) - var(--wje-textarea-border-width)) 0;
@@ -191,7 +189,7 @@
 }
 :is([data-theme="idsk"], :host) wje-textarea::part(wrapper):focus-within,
 :is([data-theme="idsk"], :host) :is(wje-radio, wje-checkbox):focus-within::after,
-:is([data-theme="idsk"], :host) wje-file-upload::part(upload-button):focus-within {
+:is([data-theme="idsk"], :host) wje-file-upload::part(upload-button-native):focus-visible {
     outline: var(--wje-input-focus-outline);
     outline-offset: var(--wje-input-focus-outline-offset);
 }

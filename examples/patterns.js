@@ -34,10 +34,9 @@
     window.idskHelp = help;
 
     // The form previews share validation and reset. Values never leave the browser.
-    function preview(uses, fields, action, result, { setup, gap } = {}) {
+    function preview(uses, fields, action, result, { setup } = {}) {
         return {
             uses: uses + ', wje-button',
-            gap,
             html: `
                 <form class="demo-form pattern-form" autocomplete="off" novalidate>
                     <div class="pattern-group">
@@ -161,8 +160,8 @@
 
     function grid(title, description, items, render, wide, narrow) {
         return {
-            uses: 'wje-card, wje-card-content, wje-checkbox, wje-pagination, wje-button, ' +
-                (render === newsCard ? 'wje-img, wje-badge' : 'wje-icon'),
+            uses: 'wje-card, wje-card-content, wje-checkbox, wje-pagination, wje-button, wje-icon' +
+                (render === newsCard ? ', wje-img, wje-badge' : ''),
             html: () => `
                 <div class="demo-row">
                     <wje-checkbox>Stránkovanie</wje-checkbox>
@@ -177,7 +176,10 @@
                         <wje-button fill="link" color="primary">Zobraziť viac</wje-button>
                         <div class="pattern-pages" hidden>
                             <wje-pagination total-items="${items.length}" show-page-size-options
-                                page-size-options="${narrow},${wide}" page-size="${wide}"></wje-pagination>
+                                page-size-options="${narrow},${wide}" page-size="${wide}">
+                                <wje-icon slot="previous-icon" name="arrow-left" aria-hidden="true"></wje-icon>
+                                <wje-icon slot="next-icon" name="arrow-right" aria-hidden="true"></wje-icon>
+                            </wje-pagination>
                         </div>
                     </div>
                 </section>`,
@@ -370,6 +372,7 @@
                 ${caption('area', 'Oblasť', 'Vyberte, čoho sa podnet týka.', 'Podľa oblasti určíme oddelenie.')}
                 <wje-select id="field-area" name="area" variant="standard" aria-label="Oblasť" aria-describedby="hint-area"
                     required placeholder="Vyberte možnosť" message-valuemissing="Vyberte oblasť podnetu.">
+                    <wje-icon slot="status-icon" name="alert-triangle" filled aria-hidden="true"></wje-icon>
                     <wje-option value="Osvetlenie">Osvetlenie</wje-option>
                     <wje-option value="Chodníky">Chodníky</wje-option>
                     <wje-option value="Zeleň">Zeleň</wje-option>
@@ -379,16 +382,17 @@
             </div>`, 'Skontrolovať podnet', data => [data.get('area'), data.get('place'), data.get('issue')].join(' · '), {
                 setup(form) {
                     form.querySelector('wje-textarea').maxLength = 100;
-                },
-                gap: 'WJ má vo výbere pevných 14 px. Téma cez font-size-adjust prispôsobuje výšku písmen veľkostiam 19 px na počítači a 16 px na mobile.'
+                }
             }),
-        '2.07': preview('wje-checkbox, wje-select, wje-option, wje-input', `
+        '2.07': preview('wje-checkbox, wje-select, wje-option, wje-input, wje-icon', `
             <h2>Adresa</h2>
             <wje-checkbox name="withoutStreet" value="yes">Moja adresa neobsahuje názov ulice</wje-checkbox>
             <wje-select name="country" variant="standard" label="Krajina" placeholder="Vyberte možnosť" required message-valuemissing="Vyberte krajinu.">
+                <wje-icon slot="status-icon" name="alert-triangle" filled aria-hidden="true"></wje-icon>
                 <wje-option value="Slovensko">Slovensko</wje-option>
             </wje-select>
             <wje-select name="town" variant="standard" label="Obec" placeholder="Vyberte možnosť" required message-valuemissing="Vyberte obec.">
+                <wje-icon slot="status-icon" name="alert-triangle" filled aria-hidden="true"></wje-icon>
                 <wje-option value="brod">Lipový Brod</wje-option>
                 <wje-option value="luka">Dolná Lúka</wje-option>
                 <wje-option value="haj">Zelený Háj</wje-option>
@@ -409,8 +413,7 @@
                 const street = data.get('withoutStreet') === 'yes' ? town : data.get('street');
                 return `${street} ${number}, ${data.get('postcode')} ${town}, ${data.get('country')}`;
             }, {
-                setup: streetOptions,
-                gap: 'WJ má vo výbere pevných 14 px. Téma cez font-size-adjust prispôsobuje výšku písmen veľkostiam 19 px na počítači a 16 px na mobile.'
+                setup: streetOptions
             }),
         '2.08': preview('wje-input', `
             <h2>Kontaktné údaje</h2>

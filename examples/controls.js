@@ -403,7 +403,6 @@
             }
         },
         '1.07': {
-            gap: 'WJ má vo výbere pevných 14 px. Téma cez font-size-adjust prispôsobuje výšku písmen veľkostiam 19 px na počítači a 16 px na mobile. Chýba samostatná chybová ikona pri šípke.',
             uses: 'wje-select, wje-option, wje-tooltip, wje-icon, wje-button',
             html() {
                 return `<form class="demo-form pattern-form" novalidate>
@@ -411,6 +410,7 @@
                         ${window.idskCaption('day', 'Deň návštevy', 'Vyberte deň návštevy úradu.', 'V stredu má úrad predĺžené úradné hodiny.')}
                         <wje-select id="field-day" variant="standard" aria-label="Deň návštevy" name="day" placeholder="Vyberte možnosť" required
                             aria-describedby="hint-day day-note" message-valuemissing="Vyberte deň návštevy.">
+                            <wje-icon slot="status-icon" name="alert-triangle" filled aria-hidden="true"></wje-icon>
                             <wje-option value="mon">Pondelok</wje-option>
                             <wje-option value="tue">Utorok</wje-option>
                             <wje-option value="wed">Streda</wje-option>
@@ -531,7 +531,6 @@
             }
         },
         '1.11': {
-            gap: 'Vnorenému tlačidlu zostáva aj natívny fokus prehliadača. Pole WJ neposkytuje stav disabled ani tlačidlo s vlastným obsahom.',
             uses: 'wje-file-upload, wje-button, wje-icon, wje-img, wje-progress-bar, wje-checkbox',
             html: `
                 <div class="city-upload">
@@ -549,9 +548,13 @@
                     </div>
                     <wje-file-upload auto-process-files="false" max-files="1" max-file-size="5"
                         accepted-types="image/jpeg,image/png" label="Vybrať súbor" aria-labelledby="photo-label" aria-describedby="photo-hint photo-rules">
+                        <span slot="button"><wje-icon name="paperclip" aria-hidden="true"></wje-icon> <span>Vybrať súbor</span></span>
                         <div class="drop-instructions">
-                            <wje-icon name="cloud-upload" aria-hidden="true"></wje-icon>
-                            <strong>Nahrajte súbor alebo ho sem presuňte.</strong>
+                            <div data-file-prompt>
+                                <wje-icon name="cloud-upload" aria-hidden="true"></wje-icon>
+                                <strong>Nahrajte súbor alebo ho sem presuňte.</strong>
+                            </div>
+                            <p data-file-limit>Dosiahli ste limit príloh. Ak chcete vybrať inú fotografiu, najprv jednu odstráňte.</p>
                             <p id="photo-rules">Podporované formáty <strong>JPG, PNG</strong><br>Maximálna veľkosť súboru <strong>5 MB</strong></p>
                         </div>
                     </wje-file-upload>
@@ -568,6 +571,7 @@
                     root.querySelector('#photo-hint').textContent = 'Vyberte najviac tri fotografie bez osobných údajov. Zostanú iba v prehliadači.';
                     upload.maxFiles = 3;
                     upload.label = 'Vybrať súbory';
+                    upload.querySelector('[slot="button"] span').textContent = upload.label;
                     simple.hidden = false;
                     simple.addEventListener('wje-toggle:change', () => upload.classList.toggle('simple', simple.checked));
                 }
@@ -577,8 +581,8 @@
                 }
                 function updatePicker() {
                     files.parentElement.hidden = !files.childElementCount;
-                    upload.hidden = files.childElementCount >= upload.maxFiles;
-                    simple.hidden = single || upload.hidden;
+                    upload.disabled = files.childElementCount >= upload.maxFiles;
+                    simple.hidden = single || upload.disabled;
                 }
                 function showFile(file) {
                     if (single) state.file = file;
@@ -643,7 +647,7 @@
                         showFile(file);
                     }
                     if (errors.length) showError(errors.join(' '));
-                    if (upload.hidden) files.querySelector('wje-button').focus();
+                    if (upload.disabled) files.querySelector('wje-button').focus();
                 });
             }
         },

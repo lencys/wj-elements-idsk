@@ -1,5 +1,5 @@
 /* Lipový Brod · IDSK 3.2.0
-   Adapted from WJ Elements 0.13.1, packages/themes/light.css.
+   Adapted from WJ Elements 0.14.0, packages/themes/light.css.
    MIT license in assets/WJ-Elements-LICENSE.txt. */
 
 :root,
@@ -614,6 +614,7 @@
     --wje-select-options-border-radius: var(--wje-border-radius-medium);
     --wje-select-error-background-color: var(--wje-tooltip-background);
     --wje-select-error-color: var(--wje-tooltip-color);
+    --wje-select-font-size: var(--wje-font-size);
     --wje-select-line-height: var(--wje-line-height-normal);
     --wje-select-color: var(--wje-color);
     --wje-select-margin-bottom: 0;

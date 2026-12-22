@@ -186,7 +186,7 @@
         '3.06': {
             full: true,
             title: 'Rezervácia návštevy',
-            uses: 'idsk-error-summary, idsk-notification-banner, idsk-stepper, wje-radio-group, wje-divider, wje-input, wje-checkbox, wje-select, wje-textarea, wje-file-upload',
+            uses: 'idsk-error-summary, idsk-notification-banner, idsk-stepper, wje-radio-group, wje-divider, wje-input, wje-checkbox, wje-select, wje-textarea, wje-file-upload, wje-icon',
             html: `<form class="wrap demo-stack visit-form" autocomplete="off" novalidate>
                 ${steps(1)}
                 <div class="pattern-intro">
@@ -209,6 +209,7 @@
                     <wje-input name="person" id="visit-person" label="Meno a priezvisko" variant="standard" required placeholder="Napr. Jana Lipová" maxlength="80" message-valuemissing="Zadajte meno a priezvisko."></wje-input>
                     <wje-textarea name="note" variant="standard" label="Poznámka (nepovinné)" rows="3" counter placeholder="Čo potrebujete vybaviť?"></wje-textarea>
                     <wje-select name="desk" id="visit-desk" label="Oddelenie" required variant="standard" placeholder="Vyberte oddelenie">
+                        <wje-icon slot="status-icon" name="alert-triangle" filled aria-hidden="true"></wje-icon>
                         ${Object.entries(desks).map(([key,label]) => `<wje-option value="${key}">${label}</wje-option>`).join('')}
                     </wje-select>
                 </section>

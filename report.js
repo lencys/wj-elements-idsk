@@ -12,7 +12,7 @@ function clearAttachment() {
     file = null;
     details.hidden = true;
     details.querySelector('span').textContent = '';
-    attachment.hidden = false;
+    attachment.disabled = false;
     fileError.hidden = true;
 }
 
@@ -33,7 +33,7 @@ attachment.addEventListener('wje-file-upload:files-added', event => {
     }
     fileError.hidden = true;
     file = candidate;
-    attachment.hidden = true;
+    attachment.disabled = true;
     details.hidden = false;
     details.querySelector('span').textContent = file.name + ' (' + Math.ceil(file.size / 1024) + ' kB)';
     remove.focus();

@@ -193,7 +193,7 @@
 #example .page-controls wje-input { width: 83px; }
 #example .page-controls wje-input[aria-invalid="true"] { width: 111px; }
 #example .page-controls wje-select { width: 80px; }
-#example .page-controls wje-pagination { width: min(456px, 100%); }
+#example .page-controls wje-pagination { width: min(471px, 100%); }
 #example .page-controls wje-pagination::part(pages) { justify-content: start; overflow: visible; }
 #example .page-controls wje-pagination::part(dots) { width: 15px; flex: none; white-space: nowrap; letter-spacing: 0; color: var(--wje-color-primary-10); font-size: var(--wje-font-size-medium); font-weight: var(--wje-font-weight-bold); }
 #example .page-controls wje-pagination::part(page-button) { height: var(--wje-pagination-page-button-width); }

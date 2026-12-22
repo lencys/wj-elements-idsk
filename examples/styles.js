@@ -82,6 +82,7 @@ const styleSections = [
             ['--wje-font-family', 'family', 'Písmo mestského portálu.'],
             ['--wje-breadcrumb-font-size', 'size', 'Omrvinková navigácia.'],
             ['--wje-font-size', 'size', 'Bežný text.'],
+            ['--wje-select-font-size', 'size', 'Hodnota a zástupný text rozbaľovacieho zoznamu.'],
             ['--wje-line-height-normal', 'line', 'Výška riadka bežného textu.'],
             ['--wje-font-size-x-large', 'size', 'Veľkosť nadpisu v akordeóne.'],
             ['--wje-line-height-loose', 'line', 'Výška riadka nadpisu v akordeóne.'],
@@ -146,7 +147,7 @@ function styleTable(section) {
 
 function cityIcons() {
     const names = new Set(['building-bank', 'menu-2', 'search', 'arrow-left', 'arrow-right', 'arrow-up',
-        'check', 'x', 'info-circle', 'alert-triangle', 'circle-check', 'circle-x', 'file', 'plus', 'trash', 'edit']);
+        'check', 'x', 'info-circle', 'alert-triangle', 'circle-check', 'circle-x', 'file', 'paperclip', 'chevron-down', 'plus', 'trash', 'edit']);
     for (const icon of document.querySelectorAll('#sluzby wje-icon')) names.add(icon.getAttribute('name'));
     return `<ul class="city-icons">${[...names].map(name => `
         <li><wje-icon name="${name}" aria-hidden="true"></wje-icon><code>${name}</code></li>`).join('')}</ul>`;
