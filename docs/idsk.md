@@ -1,8 +1,12 @@
-# Lipový Brod vo WJ Elements 0.14.0
+# Lipový Brod vo WJ Elements 0.14.1
 
 [Všetky ukážky](https://lencys.github.io/wj-elements-idsk/pages/katalog.html) · [Komponenty](https://lencys.github.io/wj-elements-idsk/pages/komponenty.html) · [Vzory](https://lencys.github.io/wj-elements-idsk/pages/vzory.html) · [Šablóny](https://lencys.github.io/wj-elements-idsk/pages/sablony.html) · [Rozdiely](https://lencys.github.io/wj-elements-idsk/pages/rozdiely.html)
 
 Katalóg má 32 komponentov, 16 vzorov a 10 šablón podľa [IDSK 3.2.0 vo Figme](https://www.figma.com/community/file/1715011944034601606/idsk-3-2-0). Každá položka sa dá otvoriť samostatne. Prejdite napríklad z [portálu](https://lencys.github.io/wj-elements-idsk/pages/portal.html) na [rezerváciu](https://lencys.github.io/wj-elements-idsk/pages/rezervacia.html) a odošlite prázdny formulár. Kliknutím na chybu sa vrátite na príslušné pole. Pri presune medzi krokmi zostanú rozpracované údaje zachované.
+
+## Aktuálna stránka v navigácii
+
+Hlavička nastaví na príslušnej položke `wje-menu-item` atribút `aria-current="page"`. Od verzie 0.14.1 ho WJ Elements presunie na odkaz a na položke nastaví `data-current`. Šablóna podľa neho zvýrazní aktuálnu stránku aj nadradené menu.
 
 <a id="čo-by-pomohlo-doplniť-do-wj-elements"></a>
 

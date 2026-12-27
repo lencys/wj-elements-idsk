@@ -4,7 +4,7 @@ for (const field of document.querySelectorAll('wje-textarea[counter][maxlength]'
     field.maxLength = Number(field.getAttribute('maxlength'));
 }
 
-const wjElements = import('https://cdn.jsdelivr.net/npm/wj-elements@0.14.0/dist/wje-master.js').then(
+const wjElements = import('https://cdn.jsdelivr.net/npm/wj-elements@0.14.1/dist/wje-master.js').then(
     elements => {
         elements.Localizer.registerTranslation({
             code: 'sk-sk',

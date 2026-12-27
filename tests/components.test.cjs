@@ -64,6 +64,8 @@ for (const engine of [chromium, webkit]) {
             for (const menu of ['#nav', '#mobile']) {
                 const current = header.locator(menu + ' a[role="menuitem"][aria-current="page"]');
                 assert.equal(await current.getAttribute('href'), url);
+                const highlighted = header.locator(menu + ' wje-menu-item[data-current]');
+                assert.equal(await highlighted.getAttribute('href'), url);
             }
             assert.equal(await header.locator('wje-menu-item[role="none"][aria-current]').count(), 0);
 

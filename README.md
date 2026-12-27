@@ -19,7 +19,7 @@ The separate notes below each example list its building blocks and link to relat
 
 ## Run it without a build step
 
-Download and extract the ZIP, then open `index.html` in your browser. The page loads **WJ Elements 0.14.0** from jsDelivr, so you need an internet connection. You can edit the HTML and CSS and refresh the page directly.
+Download and extract the ZIP, then open `index.html` in your browser. The page loads **WJ Elements 0.14.1** from jsDelivr, so you need an internet connection. You can edit the HTML and CSS and refresh the page directly.
 
 This is an independent theming experiment based on selected patterns from [IDSK](https://idsk.gov.sk/) and the [3.2.0 Figma library](https://www.figma.com/community/file/1715011944034601606/idsk-3-2-0). It has no government affiliation and makes no claim of IDSK or accessibility compliance.
 
@@ -60,7 +60,7 @@ The [desktop menu](docs/menu.png) uses `wje-menu variant="megamenu"`. Each dropd
 
 [HTML](index.html) contains the content and WJ components. Load the base stylesheet from WJ Elements first, then the local stylesheets in the order shown in the HTML. Keep the font files next to [fonts.css](assets/fonts.css).
 
-- [light.css](css/light.css) adapts the WJ Elements 0.14.0 light theme. Edit colors, typography, spacing, responsive sizes and component defaults here. This local file replaces the CDN light theme.
+- [light.css](css/light.css) adapts the WJ Elements 0.14.1 light theme. Edit colors, typography, spacing, responsive sizes and component defaults here. This local file replaces the CDN light theme.
 - [styles.css](css/styles.css) applies these tokens to the document, headings, links and page layout.
 - [element-controls.css](css/element-controls.css) applies the same WJ button and field rules to the document and to the IDSK components that use them.
 - [custom.css](css/custom.css) sets scoped tokens for WJ variants on the page. Each custom element loads its own layout and interaction styles inside its shadow root.
