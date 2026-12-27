@@ -1,4 +1,5 @@
 @import "../base.css";
+
 :host {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
@@ -9,22 +10,38 @@
     border-left-width: 5px;
     border-radius: var(--wje-border-radius-medium);
     background: var(--wje-color-white);
+
+    @media (max-width: 760px) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    @media (max-width: 729px) {
+        padding: 18px 13px 18px 10px;
+    }
 }
+
 :host(:focus) {
     outline: var(--wje-input-focus-outline);
     outline-offset: var(--wje-input-focus-outline-offset);
 }
-wje-icon { --wje-icon-size: 25px; --wje-icon-color: var(--wje-color-danger-9); }
+
+wje-icon {
+    --wje-icon-size: 25px;
+    --wje-icon-color: var(--wje-color-danger-9);
+}
+
 h2 {
     font: var(--wje-font-weight-bold) var(--wje-font-size-x-large)/var(--wje-line-height-loose) var(--wje-font-family);
     letter-spacing: 0;
     text-wrap: balance;
 }
-ul { grid-column: 1 / -1; display: grid; gap: 10px; list-style: none; padding: 0; }
+
+ul {
+    grid-column: 1 / -1;
+    display: grid;
+    gap: 10px;
+    list-style: none;
+    padding: 0;
+}
+
 li { line-height: var(--wje-line-height-normal); }
-@media (max-width: 760px) {
-    :host { grid-template-columns: minmax(0, 1fr); }
-}
-@media (max-width: 729px) {
-    :host { padding: 18px 13px 18px 10px; }
-}
