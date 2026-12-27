@@ -5,17 +5,43 @@ const { pathToFileURL } = require('node:url');
 const { chromium, webkit } = require('playwright');
 
 for (const engine of [chromium, webkit]) {
-    test(engine.name() + ' keeps the header drawer at viewport height', { timeout: 60000 }, async t => {
+    test(engine.name() + ' lets the header grow and keeps its drawer at viewport height', { timeout: 60000 }, async t => {
         const browser = await engine.launch();
         t.after(() => browser.close());
         const page = await browser.newPage();
-        await page.goto(pathToFileURL(resolve(__dirname, '../index.html')).href);
+        let resume;
+        const pending = new Promise(resolve => { resume = resolve; });
+        await page.route('**/wje-master.js', async route => {
+            await pending;
+            await route.continue();
+        });
+        await page.goto(pathToFileURL(resolve(__dirname, '../index.html')).href, { waitUntil: 'domcontentloaded' });
+        try {
+            // WebKit can fire DOMContentLoaded before it applies the document styles.
+            await page.waitForFunction(() => getComputedStyle(document.querySelector('#hladat')).display === 'flex');
+            assert.ok(await page.locator('h1').isVisible());
+            assert.ok(await page.locator('#hladat wje-button').isHidden());
+            assert.ok(await page.locator('.services h3').first().isHidden());
+        } finally {
+            resume();
+        }
         await page.evaluate(() => wjReady);
+        await page.waitForLoadState('networkidle');
+        await page.evaluate(() => document.fonts.ready);
+        assert.ok(await page.locator('#hladat wje-button').isVisible());
+        assert.ok(await page.locator('.services h3').first().isVisible());
         const header = page.locator('idsk-header');
+        const info = header.locator('idsk-header-bar [data-info]');
         const panel = header.locator('#mobile [part~="sliding-container"]');
 
         for (const [width, height, trigger] of [[1440, 900, '[data-login]'], [390, 844, '#menu']]) {
             await page.setViewportSize({ width, height });
+            const collapsed = await header.boundingBox();
+            await info.click();
+            assert.ok((await header.boundingBox()).height > collapsed.height);
+            await info.click();
+            assert.equal((await header.boundingBox()).height, collapsed.height);
+
             await header.locator(trigger).click();
             await header.locator('#mobile [part~="sliding-container"][aria-hidden="false"]').waitFor();
             const bounds = await panel.boundingBox();
@@ -45,11 +71,17 @@ for (const engine of [chromium, webkit]) {
                 hosts.push(document.querySelector('idsk-header').context.querySelector('idsk-header-bar'));
                 hosts.push(document.querySelector('idsk-footer').feedback);
 
+                const preloads = document.head.querySelectorAll('link[rel="preload"][as="style"]');
+                const styles = new Set([...preloads].map(link => link.href));
                 return Promise.all(hosts.map(async host => {
                     await host.updateComplete;
                     if (!(host instanceof WJElement)) throw Error(host.localName + ' must extend WJElement');
                     if (host.context !== host.shadowRoot || !host.shadowRoot.firstElementChild) {
                         throw Error(host.localName + ' must render in its shadow root');
+                    }
+                    const stylesheet = host.shadowRoot.querySelector('link[rel="stylesheet"]');
+                    if (!styles.has(stylesheet?.href)) {
+                        throw Error(host.localName + ' stylesheet must be preloaded');
                     }
                     return host.localName;
                 }));

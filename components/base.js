@@ -9,6 +9,12 @@ function idskStyle(host) {
     let style = document.createElement('link');
     style.rel = 'stylesheet';
     style.href = new URL(host.localName + '/styles.css', idskBase).href;
+    // Shadow stylesheets do not block paint. Keep this component out of view
+    // until its CSS (including @imports) settles, even on a failed request.
+    host.dataset.idskCss = 'pending';
+    style.onload = style.onerror = () => {
+        host.dataset.idskCss = 'ready';
+    };
     return style;
 }
 

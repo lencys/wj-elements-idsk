@@ -147,6 +147,10 @@ section.hero {
     margin-top: var(--wje-spacing-2x-large);
     max-width: 610px;
 
+    /* Allow for the search label, gap, input and its two borders before upgrade. */
+    min-block-size: calc(var(--wje-input-label-line-height) + var(--wje-spacing-2x-small)
+        + var(--wje-input-line-height) + 2 * var(--wje-input-border-width));
+
     wje-input {
         flex: 1;
         min-width: 0;

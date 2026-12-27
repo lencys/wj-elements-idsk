@@ -31,7 +31,10 @@
 }
 
 [data-info] strong { white-space: nowrap; }
-[slot="trigger"] { min-width: 117px; }
+[slot="trigger"] {
+    min-width: 117px;
+    vertical-align: top;
+}
 
 wje-icon {
     --wje-icon-size: 17px;

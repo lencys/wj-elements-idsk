@@ -6,6 +6,14 @@
 
 :host([hidden]), [hidden] { display: none !important; }
 
+/* Nested IDSK components have their own stylesheet requests. */
+[data-idsk-css="pending"] {
+    display: block;
+    visibility: hidden;
+    opacity: 0;
+    contain: size;
+}
+
 h1, h2, h3, p, ul {
     margin: 0;
     color: inherit;

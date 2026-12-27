@@ -20,6 +20,11 @@ const wjElements = import('https://cdn.jsdelivr.net/npm/wj-elements@0.14.0/dist/
             'wj.file.upload.error.invalid.type': 'Vyberte fotografiu vo formáte JPG alebo PNG.'
         });
         return elements;
+    },
+    error => {
+        // Keep the original links and text accessible if the CDN is unavailable.
+        document.documentElement.setAttribute('data-wj-unavailable', '');
+        throw error;
     }
 );
 

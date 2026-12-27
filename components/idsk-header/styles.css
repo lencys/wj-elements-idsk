@@ -2,6 +2,11 @@
 @import "../../css/element-controls.css";
 @import "../identity.css";
 
+idsk-header-bar {
+    display: block;
+    min-block-size: var(--idsk-bar-row);
+}
+
 header { box-shadow: var(--wje-shadow-x-large); }
 
 .results {
@@ -23,6 +28,8 @@ dl {
 
 /* Menu links keep their real URLs, including Open in new tab. */
 #nav {
+    box-sizing: border-box;
+    min-block-size: var(--idsk-nav-row);
     border-top: 1px solid var(--wje-border-color);
 
     .wrap > * {
@@ -37,6 +44,8 @@ dl {
 }
 
 #mobile {
+    /* Keep the drawer out of the header flow even before WJ draws it. */
+    position: fixed;
     width: 0;
 
     /* The over variant measures the header. Anchor the panel to the viewport. */
@@ -349,7 +358,7 @@ nav > wje-menu {
 }
 
 .city-head {
-    min-height: 90px;
+    min-height: var(--idsk-brand-row, 90px);
     gap: var(--wje-spacing-large);
 }
 

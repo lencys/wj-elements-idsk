@@ -2,6 +2,38 @@
 
 /* IDSK layout, host-specific WJ overrides and public parts.
    The shared theme and responsive tokens live in light.css. */
+
+/* Keep regular HTML visible while custom elements are being registered. */
+@media (scripting: enabled) {
+    html:not([data-wj-unavailable]) :not(:defined) { visibility: hidden; }
+}
+
+[data-idsk-css="pending"] {
+    display: block;
+    visibility: hidden;
+    opacity: 0;
+    contain: size;
+}
+
+/* Estimate only the visible rows while the header is waiting for its styles. */
+idsk-header {
+    --idsk-bar-row: 3.0625rem;
+    --idsk-brand-row: 5.625rem;
+    --idsk-nav-row: 3.3125rem;
+
+    &[service] { --idsk-nav-row: 0px; }
+
+    @media (max-width: 760px) {
+        --idsk-bar-row: calc(3.0625rem + var(--wje-spacing-4x-large));
+        --idsk-nav-row: 0px;
+    }
+
+    &:not([data-idsk-css="ready"]) {
+        display: block;
+        min-block-size: calc(var(--idsk-bar-row) + var(--idsk-brand-row) + var(--idsk-nav-row));
+    }
+}
+
 wje-card::part(native) { box-sizing: border-box; }
 
 :is(.services, .catalog-start) wje-card {
