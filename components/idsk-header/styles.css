@@ -39,10 +39,16 @@ dl {
 #mobile {
     width: 0;
 
+    /* The over variant measures the header. Anchor the panel to the viewport. */
+    &::part(sliding-container) {
+        position: fixed;
+        height: 100dvh;
+    }
+
     nav {
         box-sizing: border-box;
-        padding: var(--wje-spacing-large);
-        height: 100dvh;
+        padding: 0 15px 20px;
+        height: 100%;
         overflow-y: auto;
         overscroll-behavior: contain;
         background: var(--wje-sliding-container-background);
@@ -255,8 +261,6 @@ nav > wje-menu {
 
 /* Header drawer */
 #mobile {
-    nav { padding: 0 15px 20px; }
-
     .results {
         min-height: 55px;
         border-bottom: 1px solid var(--wje-border-color);

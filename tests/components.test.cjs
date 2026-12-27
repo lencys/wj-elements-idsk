@@ -5,6 +5,27 @@ const { pathToFileURL } = require('node:url');
 const { chromium, webkit } = require('playwright');
 
 for (const engine of [chromium, webkit]) {
+    test(engine.name() + ' keeps the header drawer at viewport height', { timeout: 60000 }, async t => {
+        const browser = await engine.launch();
+        t.after(() => browser.close());
+        const page = await browser.newPage();
+        await page.goto(pathToFileURL(resolve(__dirname, '../index.html')).href);
+        await page.evaluate(() => wjReady);
+        const header = page.locator('idsk-header');
+        const panel = header.locator('#mobile [part~="sliding-container"]');
+
+        for (const [width, height, trigger] of [[1440, 900, '[data-login]'], [390, 844, '#menu']]) {
+            await page.setViewportSize({ width, height });
+            await header.locator(trigger).click();
+            await header.locator('#mobile [part~="sliding-container"][aria-hidden="false"]').waitFor();
+            const bounds = await panel.boundingBox();
+            assert.equal(Math.round(bounds.y), 0);
+            assert.equal(Math.round(bounds.height), height);
+            await page.keyboard.press('Escape');
+            await panel.waitFor({ state: 'hidden' });
+        }
+    });
+
     test(engine.name() + ' renders all IDSK elements through WJElement', { timeout: 90000 }, async t => {
         const browser = await engine.launch();
         t.after(() => browser.close());

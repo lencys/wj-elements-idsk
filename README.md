@@ -58,7 +58,7 @@ The [desktop menu](docs/menu.png) uses `wje-menu variant="megamenu"`. Each dropd
 
 ## How to reuse it
 
-[HTML](index.html) contains the content and WJ components. Load the base stylesheet from WJ Elements first, then the local stylesheets in the order shown in the HTML. Keep the font files next to [fonts.css](assets/fonts.css) and set `<html data-theme="idsk">`.
+[HTML](index.html) contains the content and WJ components. Load the base stylesheet from WJ Elements first, then the local stylesheets in the order shown in the HTML. Keep the font files next to [fonts.css](assets/fonts.css).
 
 - [light.css](css/light.css) adapts the WJ Elements 0.14.0 light theme. Edit colors, typography, spacing, responsive sizes and component defaults here. This local file replaces the CDN light theme.
 - [styles.css](css/styles.css) applies these tokens to the document, headings, links and page layout.
@@ -81,7 +81,7 @@ For example, the primary button uses the theme color and a few host-specific set
 }
 
 /* css/element-controls.css */
-:is([data-theme="idsk"], :host) wje-button {
+wje-button {
     --wje-font-size: var(--wje-font-size-medium);
     --wje-button-font-weight: var(--wje-font-weight-bold);
     --wje-button-line-height: 24px;

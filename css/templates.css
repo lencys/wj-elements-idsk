@@ -81,7 +81,7 @@
         &:not(.visit-summary) idsk-stepper { margin-bottom: 0; }
     }
 
-    [data-theme="idsk"] #example .visit-form .mandatory {
+    #example .visit-form .mandatory {
         font-size: .875rem;
         line-height: 1.25rem;
     }
@@ -96,9 +96,7 @@
 
 #example {
     .mandatory, .statement, &[data-page="3.03"] .demo-form { max-width: 740px; }
-}
 
-[data-theme="idsk"] #example {
     :is(.mandatory, h2 small) {
         color: var(--wje-color-contrast-7);
         font: 400 1rem/1.5rem var(--wje-font-family);
@@ -497,7 +495,7 @@ body:not([data-service]) #example .service-tip { display: none; }
         }
     }
 
-    [data-theme="idsk"] #example :is(.visit-form h1, .example-heading h1) {
+    #example :is(.visit-form h1, .example-heading h1) {
         font-size: 1.5rem;
         line-height: 2.1875rem;
     }

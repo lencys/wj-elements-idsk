@@ -76,7 +76,7 @@
     }
 }
 
-[data-theme="idsk"] #example .news-cards a:focus-visible {
+#example .news-cards a:focus-visible {
     &::after { content: none; }
 
     wje-card::part(native) {
@@ -172,9 +172,7 @@
             margin-inline-end: -10px;
         }
     }
-}
 
-[data-theme="idsk"] #example {
     .data-panel::part(native) { border-inline-start-width: 5px; }
 
     .data-row {
@@ -260,7 +258,7 @@
     }
 }
 
-[data-theme="idsk"] #example .parking-tips wje-button {
+#example .parking-tips wje-button {
     &::part(native) {
         width: 24px;
         height: 24px;
@@ -282,7 +280,7 @@
 }
 
 /* Mandatory fields */
-[data-theme="idsk"] #example {
+#example {
     .required-legend {
         color: var(--wje-color-contrast-7);
         font-size: var(--wje-font-size-medium);
@@ -418,7 +416,7 @@
     }
 }
 
-[data-theme="idsk"] #example wje-dialog {
+#example wje-dialog {
     &::part(body) { padding: var(--wje-spacing-large); }
     &::part(header) { box-shadow: inset 0 -1px var(--wje-border-color); }
 
@@ -466,7 +464,7 @@
     wje-select { max-width: 320px; }
 }
 
-[data-theme="idsk"] #example {
+#example {
     .city-tags wje-button::part(native) {
         background: var(--wje-color-contrast-3);
         color: var(--wje-color-contrast-11);
@@ -513,7 +511,7 @@
     wje-icon { flex-shrink: 0; }
 }
 
-[data-theme="idsk"] #example .city-links {
+#example .city-links {
     section {
         &:first-child a {
             color: var(--wje-color-primary-10);
@@ -567,7 +565,7 @@
     wje-button { display: block; }
 }
 
-[data-theme="idsk"] #example .office-hours wje-button[fill="link"]::part(native) {
+#example .office-hours wje-button[fill="link"]::part(native) {
     width: 100%;
     text-decoration: none;
 }
@@ -582,7 +580,7 @@
     :is([aria-sort="ascending"], [aria-expanded="true"]) wje-icon { transform: rotate(180deg); }
 }
 
-[data-theme="idsk"] #example .office-hours {
+#example .office-hours {
     font-size: var(--wje-font-size-medium);
     line-height: 1.5rem;
     border: 1px solid var(--wje-border-color);
@@ -679,9 +677,7 @@
             &::part(page-button) { height: var(--wje-pagination-page-button-width); }
         }
     }
-}
 
-[data-theme="idsk"] #example {
     .page-controls wje-input {
         &[aria-invalid="true"]::part(input) { padding-inline-end: 30px; }
         &::part(wrapper) { position: relative; }
@@ -740,7 +736,7 @@
 }
 
 /* Return to the top and skip navigation */
-[data-theme="idsk"] body > .skip:focus {
+body > .skip:focus {
     position: absolute;
     top: 0;
     left: 0;
@@ -826,7 +822,7 @@
     }
 }
 
-[data-theme="idsk"] #example .contents-side [aria-current] {
+#example .contents-side [aria-current] {
     background: var(--wje-color-primary-2);
 
     &::before {
@@ -864,7 +860,7 @@
         }
     }
 
-    [data-theme="idsk"] #example .contents-side {
+    #example .contents-side {
         wje-accordion-item {
             &::part(headline) {
                 padding: 10px 20px;

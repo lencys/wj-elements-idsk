@@ -33,10 +33,18 @@ code {
 }
 
 a {
+    color: var(--wje-color-primary-10);
     text-decoration: underline;
     text-underline-offset: .12em;
 
     code { color: inherit; }
+
+    &:hover {
+        color: var(--wje-color-primary-9);
+        text-decoration-thickness: 2px;
+    }
+
+    &:focus-visible { outline: none; }
     &:not(.skip):focus-visible { position: relative; }
 
     &:focus-visible::after {
@@ -50,50 +58,37 @@ a {
     }
 }
 
-[data-theme="idsk"] {
-    p { line-height: var(--wje-line-height-normal); }
+p { line-height: var(--wje-line-height-normal); }
 
-    a {
-        color: var(--wje-color-primary-10);
+h1 {
+    font: 900 var(--wje-font-size-3x-large)/3.4375rem var(--wje-font-family);
+    letter-spacing: 0;
+}
 
-        &:hover {
-            color: var(--wje-color-primary-9);
-            text-decoration-thickness: 2px;
-        }
+h2 {
+    font: 900 var(--wje-font-size-2x-large)/2.8125rem var(--wje-font-family);
+    letter-spacing: 0;
+}
 
-        &:focus-visible { outline: none; }
-    }
+:is(.lead, h3) {
+    font-size: var(--wje-font-size-x-large);
+    line-height: 2.25rem;
+}
 
+@media (max-width: 729px) {
     h1 {
-        font: 900 var(--wje-font-size-3x-large)/3.4375rem var(--wje-font-family);
-        letter-spacing: 0;
+        font-size: var(--wje-font-size-2x-large);
+        line-height: 2.8125rem;
     }
 
     h2 {
-        font: 900 var(--wje-font-size-2x-large)/2.8125rem var(--wje-font-family);
-        letter-spacing: 0;
+        font-size: 1.5rem;
+        line-height: 2.1875rem;
     }
 
     :is(.lead, h3) {
-        font-size: var(--wje-font-size-x-large);
-        line-height: 2.25rem;
-    }
-
-    @media (max-width: 729px) {
-        h1 {
-            font-size: var(--wje-font-size-2x-large);
-            line-height: 2.8125rem;
-        }
-
-        h2 {
-            font-size: 1.5rem;
-            line-height: 2.1875rem;
-        }
-
-        :is(.lead, h3) {
-            font-size: 1.1875rem;
-            line-height: 1.75rem;
-        }
+        font-size: 1.1875rem;
+        line-height: 1.75rem;
     }
 }
 
@@ -261,7 +256,7 @@ dl {
     margin-block: 36px;
 }
 
-[data-theme="idsk"] .report-layout h2 {
+.report-layout h2 {
     font-size: 1.5rem;
     line-height: 1.4;
 }

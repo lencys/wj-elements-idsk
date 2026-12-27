@@ -221,9 +221,7 @@
             max-width: 802px;
         }
     }
-}
 
-[data-theme="idsk"] #example {
     :is(.pattern-group, .pattern-heading, .pattern-form) :is(h2,h3) {
         font-size: var(--wje-font-size-x-large);
         font-weight: var(--wje-font-weight-bold);
@@ -265,7 +263,7 @@
     }
 }
 
-[data-theme="idsk"] #example .pattern-field:has(> wje-textarea[invalid]) {
+#example .pattern-field:has(> wje-textarea[invalid]) {
     border-inline-start: var(--wje-spacing-2x-small) solid var(--wje-textarea-color-invalid);
     padding-inline-start: var(--wje-input-padding-inline);
 }
@@ -280,7 +278,7 @@
     }
 }
 
-[data-theme="idsk"] #example {
+#example {
     .pattern-field:has(> wje-textarea[disabled]) :is(label, p, .pattern-required) {
         color: var(--wje-border-color);
     }
@@ -326,9 +324,7 @@
         min-height: 49px;
         box-sizing: border-box;
     }
-}
 
-#example {
     .pattern-grid {
         &.news-cards {
             grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -451,9 +447,7 @@
                 grid-row: 1;
             }
         }
-    }
 
-    [data-theme="idsk"] #example {
         .pattern-hero h2 {
             font-size: var(--wje-font-size-2x-large);
             line-height: 2.8125rem;
