@@ -313,7 +313,12 @@ wjElements.then(({ WJElement }) => {
             this.listeners = new AbortController();
             const active = new URL(this.getAttribute('active') || location.href, document.baseURI).href;
             for (let link of root.querySelectorAll('nav wje-menu-item[href]')) {
-                if (link.getAttribute('href') === active) link.setAttribute('aria-current', 'page');
+                if (link.getAttribute('href') !== active) continue;
+                link.setAttribute('data-current', '');
+                // The menu refreshes its items after drawing. Only the inner link has role="menuitem".
+                link.parentElement.updateComplete
+                    .then(() => link.updateComplete)
+                    .then(() => link.native.setAttribute('aria-current', 'page'));
             }
             this.header = root.querySelector('header');
             this.menu = root.querySelector('#menu');

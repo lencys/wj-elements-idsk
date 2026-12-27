@@ -84,7 +84,7 @@ nav > wje-menu {
     --wje-menu-border-radius: 0;
 }
 
-:is(#nav wje-menu[slot], #mobile) wje-menu-item[aria-current] {
+:is(#nav wje-menu[slot], #mobile) wje-menu-item[data-current] {
     --wje-menu-item-background: var(--wje-color-primary-2);
 }
 
@@ -115,7 +115,7 @@ nav > wje-menu {
                 position: relative;
             }
 
-            & > :is([aria-current], :has([aria-current])) {
+            & > :is([data-current], :has([data-current])) {
                 --wje-menu-item-background: linear-gradient(to top, var(--wje-color-primary-10) 3px, var(--wje-color-white) 3px);
             }
 
@@ -181,7 +181,7 @@ nav > wje-menu {
 
     #mobile wje-menu-item {
         &::part(native):hover { text-decoration: underline 2px; }
-        &[aria-current]::part(native) { box-shadow: inset 3px 0 var(--wje-color-primary-10); }
+        &[data-current]::part(native) { box-shadow: inset 3px 0 var(--wje-color-primary-10); }
 
         &::part(native):focus-visible {
             outline: var(--wje-input-focus-outline);

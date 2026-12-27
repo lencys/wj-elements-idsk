@@ -52,6 +52,29 @@ for (const engine of [chromium, webkit]) {
         }
     });
 
+    test(engine.name() + ' marks the current page on the menu links and keeps the footer logo legible', async t => {
+        const browser = await engine.launch();
+        t.after(() => browser.close());
+        const page = await browser.newPage();
+        for (const file of ['index.html', 'pages/katalog.html']) {
+            const url = pathToFileURL(resolve(__dirname, '..', file)).href;
+            await page.goto(url);
+            await page.evaluate(() => wjReady);
+            const header = page.locator('idsk-header');
+            for (const menu of ['#nav', '#mobile']) {
+                const current = header.locator(menu + ' a[role="menuitem"][aria-current="page"]');
+                assert.equal(await current.getAttribute('href'), url);
+            }
+            assert.equal(await header.locator('wje-menu-item[role="none"][aria-current]').count(), 0);
+
+            const logo = page.locator('idsk-footer .city-logo');
+            await logo.locator('img').evaluate(img => img.decode());
+            for (const part of [logo, logo.locator('small')]) {
+                assert.equal(await part.evaluate(el => getComputedStyle(el).color), 'rgb(33, 33, 33)');
+            }
+        }
+    });
+
     test(engine.name() + ' renders all IDSK elements through WJElement', { timeout: 90000 }, async t => {
         const browser = await engine.launch();
         t.after(() => browser.close());

@@ -81,7 +81,7 @@ wjElements.then(({ WJElement }) => {
                                 <p>Správca je Mestský úrad Lipový Brod.</p>
                             </div>
                             <a class="city-logo" href="${site}index.html">
-                                <img src="${site}assets/state-sign.svg" width="33" height="41" alt="" />
+                                <img src="${site}assets/state-sign-mono.svg" width="33" height="41" alt="" />
                                 <span>
                                     Lipový Brod
                                     <small>Mestský úrad</small>

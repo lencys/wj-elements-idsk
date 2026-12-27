@@ -2,6 +2,14 @@
 @import "../identity.css";
 
 :host footer {
+    .city-logo {
+        color: var(--wje-color-contrast-11);
+
+        small { color: inherit; }
+
+        &:hover { text-decoration: underline; }
+    }
+
     nav a {
         color: var(--wje-color-black);
         font-weight: var(--wje-font-weight-normal);
