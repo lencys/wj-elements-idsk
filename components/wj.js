@@ -4,7 +4,7 @@ for (const field of document.querySelectorAll('wje-textarea[counter][maxlength]'
     field.maxLength = Number(field.getAttribute('maxlength'));
 }
 
-const wjElements = import('https://cdn.jsdelivr.net/npm/wj-elements@0.14.1/dist/wje-master.js').then(
+const wjElements = import('https://cdn.jsdelivr.net/npm/wj-elements@0.14.3/dist/wje-master.js').then(
     elements => {
         elements.Localizer.registerTranslation({
             code: 'sk-sk',
@@ -35,7 +35,41 @@ const wjReady = wjElements.then(async () => {
         await customElements.whenDefined(host.localName);
         await host.updateComplete;
     }));
+
+    if (location.protocol === 'file:') {
+        const headers = [...document.querySelectorAll('idsk-header')];
+        await Promise.all([document, ...headers.map(header => header.context)].map(loadLocalResources));
+    }
 });
+
+/**
+ * WJ Elements filters file: URLs, including relative ones opened from the ZIP.
+ * Only link pages and images bundled with this demo after their WJ controls render.
+ * @param {Document|DocumentFragment|Element} root Container with WJ controls.
+ */
+async function loadLocalResources(root) {
+    const site = new URL('../', idskBase).href;
+    const controls = root.querySelectorAll('wje-menu-item[href], wje-breadcrumb[href], wje-button[href], wje-img[src]');
+    await Promise.all([...controls].map(async control => {
+        await control.updateComplete;
+        const native = control.native;
+        if (!native || control.hasAttribute('disabled')) return;
+
+        const image = native instanceof HTMLImageElement;
+        const attribute = image ? 'src' : 'href';
+        const value = control.getAttribute(attribute);
+        if (!value || native.hasAttribute(attribute) || !URL.canParse(value, document.baseURI)) return;
+
+        const url = new URL(value, document.baseURI).href;
+        if (!url.startsWith(site)) return;
+        const path = url.slice(site.length);
+        if (image && /^assets\/(?:lipovy-brod\.webp|park\.svg|radnica\.svg)$/.test(path)) {
+            native.src = url;
+        } else if (native instanceof HTMLAnchorElement && /^(?:index|pages\/[a-z0-9-]+)\.html(?:#[a-z0-9-]+)?$/.test(path)) {
+            native.href = url;
+        }
+    }));
+}
 
 /** @param {string} text Service or catalogue text.
  * @returns {string} Lowercase search text without diacritics.

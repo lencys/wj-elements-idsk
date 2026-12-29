@@ -77,6 +77,34 @@ for (const engine of [chromium, webkit]) {
         }
     });
 
+    test(engine.name() + ' opens bundled pages and images from disk', async t => {
+        const browser = await engine.launch();
+        t.after(() => browser.close());
+        const page = await browser.newPage();
+        const home = pathToFileURL(resolve(__dirname, '../index.html')).href;
+        await page.goto(new URL('pages/pobyt.html', home).href);
+        await page.evaluate(() => wjReady);
+        const breadcrumb = page.locator('wje-breadcrumb').first().locator('a');
+        assert.equal(await breadcrumb.getAttribute('href'), home);
+        await page.locator('wje-button[href="../index.html#sluzby"]').click();
+        await page.waitForURL(home + '#sluzby');
+        await page.evaluate(() => wjReady);
+        await page.locator('wje-img[src="assets/lipovy-brod.webp"] img').evaluate(img => img.decode());
+
+        const blocked = await page.evaluate(async () => {
+            const group = document.createElement('div');
+            for (const href of ['../index.html', 'assets/other.html', 'pages/other.txt']) {
+                const link = document.createElement('wje-button');
+                link.setAttribute('href', href);
+                group.append(link);
+            }
+            document.body.append(group);
+            await loadLocalResources(group);
+            return [...group.children].some(link => link.native.hasAttribute('href'));
+        });
+        assert.equal(blocked, false);
+    });
+
     test(engine.name() + ' renders all IDSK elements through WJElement', { timeout: 90000 }, async t => {
         const browser = await engine.launch();
         t.after(() => browser.close());
