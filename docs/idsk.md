@@ -1,4 +1,4 @@
-# Lipový Brod vo WJ Elements 0.14.3
+# Lipový Brod vo WJ Elements 0.14.4
 
 [Všetky ukážky](https://lencys.github.io/wj-elements-idsk/pages/katalog.html) · [Komponenty](https://lencys.github.io/wj-elements-idsk/pages/komponenty.html) · [Vzory](https://lencys.github.io/wj-elements-idsk/pages/vzory.html) · [Šablóny](https://lencys.github.io/wj-elements-idsk/pages/sablony.html) · [Rozdiely](https://lencys.github.io/wj-elements-idsk/pages/rozdiely.html)
 
